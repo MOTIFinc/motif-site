@@ -266,7 +266,7 @@ function mDock() {
   if (!c || !c.items || !c.items.length || document.querySelector('.mdock') || !BOOT.home) return;
   var home = BOOT.home.split('#')[0];
   var items = c.items.map(function (x) { x = x.replace(/class="app/g, 'class="dapp');
-    if (/id="cases"/.test(x)) return x.replace(/^<div class="dapp" id="cases" role="button">/, '<a class="app" href="' + home + '#cases" target="_top">').replace(/<\/div>$/, '</a>');
+    if (/id="cases"/.test(x)) return x.replace(/^<div class="dapp" id="cases" role="button">/, '<a class="dapp" href="' + home + '#cases" target="_top">').replace(/<\/div>$/, '</a>');
     if (/Name Card/.test(x)) return x.replace('class="dapp"', 'class="dapp on"');
     return x;
   });
