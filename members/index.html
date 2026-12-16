@@ -982,7 +982,9 @@ function load() {
     if (d && d.k && !B.as) B.k = d.k;
     var s = JSON.stringify(d);
     if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
-    if (s !== shown) home(d);
+    // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
+    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview]); } catch (e) { return ''; } };
+    if (!shown || vis(s) !== vis(shown)) home(d); else D = d;
     if (!load.routed) { load.routed = 1; if (location.hash === '#cases') casesView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
     if (B.as || B.admin) { $('root').innerHTML = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><p>' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</p></div>'; return; }
