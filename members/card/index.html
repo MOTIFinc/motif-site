@@ -731,8 +731,12 @@ function restoreSheet() {
 }
 function hideSplash() { var sp = $('splash'); sp.classList.add('hide'); setTimeout(function () { sp.style.display = 'none'; }, 400); }
 function start() {
+// 速く開く：前回の一覧をすぐ出して、裏で最新に入れ替える（変わっていなければ描き直さない）
+var CK = 'motif_cards_' + hash(BOOT.k || ''), shown = '';
+try { var cc = lsGet(CK); if (cc) { var r0 = JSON.parse(cc); hideSplash(); setData(r0); renderList(); shown = cc; } } catch (e) {}
 call('appList').then(function (res) {
   hideSplash();
+  var s = JSON.stringify(res); lsSet(CK, s); if (s === shown) return;
   if (res.me) { BOOT.myName = res.me.name; S.owner = !!res.me.owner; document.body.classList.toggle('owner', S.owner); document.body.classList.toggle('member', !S.owner); var w = $('who'); if (w) w.textContent = res.me.name + ' ▾'; }
   setData(res);
   var pend = S.cards.filter(function (c) { return status(c) === 'pending'; }).length;
@@ -760,10 +764,11 @@ if (BOOT.team) {
 try { backHome(); } catch (e) {}</script>
 <script>
 (function () {
-  var k = new URLSearchParams(location.search).get('k') || '';
-  google.script.run.withSuccessHandler(function (b) {
-    window.__BOOT = b; var s = document.createElement('script'); s.text = document.getElementById('mainjs').textContent; document.body.appendChild(s);
-  }).withFailureHandler(function (e) { document.body.innerHTML = '<div style="font-family:-apple-system,sans-serif;padding:40px 24px">' + String(e.message || e) + '</div>'; }).apBoot(k);
+  var k = new URLSearchParams(location.search).get('k') || '', BK = 'motif_boot_' + k.length + k.slice(-6), started = false;
+  var go = function (b) { if (started) return; started = true; window.__BOOT = b; var s = document.createElement('script'); s.text = document.getElementById('mainjs').textContent; document.body.appendChild(s); };
+  try { var c = JSON.parse(localStorage.getItem(BK) || 'null'); if (c) go(c); } catch (e) {}   // 前回の情報ですぐ始める
+  google.script.run.withSuccessHandler(function (b) { try { localStorage.setItem(BK, JSON.stringify(b)); } catch (e) {} go(b); })
+    .withFailureHandler(function (e) { try { localStorage.removeItem(BK); } catch (x) {} if (!started) document.body.innerHTML = '<div style="font-family:-apple-system,sans-serif;padding:40px 24px">' + String(e.message || e) + '</div>'; }).apBoot(k);
 })();
 </script>
 
