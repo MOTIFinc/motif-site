@@ -214,6 +214,7 @@ body.dock .home{position:fixed;left:50%;transform:translateX(-50%);width:calc(10
 body.dark.dock .home{background:rgba(30,30,32,.72)}
 body.dock .app .ic{width:52px;height:52px;border-radius:14px}
 body.dock .app .ic svg{width:26px;height:26px}
+body.dock .app.on b{font-weight:700;color:var(--ink)}body.dock .app.on .ic{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
 .app.plus .ic{border-radius:50%!important;background:var(--accent);box-shadow:0 6px 18px rgba(47,84,235,.35)}
 .app.plus .ic svg{stroke:#fff;stroke-width:2.4}
 
@@ -385,18 +386,35 @@ function loginView(step, email) {
   }
 }
 
-function opReady() { if (window.__opReady) window.__opReady(); }
-function home(d) {
-  D = d; OPEN = null;
-  var client = CL || d.kind === 'client';
-  var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
-  h += '<div class="wrap"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span></div>';
+function dockItems(d, client) {
   var app = function (url, ic, name, id) { return id ? '<div class="app" id="' + id + '" role="button">' + ic + '<b>' + esc(name) + '</b></div>' : '<a class="app" href="' + esc(url || '#') + '" target="_blank" rel="noopener">' + ic + '<b>' + esc(name) + '</b></a>'; };
   var A = [app(d.driveUrl, '<span class="ic c" style="background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">' + SV.drive.replace('<svg', '<svg style="width:34px;height:34px"') + '</span>', 'Drive')];
   if (d.slackUrl) A.push(app('', '<span class="ic c" style="background:#4a154b">' + IC.chat + '</span>', 'Slack', 'slk'));
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (!client && !d.preview || !client && d.preview) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
+  return A;
+}
+/* 下のアプリの並び（ホーム・Case Book 共通）。active の項目に印をつける */
+function dockHtml(d, active) { var A = dockItems(d, false); return '<div class="home" style="--n:' + A.length + '">' + A.join('') + '</div>'; }
+function markDock(id) { var el = $(id); if (el) el.classList.add('on'); }
+function bindDock() {
+  if ($('cases')) $('cases').onclick = casesView;
+  if ($('mcard')) $('mcard').onclick = function () { alertBox('Name Card（名刺）：MOTIFの名刺の一覧が見えて、検索と登録ができます（「自分だけ」の名刺は見えません）'); };
+  if ($('slk')) $('slk').onclick = function () {
+    var team = 'T0CNL2RLXF0', mob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (mob) { try { window.top.location.href = 'slack://open?team=' + team; } catch (e) { location.href = 'slack://open?team=' + team; } }
+    else window.open('https://app.slack.com/client/' + team, '_blank', 'noopener');
+  };
+  if ($('plusapp')) $('plusapp').onclick = jobs;
+}
+function opReady() { if (window.__opReady) window.__opReady(); }
+function home(d) {
+  D = d; OPEN = null;
+  var client = CL || d.kind === 'client';
+  var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
+  h += '<div class="wrap"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span></div>';
+  var A = dockItems(d, client);
   if (!client) h += '<a class="art" id="art" target="_blank" rel="noopener"><div class="fr"><span class="lgfill"><img class="g" src="' + LOGO + '" alt=""><img class="b" src="' + LOGO + '" alt=""></span></div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span><em>&nbsp;</em></div></a>';
   h += '<div class="home" style="margin-top:' + (client ? 22 : 0) + 'px;--n:' + A.length + '">' + A.join('') + '</div>';
   if (client && !d.preview) h += '<div class="pnote" style="margin-top:26px">' + esc(d.email) + ' の Google アカウントで開いてください。</div>';
@@ -405,17 +423,9 @@ function home(d) {
   document.body.classList.toggle('dock', !client);
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
   if ($('art')) showArt();
-  if ($('cases')) $('cases').onclick = casesView;
-  setTimeout(prefetchCases, 600);
-  if ($('mcard')) $('mcard').onclick = function () { alertBox('Name Card（名刺）：MOTIFの名刺の一覧が見えて、検索と登録ができます（「自分だけ」の名刺は見えません）'); };
-  // Slack：スマホはアプリを直接開く（途中のページを挟まない）。パソコンはブラウザ版
-  if ($('slk')) $('slk').onclick = function () {
-    var team = 'T0CNL2RLXF0', mob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (mob) { try { window.top.location.href = 'slack://open?team=' + team; } catch (e) { location.href = 'slack://open?team=' + team; } }
-    else window.open('https://app.slack.com/client/' + team, '_blank', 'noopener');
-  };
+  bindDock(); setTimeout(prefetchCases, 600);
+  try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
   if ($('me')) $('me').onclick = account;
-  if ($('plusapp')) $('plusapp').onclick = jobs;
 }
 
 /* ---------- Case Book ---------- */
@@ -452,15 +462,14 @@ function prefetchCases() {
   run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; l.slice(0, 8).forEach(function (x) { if (x.image) { var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = x.image; } }); }).catch(function () {});
 }
 function casesView() {
-  OPEN = { cases: 1 }; document.body.classList.remove('dock');
+  OPEN = { cases: 1 };
   var TAG = '';
   var VIEW = ls('motif_cbview') || 'grid';
-  var h = '<div class="wrap wide"><div class="top"><button class="back" id="bk">' + SV.back + 'ホーム</button><img src="' + LOGO + '" alt="MOTIF"></div>' +
+  var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Case Book</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
     '<div class="tagrow" id="chips"></div><div id="cl"><div class="spin">読み込み中…</div></div></div>';
-  paint(h);
+  paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
   $('bk').onclick = function () { home(D); };
-  { var f = document.createElement('button'); f.className = 'fab'; f.setAttribute('aria-label', '事例を入れる'); f.classList.add('wide'); f.innerHTML = SV.plus; f.onclick = jobCase; document.getElementById('root').appendChild(f); }
   var chips = function () {
     var cnt = {}; (CASES || []).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 12);
@@ -861,7 +870,7 @@ var PEOPLE = null;
 var KIND = { staff: '社員', team: 'チーム', client: 'クライアント' };
 function adminView() {
   OPEN = null;
-  var h = '<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + 'ホーム</button><img src="' + LOGO + '" alt="MOTIF"></div>';
+  var h = '<div class="wrap"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>';
   h += '<div class="ptitle">みんなの見え方</div><div class="pnote">誰に何が見えているかの一覧です。間違っていたら、その場で止められます。</div>';
   h += '<div id="ppl"><div class="spin">読み込み中…</div></div></div>';
   paint(h);
@@ -974,6 +983,7 @@ function load() {
     var s = JSON.stringify(d);
     if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
     if (s !== shown) home(d);
+    if (!load.routed) { load.routed = 1; if (location.hash === '#cases') casesView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
     if (B.as || B.admin) { $('root').innerHTML = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><p>' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</p></div>'; return; }
     ls(TOK, ''); ls('motif_me', ''); loginView(1);
