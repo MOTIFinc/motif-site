@@ -162,12 +162,12 @@ header{padding:calc(16px + env(safe-area-inset-top)) 20px 10px}
 /* 下のアプリの並び（ホームと同じ見た目） */
 .topbar a{display:block}.topbar a img{height:17px;display:block}
 .mdock{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;align-items:end;padding:12px 6px 10px;border-radius:30px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06)}
-.mdock .app{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;text-decoration:none;color:var(--ink);min-width:0;-webkit-tap-highlight-color:transparent}
+.mdock .dapp{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;text-decoration:none;color:var(--ink);min-width:0;-webkit-tap-highlight-color:transparent}
 .mdock .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .mdock .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mdock .app b{font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mdock .app.on b{font-weight:700}.mdock .app.on .ic{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
-.mdock .app.plus .ic{border-radius:50%;background:#2f54eb;box-shadow:0 6px 18px rgba(47,84,235,.35)}.mdock .app.plus .ic svg{stroke-width:2.4}
+.mdock .dapp b{font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mdock .dapp.on b{font-weight:700}.mdock .dapp.on .ic{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.mdock .dapp.plus .ic{border-radius:50%;background:#2f54eb;box-shadow:0 6px 18px rgba(47,84,235,.35)}.mdock .dapp.plus .ic svg{stroke-width:2.4}
 .mdock .db{display:none}
 body.hasdock .fab{display:none}
 body.hasdock .pane-list{padding-bottom:120px}
@@ -265,9 +265,9 @@ function mDock() {
   var c = null; try { c = JSON.parse(localStorage.getItem('motif_dock') || 'null'); } catch (e) {}
   if (!c || !c.items || !c.items.length || document.querySelector('.mdock') || !BOOT.home) return;
   var home = BOOT.home.split('#')[0];
-  var items = c.items.map(function (x) {
-    if (/id="cases"/.test(x)) return x.replace(/^<div class="app" id="cases" role="button">/, '<a class="app" href="' + home + '#cases" target="_top">').replace(/<\/div>$/, '</a>');
-    if (/Name Card/.test(x)) return x.replace('class="app"', 'class="app on"');
+  var items = c.items.map(function (x) { x = x.replace(/class="app/g, 'class="dapp');
+    if (/id="cases"/.test(x)) return x.replace(/^<div class="dapp" id="cases" role="button">/, '<a class="app" href="' + home + '#cases" target="_top">').replace(/<\/div>$/, '</a>');
+    if (/Name Card/.test(x)) return x.replace('class="dapp"', 'class="dapp on"');
     return x;
   });
   var d = document.createElement('div'); d.className = 'mdock'; d.style.setProperty('--n', items.length); d.innerHTML = items.join('');
