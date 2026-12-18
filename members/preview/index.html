@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOTIF"><title>MOTIF Members</title><script>
+/* google.script.run の代わり：会社サイトから MOTIF のデータ（Apps Script）を呼ぶ */
+var API = 'https://script.google.com/macros/s/AKfycbyN6W7WOM_FUV3DIPIGJM2TKFvHN3CUUb3-0HyQjumkWywh_GpfC9H003Rtr3vLxHi0/exec';
+window.google = { script: { run: (function mk(ok, ng) { return new Proxy({}, { get: function (_, n) {
+  if (n === 'withSuccessHandler') return function (f) { return mk(f, ng); };
+  if (n === 'withFailureHandler') return function (f) { return mk(ok, f); };
+  return function () { var a = Array.prototype.slice.call(arguments);
+    fetch(API, { method: 'POST', body: JSON.stringify({ fn: n, args: a }) }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.error) { if (ng) ng(new Error(j.error)); } else if (ok) ok(j.result); })
+      .catch(function (e) { if (ng) ng(new Error('通信できませんでした。電波を確認してもう一度お試しください。')); }); };
+} }); })() } };
+</script>
+<base target="_top"><meta charset="utf-8">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#111113;--sub:#6e6e73;--soft:#f0f0f2;--line:rgba(0,0,0,.07);--accent:#2f54eb;--accentSoft:rgba(47,84,235,.08)}
+body.dark{--bg:#000;--card:#161618;--ink:#f5f5f7;--sub:#8e8e93;--soft:#232326;--line:rgba(255,255,255,.08);--accent:#6f8cff;--accentSoft:rgba(111,140,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button,input{font-family:inherit;color:inherit;font-size:inherit}
+#root{min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px 32px;flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:20px}
+.top img{height:17px;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
+body.dark .top img,body.dark .lg img{filter:invert(1)}
+.av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--soft);color:var(--sub);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.av img{width:100%;height:100%;object-fit:cover}
+.sec{margin-top:28px}
+.sec>h2{font-size:13px;font-weight:600;color:var(--sub);margin:0 4px 8px;display:flex;justify-content:space-between}
+.sec>h2 em{font-style:normal;font-weight:400}
+.list{background:var(--card);border-radius:16px;overflow:hidden;transition:background .3s}
+.it{display:flex;align-items:center;gap:13px;padding:13px 16px;min-height:60px;cursor:pointer;position:relative;transition:background .15s}
+.it+.it:before{content:"";position:absolute;left:65px;right:0;top:0;height:1px;background:var(--line)}
+.it:active{background:var(--soft)}
+.ic{width:36px;height:36px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--soft)}
+.ic svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.f{background:var(--soft)}
+.ic.ty{color:#fff;font-size:9px;font-weight:700;letter-spacing:.02em}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tx small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{flex:none;color:var(--sub);display:flex;align-items:center;gap:4px;font-size:12px}
+.go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go.ext{color:var(--accent)}
+.badge{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);background:var(--accentSoft);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.empty{padding:18px 16px;color:var(--sub);font-size:13px}
+.hello{margin:2px 4px 0}
+.hello small{display:block;font-size:13px;color:var(--sub)}
+.hello b{display:block;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.legend{display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--sub);margin-top:22px}
+.legend span{display:flex;align-items:center;gap:4px}.legend svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;background:var(--card);border-radius:18px;aspect-ratio:1/1;padding:12px 12px 11px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s,background .3s}
+.tile:active{transform:scale(.95)}
+.tile .ic{width:38px;height:38px;border-radius:11px}
+.tile .mk{position:absolute;right:10px;top:10px;color:var(--sub)}
+.tile .mk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile .mk.ext{color:var(--accent)}
+.tile b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.tile small{display:block;font-size:10.5px;color:var(--sub);line-height:1.3;margin-top:1px}
+
+.ic.c{position:relative}
+.ic.c svg{stroke:#fff}
+.ic .db{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:5px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--card)}
+.ic .db svg{width:12px;height:12px;stroke:none}
+
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:0 12px;height:42px;margin-bottom:4px}
+.srch svg{width:17px;height:17px;flex:none;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round}
+.srch input{flex:1;border:0;outline:none;background:transparent;font-size:16px;color:var(--ink);-webkit-appearance:none}
+.srch input::placeholder{color:var(--sub)}
+.nohit{display:none;padding:18px 4px;color:var(--sub);font-size:13px;text-align:center}
+.wrap>.sec:first-of-type{margin-top:8px}
+
+.fab{position:fixed;right:max(20px,calc(50% - 260px));bottom:calc(24px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;border:0;box-shadow:0 8px 24px rgba(47,84,235,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;transition:transform .2s}
+.fab:active{transform:scale(.92)}
+.fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:30;opacity:0;transition:opacity .2s}
+.mask.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto}
+.sheet.on{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:19px;font-weight:700;margin:2px 4px 12px}
+.sheet .fld{display:block;width:100%;border:0;border-radius:12px;background:var(--card);font-size:16px;padding:13px 14px;margin-bottom:10px;outline:none;color:var(--ink);-webkit-appearance:none;font-family:inherit}
+.sheet textarea.fld{min-height:70px;resize:none}
+.sheet select.fld{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.sheet .seg{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-bottom:10px}
+.sheet .seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font-size:14px;cursor:pointer;color:var(--sub)}
+.sheet .seg button.on{background:var(--accent);color:#fff;font-weight:600}
+.sheet .prev{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:var(--card);margin-bottom:10px}
+.sheet .msg{text-align:center;font-size:13px;color:var(--sub);margin-top:10px;min-height:18px}
+.sheet .done{text-align:center;padding:18px 0 6px}.sheet .done svg{width:44px;height:44px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet .done b{display:block;font-size:17px;margin-top:6px}.sheet .done small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.lk .ic{overflow:hidden;background:var(--soft)}.lk .ic img{width:100%;height:100%;object-fit:cover}
+.lk .del{background:none;border:0;color:var(--sub);font-size:12px;cursor:pointer;padding:4px}
+
+/* iPhoneのホーム画面と同じ：大きいアイコン＋下に名前 */
+.home{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 6px;padding:6px 2px 4px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.app .ic{width:62px;height:62px;border-radius:15px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .15s}
+.app:active .ic{transform:scale(.9)}
+.app .ic svg{width:30px;height:30px;stroke-width:1.8}
+.app .ic .db{right:-6px;bottom:-6px;width:22px;height:22px;border-radius:7px}
+.app .ic .db svg{width:14px;height:14px}
+.app .ic .db.ar svg{stroke:var(--accent);fill:none;stroke-width:2.6;width:12px;height:12px}
+.app b{font-size:11.5px;font-weight:500;line-height:1.25;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 案件ページ */
+.back{background:none;border:0;color:var(--accent);font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:6px 0}
+.back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ptitle{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:4px 4px 0}
+.pnote{font-size:14px;color:var(--sub);margin:8px 4px 0;white-space:pre-wrap}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .2s}
+.primary:active{transform:scale(.98)}
+.primary svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notice{display:flex;gap:10px;background:var(--card);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:14px;color:var(--ink)}
+.notice svg{width:18px;height:18px;flex:none;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.crumb{font-size:12px;color:var(--sub);margin:4px 4px 0}
+.chips{display:flex;flex-direction:column}
+.act{background:none;border:0;cursor:pointer;color:var(--accent);font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px}
+.act svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+details{background:var(--card);border-radius:16px;padding:15px 16px;transition:background .3s}
+details summary{list-style:none;cursor:pointer;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg)}
+details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
+.pv{background:var(--ink);color:var(--bg);font-size:12px;padding:9px 20px}
+.foot{width:100%;max-width:560px;margin:0 auto;padding:12px 20px calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:12px}
+.foot button{background:none;border:0;cursor:pointer;color:var(--accent);font-size:13px}
+.spin{padding:22px;text-align:center;color:var(--sub);font-size:13px}
+/* login */
+.hero{background:var(--card);border-radius:20px;padding:24px 20px}
+.hero .k{font-size:13px;color:var(--sub)}
+.hero h1{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-top:2px}
+
+.lg{width:100%;max-width:400px;margin:0 auto;padding:16vh 22px 40px;flex:1}
+.lg img{height:22px;display:block;cursor:pointer;margin-bottom:34px}
+.lg .hero h1{font-size:19px}
+.lg p{font-size:12px;color:var(--sub);margin-top:6px}
+.lg input{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--soft);font-size:16px;padding:14px 16px;outline:none;-webkit-appearance:none}
+.lg input.code{letter-spacing:.5em;text-align:center;font-size:22px}
+.lg .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:14px;cursor:pointer}
+.lg .go:disabled{opacity:.4}
+.lg .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.err{color:#e5484d;font-size:12px;min-height:18px;margin-top:10px;text-align:center}
+.loading{flex:1;display:flex;align-items:center;justify-content:center}
+/* 読み込み中：グレーのMOTIFが左から右へ黒に変わっていく */
+.lgfill{position:relative;display:inline-block;line-height:0}.lgfill img{height:18px}.lgfill .g{opacity:.18}
+.lgfill .b{position:absolute;left:0;top:0;clip-path:inset(0 100% 0 0);animation:lgfill 1.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes lgfill{0%{clip-path:inset(0 100% 0 0)}75%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
+body.dark .lgfill img{filter:invert(1)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(47,84,235,.1);color:#2f54eb;cursor:pointer}body.dark .tag{background:rgba(120,150,255,.18);color:#9db0ff}
+#lb-s::-webkit-scrollbar{display:none}
+.cb-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px}
+.cb-h b{font-size:28px;font-weight:700;letter-spacing:-.02em}.cb-h small{color:var(--sub);font-size:13px}
+.tagrow{display:flex;flex-direction:row;gap:6px;overflow-x:auto;margin:10px -20px 16px;padding:0 20px;scrollbar-width:none}.tagrow::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--card);color:var(--ink);font-size:12px;padding:6px 12px;border-radius:99px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card .ph{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:var(--sub)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:active .ph img{transform:scale(.97)}
+.card .gn{font-size:11px;color:var(--sub);margin:8px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tt{font-size:14px;font-weight:600;line-height:1.4;margin:0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 auto;height:clamp(220px,42vw,380px);max-width:88%;border-radius:16px;object-fit:cover;scroll-snap-align:center;background:var(--soft)}
+.cv-t{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:18px 2px 6px}
+.cv-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--sub);margin:0 2px 16px}
+.acts{display:flex;gap:8px;margin-bottom:6px}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:14px;border:0;font-size:14px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink)}
+.pill.pri{background:var(--ink);color:var(--bg)}
+.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.blk{margin-top:24px}.blk h3{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.04em;margin:0 2px 8px}
+.blk p{background:var(--card);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+.blk.key p{box-shadow:inset 3px 0 0 var(--accent)}
+.delc{display:block;margin:34px auto 0;border:0;background:none;color:#ff3b30;font-size:13px;cursor:pointer}
+.wrap.wide{max-width:1080px}.wrap.mid{max-width:720px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}}
+.card .tt{-webkit-line-clamp:1!important;white-space:nowrap;text-overflow:ellipsis;display:block!important}
+.vt{display:flex;gap:2px;background:var(--card);border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.vt button{border:0;background:none;width:32px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sub)}
+.vt button.on{background:var(--ink);color:var(--bg)}
+.vt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rows{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;position:relative}
+.row+.row:before{content:"";position:absolute;left:70px;right:0;top:0;height:1px;background:var(--line)}
+.row .th{width:44px;height:44px;border-radius:9px;overflow:hidden;flex:none;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--sub)}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row .tx{flex:1;min-width:0}
+.row .tx b,.row .tx small,.row .tx i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tx b{font-size:14.5px;font-weight:600}.row .tx i{font-style:normal;font-size:11px;color:var(--sub)}.row .tx small{font-size:12.5px;color:var(--sub)}
+.fab.wide{right:max(20px,calc(50% - 520px))}
+.ld{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .3s}
+.ld img{height:22px;filter:brightness(0) invert(1)}.ld div{font-size:13px;color:#fff;letter-spacing:.12em;font-weight:500}
+.ldbar{width:120px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;margin-top:14px}.ldbar i{display:block;width:40%;height:100%;background:#fff;animation:ldm 1s infinite ease-in-out}
+@keyframes ldm{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.ld.out{opacity:0;pointer-events:none}
+
+/* アート＋下のドック（全画面サイズ共通） */
+.art{display:block;margin:6px 0 0;color:inherit;text-decoration:none}
+.art .fr{height:clamp(220px,calc(100svh - 320px),640px);display:flex;align-items:center;justify-content:center}
+.art .fr img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0;box-shadow:0 12px 32px rgba(0,0,0,.14);opacity:0;transition:opacity .8s}
+.art .fr img.on{opacity:1}
+.art .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:14px 2px 0;font-size:12px;color:var(--sub);line-height:1.5}
+.art .cap b{display:block;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art .cap span{min-width:0}.art .cap em{font-style:normal;flex:none;font-size:11px;white-space:nowrap}
+body.dock .wrap{padding-bottom:150px}
+body.dock .foot{display:none}
+body.dock .home{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;margin:0!important;padding:12px 6px 10px;gap:4px;grid-template-columns:repeat(var(--n,5),1fr);align-items:end;border-radius:30px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+body.dark.dock .home{background:rgba(30,30,32,.72)}
+body.dock .app .ic{width:52px;height:52px;border-radius:14px}
+body.dock .app .ic svg{width:26px;height:26px}
+body.dock .app.on b{font-weight:700;color:var(--ink)}body.dock .app.on .ic{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
+.app.plus .ic{border-radius:50%!important;background:var(--accent);box-shadow:0 6px 18px rgba(47,84,235,.35)}
+.app.plus .ic svg{stroke:#fff;stroke-width:2.4}
+
+/* ギャラリー（社員・チームのホーム）：オープニングの黒からそのままつながる夜の美術館 */
+body.gallery{--bg:#0b0b0b;--ink:#f2f2f2;--sub:#8a8a8e;--soft:#1c1c1e;--card:#161618;--line:rgba(255,255,255,.08);background:#0b0b0b}
+body.gallery .top img,body.gallery .lg img{filter:invert(1)}
+body.gallery .av{background:#1c1c1e;color:#bbb}
+body.gallery .art .fr img{box-shadow:none}
+body.gallery .art .cap{margin-top:18px;align-items:flex-start}
+body.gallery .art .cap b{font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-style:italic;font-weight:400;font-size:16px;letter-spacing:.01em}
+body.gallery .art .cap span{font-size:11px;letter-spacing:.04em;color:#8a8a8e}
+body.gallery .art .cap em{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8e;padding-top:4px}
+body.gallery.dock .home{background:rgba(28,28,30,.68);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
+body.gallery .app b{color:#d8d8d8;font-weight:400;letter-spacing:.02em}
+body.gallery .app .ic{box-shadow:none}
+
+/* ホーム：1画面ぴったり。スクロールも引っぱりもしない */
+html.homev,html.homev body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.homev body.dock .wrap{padding-bottom:0}
+html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset-bottom)),640px)}
+
+/* ---------- PC（横幅1024px以上）：左にメニュー、右に中身 ---------- */
+.sd,.pcx{display:none}
+@media (min-width:1024px){
+  body.side #root{flex-direction:row;align-items:stretch}
+  body.side .sd{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;width:240px;flex:none;padding:30px 14px 22px;border-right:1px solid var(--line);background:var(--bg);z-index:5}
+  .sd-lg{height:18px;width:auto;align-self:flex-start;margin:0 12px 34px;cursor:pointer}
+  body.dark .sd-lg,body.gallery .sd-lg{filter:invert(1)}
+  .sd nav{display:flex;flex-direction:column;gap:2px}
+  .sd-it{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;cursor:pointer;color:var(--sub);font-size:14px;font-weight:500;transition:background .15s,color .15s}
+  .sd-it:hover{background:var(--soft);color:var(--ink)}
+  .sd-it.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+  .sd-it svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sd-it .x{margin-left:auto;width:13px;height:13px;opacity:.6}
+  .sd-h{font-size:11px;color:var(--sub);letter-spacing:.06em;margin:22px 12px 6px}
+  .sd-add{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;margin:22px 4px 0;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s}
+  .sd-add:active{transform:scale(.97)}
+  .sd-add svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+  .sd-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer}
+  .sd-me:hover{background:var(--soft)}
+  .sd-me .tx{min-width:0}.sd-me b,.sd-me small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sd-me b{font-size:13px;font-weight:600}.sd-me small{font-size:11px;color:var(--sub)}
+  .sd-ft{font-size:10px;letter-spacing:.14em;color:var(--sub);margin:12px 12px 0}
+  body.side .mn{flex:1;min-width:0;display:flex;flex-direction:column}
+  body.side .wrap{max-width:none;padding:30px 48px 48px}
+  body.side .wrap.wide{max-width:1240px;margin:0}
+  body.side .wrap.mid{max-width:860px;margin:0}
+  body.side .top img[alt=MOTIF]{display:none}
+  body.side .top{justify-content:flex-start}
+  body.side.dock .home,body.side .fab{display:none!important}
+  body.side.dock .wrap{padding-bottom:48px}
+  body.side .foot{display:none}
+  body.side .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:22px 18px}
+  body.side .card:hover .ph img{transform:scale(1.03)}
+  /* ホーム：左に大きく絵、右に今日の情報 */
+  body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:56px;align-items:center;height:100vh;padding-top:36px;padding-bottom:36px}
+  body.side .hw>.top{display:none}
+  body.side .hw .art{margin:0}
+  html.homev body.side .hw .art .fr{height:calc(100vh - 210px)}
+  body.side .pcx{display:flex;flex-direction:column;gap:30px;align-self:center}
+  .pcx-hi small{display:block;font-size:12px;color:var(--sub);letter-spacing:.04em}
+  .pcx-hi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-top:4px}
+  body.gallery .pcx-hi b{font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-weight:400;font-style:italic;font-size:30px}
+  .pcx h2{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;color:var(--sub);margin:0 2px 10px}
+  .pcx h2 button{border:0;background:none;color:var(--accent);font-size:12px;cursor:pointer}
+  .pcx,.pcx-c>*,.pcx-q>*{min-width:0}
+  .pcx-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .pcx-c .card .ph{aspect-ratio:4/3;border-radius:12px}
+  .pcx-c .card .tt{font-size:12.5px}
+  .pcx-c .sk{aspect-ratio:4/3;border-radius:12px;background:var(--soft)}
+  .pcx-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pcx-q>*{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--card);cursor:pointer;font-size:13px;font-weight:600;transition:transform .15s}
+  .pcx-q>*:hover{transform:translateY(-1px)}
+  .pcx-q .ic{width:30px;height:30px;border-radius:8px}.pcx-q .ic svg{width:17px;height:17px}
+  .pcx-q .ic .db{display:none}
+}
+</style></head><body>
+<div id="root"><div class="loading"><span class="lgfill"><img class="g" src="data:image/png;base64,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" alt="MOTIF"><img class="b" src="data:image/png;base64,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" alt=""></span></div></div>
+<script>
+/* 左にスライド → 赤いゴミ箱 → 「削除しますか？」 */
+var SWIPE_W = 76, SW_OPEN = null;
+function swBg(el) { while (el) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c; el = el.parentElement; } return '#fff'; }
+function swClose(o) { if (o) { o.row.style.transform = ''; if (SW_OPEN === o) SW_OPEN = null; } }
+function swipeDel(row, label, onDel) {
+  if (row.dataset.sw) return; row.dataset.sw = 1;
+  var cs = getComputedStyle(row), wrap = document.createElement('div');
+  wrap.style.cssText = 'position:relative;overflow:hidden;border-radius:' + cs.borderRadius + ';margin:' + cs.margin;
+  row.parentNode.insertBefore(wrap, row); wrap.appendChild(row);
+  var bg = swBg(row);
+  row.style.margin = '0'; row.style.position = 'relative'; row.style.zIndex = 1; row.style.background = bg; row.style.transition = 'transform .2s'; row.style.touchAction = 'pan-y';
+  var btn = document.createElement('button');
+  btn.setAttribute('aria-label', '削除');
+  btn.style.cssText = 'position:absolute;top:0;right:0;bottom:0;width:' + SWIPE_W + 'px;border:0;background:#ff3b30;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+  wrap.insertBefore(btn, row);
+  var me = { row: row }, x0 = 0, y0 = 0, dx = 0, on = false, moved = false, base = 0;
+  row.addEventListener('pointerdown', function (e) { if (e.button) return; on = true; moved = false; x0 = e.clientX; y0 = e.clientY; dx = 0; base = SW_OPEN === me ? -SWIPE_W : 0; if (SW_OPEN && SW_OPEN !== me) swClose(SW_OPEN); });
+  row.addEventListener('pointermove', function (e) {
+    if (!on) return; dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { moved = true; row.style.transition = 'none'; try { row.setPointerCapture(e.pointerId); } catch (er) {} }
+    if (moved) row.style.transform = 'translateX(' + Math.max(-SWIPE_W - 20, Math.min(0, base + dx)) + 'px)';
+  });
+  var end = function () { if (!on) return; on = false; row.style.transition = 'transform .2s';
+    if (moved) { if (base + dx < -SWIPE_W / 2) { row.style.transform = 'translateX(-' + SWIPE_W + 'px)'; SW_OPEN = me; } else swClose(me); } };
+  row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+  row.addEventListener('click', function (e) { if (moved || SW_OPEN === me) { e.preventDefault(); e.stopPropagation(); if (!moved) swClose(me); moved = false; } }, true);
+  btn.onclick = function (e) { e.preventDefault(); e.stopPropagation(); swConfirm(label, function () { wrap.style.transition = 'opacity .2s'; wrap.style.opacity = .4; onDel(function () { wrap.remove(); }, function () { wrap.style.opacity = 1; swClose(me); }); }, function () { swClose(me); }); };
+}
+function swConfirm(label, ok, cancel) {
+  var m = document.createElement('div');
+  m.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;padding:12px';
+  var dark = document.body.classList.contains('dark');
+  var c = dark ? '#1c1c1e' : '#fff', t = dark ? '#fff' : '#111', s = dark ? '#98989f' : '#6b7280';
+  m.innerHTML = '<div style="width:100%;max-width:420px;font-family:inherit"><div style="background:' + c + ';border-radius:14px;overflow:hidden;text-align:center">' +
+    '<div style="padding:16px 16px 12px;color:' + s + ';font-size:13px;line-height:1.5">「' + String(label || '').replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }) + '」を削除しますか？</div>' +
+    '<button id="sw-ok" style="display:block;width:100%;border:0;border-top:1px solid ' + (dark ? '#38383a' : '#e5e7eb') + ';background:none;color:#ff3b30;font-size:17px;padding:15px;cursor:pointer;font-family:inherit">削除する</button></div>' +
+    '<button id="sw-no" style="display:block;width:100%;margin-top:8px;border:0;border-radius:14px;background:' + c + ';color:' + t + ';font-weight:600;font-size:17px;padding:15px;cursor:pointer;font-family:inherit">キャンセル</button></div>';
+  document.body.appendChild(m);
+  m.onclick = function (e) { if (e.target === m) { m.remove(); cancel(); } };
+  m.querySelector('#sw-no').onclick = function () { m.remove(); cancel(); };
+  m.querySelector('#sw-ok').onclick = function () { m.remove(); ok(); };
+}
+document.addEventListener('pointerdown', function (e) { if (SW_OPEN && !SW_OPEN.row.parentNode.contains(e.target)) swClose(SW_OPEN); });
+
+var B = (function () { var q = new URLSearchParams(location.search); return { as: q.get('as') || '', k: q.get('k') || '', admin: q.get('p') === 'owner' && !!q.get('k') && !q.get('as'), contact: 'akito.mizutani@motif-tokyo.com' }; })();
+var MODE = 'member';
+var CL = MODE === 'client';
+var FN = CL ? { start: 'clStart', verify: 'clVerify', logout: 'clLogout', me: 'clMe' } : { start: 'ptStart', verify: 'ptVerify', logout: 'ptLogout', me: 'ptMe' };
+var TOK = CL ? 'motif_client_token' : 'motif_portal_token';
+var LOGO = 'data:image/png;base64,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';
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+var PV_WRITE = /^pt(LinkAdd|LinkDel|CaseFile|CaseAddShots|NewProject|Invite|SendInvite|Card|Upload|SetProfile|Logout|Stop|Kick)$/;
+function run(fn) {
+  if (B.as && PV_WRITE.test(fn)) return Promise.reject(new Error('見え方の確認中なので、保存はしません（実際にはここで保存されます）')); var a = Array.prototype.slice.call(arguments, 1); return new Promise(function (ok, ng) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(ng); r[fn].apply(r, a); }); }
+/* ダークモード：ロゴをタップで切り替え（この端末に記憶） */
+if (ls('motif_theme') === 'dark') document.body.classList.add('dark');
+
+var IC = {
+  card: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.8-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="8" r="2.4"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M14 14.5c.9-.6 1.9-.9 3-.9 2 0 3.5 1.2 4 3.9"/></svg>',
+  folder: '<svg viewBox="0 0 24 24"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5H12L10 5H4.5A1.5 1.5 0 0 0 3 6.5z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
+  globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>'
+};
+function initial(n) { n = String(n || '').trim(); return n ? n.charAt(0).toUpperCase() : '・'; }
+var SV = {
+  next: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  ext: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  back: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
+  person: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5M18 8v6M15 11h6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  up: '<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>',
+  find: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  eye: '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  drive: '<svg viewBox="0 0 24 24" style="stroke:none"><path d="M8.2 3.5h7.6l6.2 10.7-3.8 6.3L12 9.8z" fill="#ffba00"/><path d="M8.2 3.5L2 14.2l3.8 6.3L12 9.8z" fill="#0f9d58"/><path d="M5.8 20.5h12.4l3.8-6.3H9.6z" fill="#2684fc"/></svg>'
+};
+
+IC.chart = '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+IC.office = '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg>';
+IC.hand = '<svg viewBox="0 0 24 24"><path d="M4 12l4-4 4 2 4-3 4 4-6 6-2-2-2 2z"/><path d="M8 8l4 4"/></svg>';
+IC.eye2 = '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+IC.chat = '<svg viewBox="0 0 24 24"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg>';
+IC.cases = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg>';
+var ICOL = { card: '#ff9500', share: '#34c759', eye2: '#af52de', chart: '#5856d6', office: '#0a84ff', hand: '#ff6b3d', gear: '#8e8e93', globe: '#ff6b3d', folder: '#8e8e93', lock: '#5856d6' };
+function driveKey(n) { return /システム/.test(n) ? 'gear' : /経営/.test(n) ? 'chart' : /社内/.test(n) ? 'office' : /共有/.test(n) ? 'hand' : 'folder'; }
+function cIcon(k, drive, color) {
+  return '<span class="ic c" style="background:' + (color || ICOL[k] || '#8e8e93') + '">' + (IC[k] || IC.folder) + (drive ? '<span class="db">' + SV.drive + '</span>' : '') + '</span>';
+}
+var I = 0, D = null, OPEN = null;
+function tileHtml(url, ic, t, sub, kind, id) {
+  var mk = '<span class="mk' + (kind === 'ext' ? ' ext' : '') + '">' + (kind === 'ext' ? SV.ext : SV.next) + '</span>';
+  var inner = ic + mk + '<span><b>' + esc(t) + '</b><small>' + esc(sub || '') + '</small></span>';
+  return kind === 'ext' ? '<a class="tile" href="' + esc(url || '#') + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="tile"' + (id ? ' id="' + id + '"' : '') + '>' + inner + '</div>';
+}
+function goMark(kind) { return kind === 'ext' ? '<span class="go ext">' + SV.ext + '</span>' : '<span class="go">' + SV.next + '</span>'; }
+function icon(k) { return '<span class="ic f">' + (k === 'drive' ? SV.drive : (IC[k] || IC.folder)) + '</span>'; }
+function itemLink(url, ic, t, sub, kind) {
+  return '<a class="it" href="' + esc(url || '#') + '"' + (kind === 'ext' ? ' target="_blank" rel="noopener"' : '') + '>' + ic + '<span class="tx"><b>' + esc(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + goMark(kind) + '</a>';
+}
+var TY = function (m) {
+  if (/folder/.test(m)) return null;
+  if (/document/.test(m)) return ['DOC', '#2684fc'];
+  if (/spreadsheet/.test(m)) return ['XLS', '#0f9d58'];
+  if (/presentation/.test(m)) return ['PPT', '#f4b400'];
+  if (/pdf/.test(m)) return ['PDF', '#e5484d'];
+  if (/^image\//.test(m)) return ['IMG', '#8e8e93'];
+  if (/^video\//.test(m)) return ['MOV', '#8e8e93'];
+  return ['FILE', '#8e8e93'];
+};
+function ymd(t) { if (!t) return ''; var d = new Date(t); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+
+function loginView(step, email) {
+  var h = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><div class="hero">';
+  if (step === 1) {
+    h += '<div class="k">ログイン</div><h1>メールアドレスを入力</h1><p>ご登録のアドレスに確認コードをお送りします。</p>' +
+      '<input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(email || ls(TOK + '_email')) + '">' +
+      '<button class="go" id="go">確認コードを送る</button>';
+  } else {
+    h += '<div class="k">ログイン</div><h1>確認コードを入力</h1><p>' + esc(email) + ' に6桁のコードをお送りしました。</p>' +
+      '<input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">' +
+      '<button class="go" id="go">ログイン</button><button class="back" id="back">メールアドレスを入れ直す</button>';
+  }
+  h += '<div class="err" id="err"></div></div></div>';
+  $('root').innerHTML = h; opReady();
+  var go = $('go'), err = $('err');
+  var fail = function (e) { go.disabled = false; err.textContent = String(e.message || e).replace(/^Error:\s*/, ''); };
+  if (step === 1) {
+    $('em').onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
+    go.onclick = function () {
+      var em = $('em').value.trim().toLowerCase(); if (!em) return;
+      go.disabled = true; err.textContent = ''; go.textContent = '送信中…';
+      run(FN.start, em).then(function () { ls(TOK + '_email', em); loginView(2, em); }).catch(function (e) { go.textContent = '確認コードを送る'; fail(e); });
+    };
+  } else {
+    $('cd').focus();
+    $('cd').oninput = function () { if ($('cd').value.replace(/\D/g, '').length === 6) go.click(); };
+    $('back').onclick = function () { loginView(1, email); };
+    go.onclick = function () {
+      go.disabled = true; err.textContent = '';
+      run(FN.verify, email, $('cd').value.replace(/\D/g, '')).then(function (t) { ls(TOK, t); load(); }).catch(fail);
+    };
+  }
+}
+
+function dockItems(d, client) {
+  var app = function (url, ic, name, id) { return id ? '<div class="app" id="' + id + '" role="button">' + ic + '<b>' + esc(name) + '</b></div>' : '<a class="app" href="' + esc(url || '#') + '" target="_blank" rel="noopener">' + ic + '<b>' + esc(name) + '</b></a>'; };
+  var A = [app(d.driveUrl, '<span class="ic c" style="background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">' + SV.drive.replace('<svg', '<svg style="width:34px;height:34px"') + '</span>', 'Drive')];
+  if (d.slackUrl) A.push(app('', '<span class="ic c" style="background:#4a154b">' + IC.chat + '</span>', 'Slack', 'slk'));
+  (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
+  if (!client) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
+  if (!client && !d.preview || !client && d.preview) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
+  return A;
+}
+/* 下のアプリの並び（ホーム・Case Book 共通）。active の項目に印をつける */
+function dockHtml(d, active) { var A = dockItems(d, false); return '<div class="home" style="--n:' + A.length + '">' + A.join('') + '</div>'; }
+function markDock(id) { var el = $(id); if (el) el.classList.add('on'); }
+function bindDock() {
+  if ($('cases')) $('cases').onclick = casesView;
+  if ($('mcard')) $('mcard').onclick = mcardInfo;
+  if ($('slk')) $('slk').onclick = openSlack;
+  if ($('plusapp')) $('plusapp').onclick = jobs;
+}
+function mcardInfo() { alertBox('Name Card（名刺）：MOTIFの名刺の一覧が見えて、検索と登録ができます（「自分だけ」の名刺は見えません）'); }
+function openSlack() {
+    var team = 'T0CNL2RLXF0', mob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (mob) { try { window.top.location.href = 'slack://open?team=' + team; } catch (e) { location.href = 'slack://open?team=' + team; } }
+    else window.open('https://app.slack.com/client/' + team, '_blank', 'noopener');
+}
+/* ---------- PC：左のメニュー（スマホでは出ない。下のドックと同じ行き先） ---------- */
+var NAV = '';
+function sideHtml(d, active) {
+  var S = function (p) { return '<svg viewBox="0 0 24 24">' + p + '</svg>'; };
+  var ico = { home: S('<path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>'), cases: S('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'), card: S('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.8-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/>'), drive: S('<path d="M8.5 4h7l6 10.5-3.5 6h-12L2.5 14.5z"/><path d="M8.5 4l6.5 10.5h6.5M2.5 14.5h12.5l-3 6"/>'), slack: S('<path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>') };
+  var x = '<svg class="x" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
+  var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + it('cases', 'Case Book', ico.cases);
+  (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
+  h += '<div class="sd-h">Links</div>';
+  if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
+  if (d.slackUrl) h += it('slack', 'Slack', ico.slack, x);
+  h += '</nav><button class="sd-add" data-nav="add">' + SV.plus + 'Add</button>';
+  h += '<div class="sd-me" data-nav="me" role="button" tabindex="0"><span class="av">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span><span class="tx"><b>' + esc(d.name || '') + '</b><small>' + esc(d.email || '') + '</small></span></div>';
+  return h + '<div class="sd-ft">MOTIF — PARIS / TOKYO</div></aside>';
+}
+function bindSide() {
+  var sd = document.querySelector('.sd'); if (!sd) return;
+  var act = { home: function () { home(D); }, cases: casesView, mcard: mcardInfo, slack: openSlack, add: jobs, me: account };
+  sd.onclick = function (e) { var el = e.target.closest('[data-nav]'); if (el && act[el.dataset.nav]) act[el.dataset.nav](); };
+  sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
+}
+/* PCホームの右側：最近の Case Book（裏で読んだものを使う） */
+function fillPcx() {
+  var el = $('pcxc'); if (!el || !CASES) return;
+  var L = CASES.slice(0, 4);
+  el.innerHTML = L.length ? L.map(function (x) {
+    var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
+    return '<div class="card" data-pc="' + esc(x.id) + '"><div class="ph">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</div><div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
+  }).join('') : '<div class="empty" style="grid-column:1/-1;padding:0">まだありません。</div>';
+  Array.prototype.forEach.call(el.querySelectorAll('[data-pc]'), function (c) { c.onclick = function () { caseView(CASES.filter(function (y) { return y.id === c.dataset.pc; })[0]); }; });
+}
+function pcxHtml(d) {
+  var now = new Date(), hr = now.getHours(), W = '日月火水木金土';
+  var hi = hr < 5 ? 'こんばんは' : hr < 11 ? 'おはようございます' : hr < 18 ? 'こんにちは' : 'こんばんは';
+  var q = '';
+  if (d.driveUrl) q += '<a href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener"><span class="ic c" style="background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">' + SV.drive + '</span>Drive</a>';
+  if (d.slackUrl) q += '<div data-q="slack"><span class="ic c" style="background:#4a154b">' + IC.chat + '</span>Slack</div>';
+  (d.tools || []).forEach(function (t) { q += t.url ? '<a href="' + esc(t.url) + '" target="_top">' + cIcon('card') + esc(t.name) + '</a>' : '<div data-q="mcard">' + cIcon('card') + esc(t.name) + '</div>'; });
+  q += '<div data-q="add"><span class="ic c" style="background:var(--accent)">' + SV.plus.replace('<svg', '<svg style="stroke:#fff"') + '</span>Add</div>';
+  return '<section class="pcx"><div class="pcx-hi"><small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + W[now.getDay()] + '）</small><b>' + hi + (d.name ? '、' + esc(d.name) + 'さん' : '') + '</b></div>' +
+    '<div><h2>最近の Case Book<button data-q="cases">すべて見る</button></h2><div class="pcx-c" id="pcxc"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>' +
+    '<div><h2>すぐ開く</h2><div class="pcx-q">' + q + '</div></div></section>';
+}
+function opReady() { if (window.__opReady) window.__opReady(); }
+function home(d) {
+  D = d; OPEN = null;
+  var client = CL || d.kind === 'client';
+  var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
+  NAV = client ? '' : 'home';
+  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span></div>';
+  var A = dockItems(d, client);
+  if (!client) h += '<a class="art" id="art" target="_blank" rel="noopener"><div class="fr"><span class="lgfill"><img class="g" src="' + LOGO + '" alt=""><img class="b" src="' + LOGO + '" alt=""></span></div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span><em>&nbsp;</em></div></a>';
+  if (!client) h += pcxHtml(d);
+  h += '<div class="home" style="margin-top:' + (client ? 22 : 0) + 'px;--n:' + A.length + '">' + A.join('') + '</div>';
+  if (client && !d.preview) h += '<div class="pnote" style="margin-top:26px">' + esc(d.email) + ' の Google アカウントで開いてください。</div>';
+  h += '</div><div class="foot"><span>MOTIF — Paris / Tokyo</span></div>';
+  paint(h);
+  document.body.classList.toggle('dock', !client);
+  document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
+  document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
+  if ($('art')) showArt();
+  bindDock(); setTimeout(prefetchCases, 600); fillPcx();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, slack: openSlack, mcard: mcardInfo, add: jobs }[el.dataset.q]; });
+  try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
+  if ($('me')) $('me').onclick = account;
+}
+
+/* ---------- Case Book ---------- */
+var CASES = null, IMGC = {}, ART = null;
+/* ホームのアート：開くたびにランダム（同じ画面の中で戻ったときは同じ絵のまま） */
+function showArt() {
+  var put = function (a) {
+    if (!a || !$('art')) { if ($('art')) $('art').remove(); return; }
+    var fr = $('art').querySelector('.fr'), im = new Image();
+    im.alt = a.title; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); };
+    im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); } };
+    im.src = a.img; fr.innerHTML = ''; fr.appendChild(im);
+    $('art').querySelector('.cap span').innerHTML = '<b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', '));
+    $('art').href = a.url; $('art').querySelector('.cap em').textContent = (a.src || 'Public Domain') + ' ↗';
+  };
+  if (ART) return put(ART);
+  var next = function () { run('ptArt', tok(), B.as, B.k).then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };
+  var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
+  if (pre) { ART = pre; put(pre); ls('motif_art', ''); next(); return; }   // 前回の裏で用意した1枚をすぐ出す
+  run('ptArt', tok(), B.as, B.k).then(function (a) { ART = a; put(a); next(); }).catch(function () { put(null); });
+}
+/* 別ページへ移るとき：すぐに同じ見た目の読み込み画面を出す（待ち時間を感じさせない） */
+function goingTo(name, color) {
+  var o = document.createElement('div'); o.className = 'ld';
+  o.style.background = color || '#ff9500';
+  o.innerHTML = '<img src="' + LOGO + '" alt=""><div>' + esc(name) + '</div><span class="ldbar"><i></i></span>';
+  document.body.appendChild(o);
+  setTimeout(function () { if (o.parentNode) o.remove(); }, 15000);
+  return o;
+}
+/* Case Book はホームを開いた時点で裏で読んでおく（タップした瞬間に出る） */
+function prefetchCases() {
+  if (CASES || !D || D.kind === 'client') return;
+  run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; l.slice(0, 8).forEach(function (x) { if (x.image) { var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = x.image; } }); fillPcx(); }).catch(function () {});
+}
+function casesView() {
+  OPEN = { cases: 1 }; NAV = 'cases';
+  var TAG = '';
+  var VIEW = ls('motif_cbview') || 'grid';
+  var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
+    '<div class="cb-h"><b>Case Book</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
+    '<div class="tagrow" id="chips"></div><div id="cl"><div class="spin">読み込み中…</div></div></div>';
+  paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
+  $('bk').onclick = function () { home(D); };
+  var chips = function () {
+    var cnt = {}; (CASES || []).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 12);
+    $('chips').innerHTML = ['すべて'].concat(top).map(function (t, i) { var v = i ? t : ''; return '<button class="chip' + (v === TAG ? ' on' : '') + '" data-tg="' + esc(v) + '">' + esc(t) + '</button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tg]'), function (b) { b.onclick = function () { TAG = b.dataset.tg; chips(); draw(); }; });
+  };
+  var draw = function () {
+    var q = ($('cq').value || '').trim().toLowerCase();
+    var L = (CASES || []).filter(function (x) { return (!TAG || (x.tags || []).indexOf(TAG) >= 0) && (!q || [x.title, x.genre, x.summary, x.story, x.note, x.url].join(' ').toLowerCase().indexOf(q) >= 0); });
+    $('cn').textContent = (CASES || []).length ? (CASES || []).length + ' cases' : '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('on', b.dataset.v === VIEW); b.onclick = function () { VIEW = b.dataset.v; ls('motif_cbview', VIEW); draw(); }; });
+    var gen = function (x) { var g = (x.genre || '').split(/[｜|]/); return (g[1] || g[0] || '').trim(); };
+    if (VIEW === 'list' && L.length) {
+      $('cl').innerHTML = '<div class="rows">' + L.map(function (x) {
+        return '<div class="row" data-c="' + esc(x.id) + '"><span class="th">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</span>' +
+          '<span class="tx"><i>' + esc([gen(x), x.date].filter(Boolean).join('・')) + '</i><b>' + esc(x.title) + '</b><small>' + esc(x.summary || '概要は毎朝自動で入ります') + '</small></span>' + goMark('in') + '</div>';
+      }).join('') + '</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
+      return;
+    }
+    $('cl').innerHTML = L.length ? '<div class="grid">' + L.map(function (x) {
+      var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
+      return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</div>' +
+        '<div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
+    }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : '右下の ＋ から、リンク・画像・PDFを入れられます。') + '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
+  };
+  $('cq').oninput = draw;
+  var ld = null;
+  if (CASES) { chips(); draw(); } else ld = goingTo('Case Book', '#af52de');
+  var fin = function () { if (ld) { ld.classList.add('out'); var x = ld; ld = null; setTimeout(function () { x.remove(); }, 320); } };
+  run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; fin(); if (OPEN && OPEN.cases) { chips(); draw(); } }).catch(function (e) { fin(); $('cl').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
+}
+function caseView(x) {
+  if (!x) return; document.body.classList.remove('dock');
+  OPEN = { caseId: x.id }; NAV = 'cases';
+  var blk = function (t, v, key) { return v ? '<div class="blk' + (key ? ' key' : '') + '"><h3>' + t + '</h3><p>' + esc(v) + '</p></div>' : ''; };
+  var links = (x.links || []).filter(function (u) { return !x.file || u.indexOf(x.file) < 0; });
+  var h = '<div class="wrap mid"><div class="top"><button class="back" id="bk">' + SV.back + 'Case Book</button><img src="' + LOGO + '" alt="MOTIF"></div>';
+  h += '<div class="gal" id="shots">' + (x.image ? '<img id="pgimg" src="' + esc(x.image) + '" referrerpolicy="no-referrer" alt="">' : '') + '<span id="more" style="display:contents"></span></div>';
+  h += '<div class="cv-t">' + esc(x.title) + '</div><div class="cv-m">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + (x.tags || []).map(function (t) { return '<span class="chip" style="padding:3px 10px;font-size:11px">' + esc(t) + '</span>'; }).join('') + '</div>';
+  h += '<div class="acts">' + (x.file ? '<button class="pill pri" id="fo">' + SV.up + 'ファイルを開く</button>' : links.length ? '<a class="pill pri" href="' + esc(links[0]) + '" target="_blank" rel="noopener">記事を開く' + SV.ext + '</a>' : '') +
+    '<button class="pill" id="addshot">' + SV.cam + '<span>スクショを足す</span></button></div>';
+  if (links.length > 1) h += '<div class="cv-m" style="margin-top:8px">' + links.slice(1).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>'; }).join('') + '</div>';
+  h += blk('事例概要', x.summary) + blk('提案で使えるストーリー', x.story, true) + blk('補足情報', x.note);
+  if (!x.summary) h += '<div class="empty" style="text-align:center">概要とストーリーは、毎朝自動で入ります。</div>';
+  if (D.staff) h += '<button class="delc" id="delc">このケースを削除</button>';
+  h += '</div>';
+  paint(h);
+  $('bk').onclick = casesView;
+  if ($('fo')) $('fo').onclick = function () { caseOpen(x.id); };
+  var showShots = function () {
+    // 署名つきIDが一覧に入っているので、すぐ1枚ずつ並行して取りに行く（端末の中にも覚えておく）
+    var L = x.sh || [];
+    $('more').innerHTML = L.map(function (f, i) { return '<img id="sh' + i + '" alt="" style="width:200px">'; }).join('');
+    L.forEach(function (f, i) {
+      var put = function (r) {
+        var im = $('sh' + i); if (!im || !OPEN || OPEN.caseId !== x.id) return;
+        var live = $('pgimg') && $('pgimg').complete && $('pgimg').naturalWidth > 0;
+        if (r.page && live) { im.remove(); bindZoom(); return; }
+        im.src = r.src; im.style.width = 'auto'; bindZoom();
+      };
+      if (IMGC[f.f]) return put(IMGC[f.f]);
+      run('ptShot', tok(), B.as, B.k, f.f, f.s).then(function (r) { IMGC[f.f] = r; put(r); }).catch(function () { var im = $('sh' + i); if (im) im.remove(); });
+    });
+  };
+  if ($('delc')) $('delc').onclick = function () { swConfirm(x.title, function () { run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; casesView(); }).catch(alertBox); }, function () {}); };
+  bindZoom();
+  if (x.shots) showShots();
+  else if ($('pgimg')) $('pgimg').onerror = function () { this.remove(); };
+  if ($('addshot')) $('addshot').onclick = function () {
+    pickFile('image/*', false, true, function (fs) {
+      if (!fs.length) return; var out = [], n = 0;
+      $('addshot').querySelector('span').textContent = '保存しています…';
+      fs.slice(0, 8).forEach(function (f, i) { shrink(f, 1600, function (u) { out[i] = { data: b64(u), mime: 'image/jpeg' }; if (++n === Math.min(fs.length, 8)) {
+        run('ptCaseAddShots', tok(), B.as, B.k, x.id, out).then(function (l) { CASES = l; var y = l.filter(function (z) { return z.id === x.id; })[0]; caseView(y || x); }).catch(alertBox);
+      } }); });
+    });
+  };
+}
+/* 画像を全画面で見る：左右にスライドで次の画像へ（ネイティブのスクロールで軽く） */
+function bindZoom() {
+  var ims = Array.prototype.slice.call(document.querySelectorAll('#shots img')).filter(function (im) { return im.getAttribute('src'); });
+  ims.forEach(function (im, i) { im.style.cursor = 'zoom-in'; im.onclick = function () { lightbox(ims.map(function (x) { return x.src; }), i); }; });
+}
+function lightbox(srcs, start) {
+  var m = document.createElement('div');
+  m.style.cssText = 'position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column';
+  m.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;color:#fff;font-size:14px"><span id="lb-n"></span>' +
+    '<button id="lb-x" aria-label="閉じる" style="background:rgba(255,255,255,.15);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer">×</button></div>' +
+    '<div id="lb-s" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch">' +
+    srcs.map(function (s) { return '<div style="flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center"><img src="' + s + '" style="max-width:100%;max-height:100%;object-fit:contain"></div>'; }).join('') + '</div>';
+  document.body.appendChild(m); document.body.style.overflow = 'hidden';
+  var sc = m.querySelector('#lb-s'), n = m.querySelector('#lb-n');
+  var cur = function () { return Math.round(sc.scrollLeft / sc.clientWidth); };
+  var label = function () { n.textContent = srcs.length > 1 ? (cur() + 1) + ' / ' + srcs.length : ''; };
+  sc.scrollLeft = start * sc.clientWidth; label();
+  sc.addEventListener('scroll', label, { passive: true });
+  var close = function () { m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); };
+  var key = function (e) { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') sc.scrollBy({ left: sc.clientWidth, behavior: 'smooth' }); if (e.key === 'ArrowLeft') sc.scrollBy({ left: -sc.clientWidth, behavior: 'smooth' }); };
+  document.addEventListener('keydown', key);
+  m.querySelector('#lb-x').onclick = close;
+}
+function slackSetup() {
+  sheet('<h3>Slackの連携</h3><div class="spin">確認中…</div>');
+  run('ptSlackStatus', B.k).then(function (st) {
+    sheet('<h3>Slackの連携</h3>' +
+      '<div class="msg" style="text-align:left;margin:0 4px 12px">' + (st.on ? 'つながっています。案件を作るとチャンネルができて、招待した人は Slack に入った時点で、その案件のチャンネルに自動で入ります（1時間ごとに確認）。' : 'Slack の連携ページに出た合言葉（xoxp- で始まる文字）を貼ってください。') + '</div>' +
+      '<input class="fld" id="stk" type="password" autocomplete="off" placeholder="' + (st.on ? '合言葉（変えるときだけ）' : '合言葉 xoxp-…') + '">' +
+      '<input class="fld" id="sjn" type="url" placeholder="Slackの参加リンク https://join.slack.com/…" value="' + esc(st.join) + '">' +
+      '<button class="primary" id="go">' + SV.ok + '保存して同期</button><div class="msg" id="msg"></div>');
+    $('go').onclick = function () {
+      $('go').disabled = true; $('go').style.opacity = .5; $('msg').textContent = 'つないでいます…';
+      run('ptSlackSetup', B.k, $('stk').value, $('sjn').value).then(function (r) {
+        D.slackOn = r.on;
+        done(r.on ? 'つながりました' : '保存しました', r.sync && r.sync.log && r.sync.log.length ? r.sync.log.length + '件をチャンネルに追加しました' : (r.sync && r.sync.error ? r.sync.error : '同期しました'));
+      }).catch(function (e) { $('go').disabled = false; $('go').style.opacity = 1; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+    };
+  }).catch(alertBox);
+}
+function caseOpen(id) {
+  var w = window.open('', '_blank');
+  if (w) w.document.write('<p style="font:15px sans-serif;padding:24px">開いています…</p>');
+  run('ptCaseOpen', tok(), B.as, B.k, id).then(function (r) {
+    var bin = atob(r.data), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([u], { type: r.mime }));
+    if (w) w.location.href = url; else location.href = url;
+  }).catch(function (e) { if (w) w.close(); alertBox(e); });
+}
+function jobCase() {
+  var s = sheet('<h3>事例を入れる</h3><div class="list"><div class="it" id="cz1"><span class="ic c" style="background:#2f54eb">' + SV.link + '</span><span class="tx"><b>リンクを貼る</b><small>タイトルと画像は自動で付きます</small></span>' + goMark('in') + '</div>' +
+    '<div class="it" id="cz2"><span class="ic c" style="background:#af52de">' + SV.up + '</span><span class="tx"><b>画像・PDFを選ぶ</b><small>写真を撮ってもOK</small></span>' + goMark('in') + '</div></div>');
+  $('cz1').onclick = jobLink;
+  $('cz2').onclick = function () {
+    pickFile('image/*,application/pdf', false, false, function (fs) {
+      if (!fs.length) return; var f = fs[0];
+      if (f.size > 25 * 1024 * 1024) { alertBox('25MBまでです。'); return; }
+      var img = /^image\//.test(f.type);
+      var go = function (data, mime, thumb, prev) {
+        sheet('<h3>事例を入れる</h3>' + (prev ? '<img class="prev" src="' + prev + '">' : '<div class="notice">' + SV.info + '<span>' + esc(f.name) + '</span></div>') +
+          '<input class="fld" id="ct" placeholder="タイトル" value="' + esc(f.name.replace(/\.\w+$/, '')) + '"><textarea class="fld" id="cn" placeholder="ひとこと（任意）"></textarea>' +
+          '<button class="primary" id="go">' + SV.ok + '入れる</button><div class="msg" id="msg"></div>');
+        $('go').onclick = function () {
+          $('go').disabled = true; $('go').style.opacity = .5; $('msg').textContent = '保存しています…';
+          run('ptCaseFile', tok(), B.as, B.k, { data: b64(data), mime: mime, name: f.name, title: $('ct').value, note: $('cn').value, thumb: thumb })
+            .then(function (l) { CASES = l; closeSheet(); casesView(); if (l[0]) caseView(l[0]); }).catch(function (e) { $('go').disabled = false; $('go').style.opacity = 1; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+        };
+      };
+      if (img) shrink(f, 2400, function (u) { shrink(f, 220, function (t) { go(u, 'image/jpeg', t, u); }); });
+      else { var r = new FileReader(); r.onload = function () { go(r.result, f.type || 'application/pdf', '', ''); }; r.readAsDataURL(f); }
+    });
+  };
+}
+function jobProject() {
+  sheet('<h3>案件を作る</h3><input class="fld" id="pn" placeholder="案件名（例：〇〇社 展示会2027）"><div class="msg" style="text-align:left;margin:0 4px 10px">「共有」のドライブにフォルダができます。</div>' +
+    '<button class="primary" id="go">' + SV.ok + '作る</button><div class="msg" id="msg"></div>');
+  $('go').onclick = function () {
+    var n = $('pn').value.trim(); if (!n) { $('msg').textContent = '案件名を入れてください'; return; }
+    $('go').disabled = true; $('go').style.opacity = .5; $('msg').textContent = 'フォルダを作っています…';
+    run('ptNewProject', tok(), B.as, B.k, n).then(function (p) {
+      D.projects = (D.projects || []).concat([{ id: p.id, name: p.name, type: 'project', url: p.url }]);
+      var s = sheet('<div class="done">' + SV.ok + '<b>' + esc(p.name) + ' を作りました</b><small>次に、チームやクライアントを招待できます</small></div>' +
+        '<button class="primary" id="iv">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + 'この案件に人を招待</button>' +
+        '<div class="list" style="margin-top:10px">' + itemLink(p.url, icon('drive'), 'ドライブで開く', '', 'ext') + '</div>');
+      $('iv').onclick = function () { jobInvite(p.id); };
+    }).catch(function (e) { $('go').disabled = false; $('go').style.opacity = 1; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+  };
+}
+
+/* ---------- ＋ やりたいこと ---------- */
+function sheet(html) {
+  closeSheet();
+  var m = document.createElement('div'); m.className = 'mask'; m.id = 'mask';
+  var s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet'; s.innerHTML = '<div class="grab"></div>' + html;
+  document.body.appendChild(m); document.body.appendChild(s);
+  requestAnimationFrame(function () { m.classList.add('on'); s.classList.add('on'); });
+  m.onclick = closeSheet;
+  return s;
+}
+function closeSheet() { var m = $('mask'), s = $('sheet'); if (m) m.remove(); if (s) s.remove(); }
+function tok() { return B.as ? '' : ls(TOK); }
+function jobs() {
+  var items = [];
+  if (D.staff) items.push(['card', SV.cam, '名刺を撮る', '撮るだけで読み取って、Name Cardに保存']);
+  items.push(['cs', SV.link, '事例を入れる', 'リンク・画像・PDFをCase Bookに']);
+  if (D.staff) items.push(['pj', IC.folder, '案件を作る', '共有ドライブにフォルダを作る']);
+  if (D.staff) items.push(['inv', SV.person, '人を招待', (D.owner ? '社員・' : '') + 'チーム・クライアントを登録して、すぐリンクを渡す']);
+  var s = sheet('<h3>やりたいこと</h3><div class="list">' + items.map(function (x) {
+    return '<div class="it" data-job="' + x[0] + '"><span class="ic c" style="background:' + ({ inv: '#ff2d55', card: '#ff9500', cs: '#af52de', pj: '#34c759' })[x[0]] + '">' + x[1] + '</span><span class="tx"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + goMark('in') + '</div>';
+  }).join('') + '</div>');
+  Array.prototype.forEach.call(s.querySelectorAll('[data-job]'), function (el) { el.onclick = function () { ({ inv: function () { jobInvite(); }, card: jobCard, cs: jobCase, pj: jobProject })[el.dataset.job](); }; });
+}
+function done(title, sub) {
+  var s = $('sheet'); if (!s) return;
+  s.innerHTML = '<div class="grab"></div><div class="done">' + SV.ok + '<b>' + esc(title) + '</b><small>' + esc(sub || '') + '</small></div><button class="primary" id="ok2">閉じる</button>';
+  $('ok2').onclick = closeSheet;
+}
+function pickFile(accept, capture, multiple, cb) {
+  var i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (capture) i.setAttribute('capture', 'environment'); if (multiple) i.multiple = true;
+  i.onchange = function () { cb(Array.prototype.slice.call(i.files)); }; i.click();
+}
+function shrink(file, max, cb) {   // 写真は小さくしてから送る（速く・軽く）
+  var r = new FileReader();
+  r.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.86));
+    };
+    img.onerror = function () { cb(r.result); };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+function scanify(url, cb) {   // 撮った写真をスキャン風に（白い背景・くっきり）。端末の中だけで処理
+  var img = new Image();
+  img.onload = function () {
+    var c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    var x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data, n = p.length / 4, hist = new Uint32Array(256);
+    for (var i = 0; i < p.length; i += 16) hist[(p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0]++;
+    var tot = 0, k, lo = 0, hi = 255, all = n / 4;
+    for (k = 0; k < 256; k++) { tot += hist[k]; if (tot > all * 0.02) { lo = k; break; } }
+    tot = 0; for (k = 255; k >= 0; k--) { tot += hist[k]; if (tot > all * 0.25) { hi = k; break; } }
+    if (hi - lo < 40) { cb(url); return; }
+    var lut = new Uint8ClampedArray(256), sc = 255 / (hi - lo);
+    for (k = 0; k < 256; k++) { var v = (k - lo) * sc; lut[k] = v < 0 ? 0 : v > 255 ? 255 : 255 * Math.pow(v / 255, 1.15); }
+    for (i = 0; i < p.length; i += 4) { p[i] = lut[p[i]]; p[i + 1] = lut[p[i + 1]]; p[i + 2] = lut[p[i + 2]]; }
+    x.putImageData(d, 0, 0);
+    cb(c.toDataURL('image/jpeg', 0.88));
+  };
+  img.onerror = function () { cb(url); };
+  img.src = url;
+}
+function b64(dataUrl) { return String(dataUrl).split(',')[1]; }
+
+
+/* ---------- アカウント（アイコンを押すと開く） ---------- */
+function account() {
+  var client = CL || D.kind === 'client', ext = client || D.kind === 'team';
+  var dark = document.body.classList.contains('dark');
+  var h = '<div style="text-align:center;padding:4px 0 14px"><span class="av" style="width:76px;height:76px;margin:0 auto;font-size:28px" id="bigav">' + (D.photo ? '<img src="' + esc(D.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(D.name || D.email))) + '</span>' +
+    '<div style="font-size:19px;font-weight:700;margin-top:10px">' + esc(D.name || '') + (client ? ' 様' : '') + '</div><div style="font-size:12px;color:var(--sub)">' + esc(D.email) + '</div></div>';
+  h += '<div class="list">' +
+    '<div class="it" id="a-name"><span class="ic f">' + SV.person + '</span><span class="tx"><b>名前を変える</b><small>' + esc(D.name || '') + '</small></span>' + goMark('in') + '</div>' +
+    '<div class="it" id="a-photo"><span class="ic f">' + SV.cam + '</span><span class="tx"><b>写真を変える</b><small>' + (D.photo ? '今の写真を差し替え' : 'Googleの写真が使われます') + '</small></span>' + goMark('in') + '</div>' +
+    '</div>';
+  h += '<div class="seg" style="margin-top:12px"><button data-t="light"' + (dark ? '' : ' class="on"') + '>ライト</button><button data-t="dark"' + (dark ? ' class="on"' : '') + '>ダーク</button></div>';
+  if (D.owner) {
+    h += '<p class="sub2" style="margin-top:16px">表示を切り替える（見るだけ）</p><div class="list">' + (D.viewAs || []).map(function (v) {
+      return '<a class="it" href="' + esc(v.url) + '"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>' + esc(v.label) + '</b><small>その人に見えている形</small></span>' + goMark('in') + '</a>'; }).join('') + '</div>';
+    h += '<p class="sub2" style="margin-top:16px">管理（彬人さんだけ）</p><div class="list">' +
+      '<div class="it" id="a-ppl"><span class="ic f">' + SV.person + '</span><span class="tx"><b>人の管理</b><small>誰に何が見えているか・止める</small></span>' + goMark('in') + '</div>' +
+      '<div class="it" id="a-slk"><span class="ic f">' + IC.chat + '</span><span class="tx"><b>Slackの連携</b><small>' + (D.slackOn ? 'つながっています・招待と案件で自動' : 'まだつながっていません') + '</small></span>' + goMark('in') + '</div>' +
+      (D.adminLinks && D.adminLinks.share ? '<a class="it" href="' + esc(D.adminLinks.share) + '" target="_blank" rel="noopener"><span class="ic f">' + IC.share + '</span><span class="tx"><b>共有管理</b><small>案件と共有の細かい設定</small></span>' + goMark('ext') + '</a>' : '') +
+      (D.adminLinks && D.adminLinks.system ? '<a class="it" href="' + esc(D.adminLinks.system) + '" target="_blank" rel="noopener"><span class="ic f">' + IC.gear + '</span><span class="tx"><b>システムのドライブ</b><small>プログラム・名簿・リンクの控え</small></span>' + goMark('ext') + '</a>' : '') +
+      '</div>';
+  }
+  if (ext) h += '<div class="list" style="margin-top:14px"><div class="it" id="a-out"><span class="tx"><b style="color:#e5484d;text-align:center">ログアウト</b></span></div></div>';
+  var s = sheet(h);
+  Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (b) { b.onclick = function () {
+    var dk = b.dataset.t === 'dark'; document.body.classList.toggle('dark', dk); ls('motif_theme', dk ? 'dark' : 'light');
+    Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('a-name').onclick = function () {
+    var s2 = sheet('<h3>名前を変える</h3><input class="fld" id="nn" value="' + esc(D.name || '') + '" placeholder="名前"><button class="primary" id="go">保存</button><div class="msg" id="msg"></div>');
+    $('nn').focus();
+    $('go').onclick = function () { $('go').disabled = true; run('ptSetProfile', tok(), B.as, B.k, { name: $('nn').value }).then(function () { D.name = $('nn').value.trim() || D.name; home(D); account(); }).catch(function (e) { $('go').disabled = false; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }); };
+  };
+  $('a-photo').onclick = function () {
+    pickFile('image/*', false, false, function (fs) {
+      if (!fs.length) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var img = new Image();
+        img.onload = function () {   // 正方形に切って小さくする
+          var S = 112, c = document.createElement('canvas'); c.width = c.height = S;
+          var m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
+          c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, S, S);
+          var q = .82, u = c.toDataURL('image/jpeg', q); while (u.length > 8400 && q > .3) { q -= .1; u = c.toDataURL('image/jpeg', q); }
+          run('ptSetProfile', tok(), B.as, B.k, { photo: u }).then(function () { D.photo = u; home(D); account(); }).catch(alertBox);
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(fs[0]);
+    });
+  };
+  if ($('a-ppl')) $('a-ppl').onclick = function () { closeSheet(); adminView(); };
+  if ($('a-slk')) $('a-slk').onclick = slackSetup;
+  if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
+}
+function jobInvite(preId) {
+  var kind = 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
+  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button></div>' +
+    '<input class="fld" id="nm" placeholder="名前（例：奥村 太郎）"><input class="fld" id="em2" type="email" placeholder="メールアドレス">' +
+    '<div id="pjw"><select class="fld" id="pj">' + pj.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + '<option value="">＋ 新しい案件を作る</option></select>' +
+    '<input class="fld" id="np" placeholder="新しい案件名（例：〇〇社 展示会2027）"></div>' +
+    '<div class="msg" id="hint" style="text-align:left;margin:0 4px 10px"></div><button class="primary" id="go">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + '招待する</button><div class="msg" id="msg"></div>');
+  var hint = { staff: '経営・社内・共有のドライブに入り、Name Card（名刺）も使えるようになります。', team: '選んだ案件のフォルダを編集できるようになります。', client: '選んだ案件のフォルダを見て、コメントできるようになります。中身はすべて見えます。' };
+  var upd = function () {
+    $('pjw').style.display = kind === 'staff' ? 'none' : '';
+    $('np').style.display = kind !== 'staff' && !$('pj').value ? '' : 'none';
+    $('hint').textContent = hint[kind];
+  };
+  Array.prototype.forEach.call(s.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { kind = b.dataset.k; Array.prototype.forEach.call(s.querySelectorAll('[data-k]'), function (x) { x.classList.toggle('on', x === b); }); upd(); }; });
+  if (preId) $('pj').value = preId;
+  $('pj').onchange = upd; upd();
+  $('go').onclick = function () {
+    var v = { kind: kind, name: $('nm').value.trim(), email: $('em2').value.trim(), projectId: kind === 'staff' ? '' : $('pj').value, newProject: $('np').value.trim() };
+    if (!v.email) { $('msg').textContent = 'メールアドレスを入れてください'; return; }
+    $('go').disabled = true; $('go').style.opacity = .5; $('msg').textContent = '登録して、ドライブに共有しています…';
+    run('ptInvite', tok(), B.as, B.k, v).then(function (r) {
+      var pn = kind === 'staff' ? '' : (v.projectId ? (pj.filter(function (p) { return p.id === v.projectId; })[0] || {}).name : v.newProject);
+      var s2 = sheet('<div class="done">' + SV.ok + '<b>' + esc(v.name || v.email) + (kind === 'client' ? ' 様' : ' さん') + 'を登録しました</b><small>このリンクを送ればすぐ使えます</small></div>' +
+        '<textarea class="fld" id="txt" style="min-height:180px;font-size:13px">' + esc(r.text) + '</textarea>' +
+        '<button class="primary" id="mail">' + SV.ok.replace('<svg', '<svg style="stroke:#fff"') + 'この文面をメールで送る</button>' +
+        '<div class="list" style="margin-top:10px"><div class="it" id="cp"><span class="ic f">' + SV.copy + '</span><span class="tx"><b>文面をコピー</b><small>LINEやSlackで送るとき</small></span><span class="act">コピー</span></div></div><div class="msg" id="msg2"></div>');
+      $('cp').onclick = function () { var t = $('txt').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('cp').querySelector('.act').innerHTML = SV.ok + 'コピーしました'; }).catch(function () { $('txt').select(); }); };
+      $('mail').onclick = function () {
+        $('mail').disabled = true; $('mail').style.opacity = .5; $('msg2').textContent = '送っています…';
+        run('ptSendInvite', tok(), B.as, B.k, kind, v.name, v.email, pn || '', $('txt').value).then(function () { done('送りました', v.email + ' に招待メールを送りました'); load(); })
+          .catch(function (e) { $('mail').disabled = false; $('mail').style.opacity = 1; $('msg2').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+      };
+      load();
+    }).catch(function (e) { $('go').disabled = false; $('go').style.opacity = 1; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+  };
+}
+function jobCard() {
+  pickFile('image/*', true, false, function (fs) {
+    if (!fs.length) return;
+    shrink(fs[0], 1800, function (raw) { scanify(raw, function (url) {
+      // 彬人さんは「MOTIF」か「自分用」かを、登録ボタンそのもので選ぶ（見落とさないように2つの大きなボタン）
+      var s = sheet('<h3>名刺を登録</h3><img class="prev" src="' + url + '">' +
+        '<input class="fld" id="ctx" placeholder="きっかけ・場所（任意）例：〇〇展示会">' +
+        '<button class="primary" id="go" data-r="motif">' + SV.ok + (D.owner ? 'MOTIFに登録' : '登録する') + '</button>' +
+        (D.owner ? '<button class="primary" id="go2" data-r="private" style="background:#3a3a3c;margin-top:8px">' + SV.ok + '自分用に登録</button>' : '') +
+        '<div class="msg" id="msg"></div>');
+      var send = function (route) {
+        ['go', 'go2'].forEach(function (i) { if ($(i)) { $(i).disabled = true; $(i).style.opacity = .5; } });
+        $('msg').textContent = '読み取っています…（10秒ほど）';
+        run('ptCard', tok(), B.as, B.k, { data: b64(url), mime: 'image/jpeg', context: $('ctx').value, route: route })
+          .then(function (r) { done(route === 'private' ? '自分用に登録しました' : '登録しました', [r.name, r.company].filter(Boolean).join('・') || 'Name Cardに入りました'); })
+          .catch(function (e) { ['go', 'go2'].forEach(function (i) { if ($(i)) { $(i).disabled = false; $(i).style.opacity = 1; } }); $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+      };
+      $('go').onclick = function () { send('motif'); };
+      if ($('go2')) $('go2').onclick = function () { send('private'); };
+    }); });
+  });
+}
+function jobLink() {
+  var s = sheet('<h3>リンクを貼る</h3><input class="fld" id="url" type="url" inputmode="url" placeholder="https://…"><textarea class="fld" id="note" placeholder="ひとこと（任意）"></textarea>' +
+    '<button class="primary" id="go">' + SV.link.replace('<svg', '<svg style="stroke:#fff"') + '入れる</button><div class="msg" id="msg"></div>');
+  if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (t) { if (/^https?:\/\//.test(t.trim()) && !$('url').value) $('url').value = t.trim(); }).catch(function () {});
+  $('go').onclick = function () {
+    var u = $('url').value.trim(); if (!u) { $('msg').textContent = 'URLを貼ってください'; return; }
+    $('go').disabled = true; $('go').style.opacity = .5; $('msg').textContent = 'ページの情報を取っています…';
+    run('ptLinkAdd', tok(), B.as, B.k, u, $('note').value).then(function (l) { CASES = l; closeSheet(); casesView(); if (l[0]) caseView(l[0]); })
+      .catch(function (e) { $('go').disabled = false; $('go').style.opacity = 1; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+  };
+}
+function jobUp(pre) {
+  var pj = D.projects.filter(function (p) { return D.staff || p.side === 'team'; });
+  var s = sheet('<h3>どの案件に入れますか</h3><div class="list">' + pj.map(function (p, i) {
+    return '<div class="it" data-u="' + i + '">' + icon('folder') + '<span class="tx"><b>' + esc(p.name) + '</b><small>' + (p.clients ? 'クライアントも見られます' : 'チームだけ') + '</small></span>' + goMark('in') + '</div>'; }).join('') + '</div>');
+  Array.prototype.forEach.call(s.querySelectorAll('[data-u]'), function (el) { el.onclick = function () {
+    var p = pj[+el.dataset.u];
+    pickFile('*/*', false, true, function (fs) {
+      if (!fs.length) return;
+      var s2 = sheet('<h3>' + esc(p.name) + ' に入れる</h3>' + (p.clients ? '<div class="notice">' + SV.info + '<span>この案件はクライアントも見られます。</span></div>' : '') +
+        '<div class="list" style="margin-top:10px">' + fs.map(function (f) { return '<div class="it"><span class="ic f">' + SV.up + '</span><span class="tx"><b>' + esc(f.name) + '</b><small>' + Math.max(1, Math.round(f.size / 1024)) + ' KB</small></span></div>'; }).join('') + '</div>' +
+        '<button class="primary" id="go">' + SV.up.replace('<svg', '<svg style="stroke:#fff"') + fs.length + '件を入れる</button><div class="msg" id="msg"></div>');
+      $('go').onclick = function () {
+        $('go').disabled = true; $('go').style.opacity = .5; var n = 0;
+        var next = function () {
+          if (n >= fs.length) { done(fs.length + '件を入れました', p.name + ' のフォルダに保存しました'); return; }
+          var f = fs[n]; $('msg').textContent = (n + 1) + ' / ' + fs.length + '：' + f.name;
+          if (f.size > 25 * 1024 * 1024) { $('msg').textContent = f.name + ' は大きすぎます（25MBまで）。ドライブから直接入れてください。'; return; }
+          var send = function (url, mime, name) { run('ptUpload', tok(), B.as, B.k, p.id, { data: b64(url), mime: mime, name: name }).then(function () { n++; next(); }).catch(function (e) { $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }); };
+          if (/^image\/(jpeg|png|heic|heif|webp)/.test(f.type) && f.size > 4 * 1024 * 1024) shrink(f, 3000, function (u) { send(u, 'image/jpeg', f.name.replace(/\.\w+$/, '') + '.jpg'); });
+          else { var r = new FileReader(); r.onload = function () { send(r.result, f.type || 'application/octet-stream', f.name); }; r.readAsDataURL(f); }
+        };
+        next();
+      };
+    });
+  }; });
+}
+
+function filterAll(q, nh) {
+  q = q.trim().toLowerCase(); var hit = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.wrap .it, .wrap .tile'), function (el) { var ok = !q || el.textContent.toLowerCase().indexOf(q) >= 0; el.style.display = ok ? '' : 'none'; if (ok) hit++; });
+  Array.prototype.forEach.call(document.querySelectorAll('.wrap .sec'), function (s) { if (s.querySelector('details')) { s.style.display = q ? 'none' : ''; return; } var any = s.querySelector('.it:not([style*="none"]), .tile:not([style*="none"])'); s.style.display = (!q || any) ? '' : 'none'; });
+  nh.style.display = q && !hit ? 'block' : 'none';
+}
+
+/* ---------- 管理（彬人さんだけ） ---------- */
+var PEOPLE = null;
+var KIND = { staff: '社員', team: 'チーム', client: 'クライアント' };
+function adminView() {
+  OPEN = null;
+  var h = '<div class="wrap"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>';
+  h += '<div class="ptitle">みんなの見え方</div><div class="pnote">誰に何が見えているかの一覧です。間違っていたら、その場で止められます。</div>';
+  h += '<div id="ppl"><div class="spin">読み込み中…</div></div></div>';
+  paint(h);
+  $('bk').onclick = function () { home(D); };
+  run('ptPeople', B.k).then(function (r) {
+    PEOPLE = r;
+    var out = '<div class="sec"><h2>送るリンク</h2><div class="list"><div class="it" data-copy="' + esc(r.link) + '"><span class="ic f">' + SV.copy + '</span><span class="tx"><b>みんなに送るリンク</b><small>社員・チーム・クライアント共通</small></span><span class="act">コピー</span></div></div></div>';
+    ['staff', 'team', 'client'].forEach(function (k) {
+      var list = r.people.filter(function (p) { return p.kind === k; });
+      var rows = list.map(function (p) {
+        var i = r.people.indexOf(p);
+        var sub = (k === 'staff' ? 'ドライブ全体' : p.projects.length + '件の案件') + (p.devices ? '・ログイン中 ' + p.devices + '台' : '');
+        return '<div class="it" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(sub) + '</small></span>' + goMark('in') + '</div>';
+      }).join('');
+      var sample = k === 'staff' ? '' : itemLink(r.link + '&k=' + B.k + '&as=' + (k === 'client' ? '__sample_client' : '__sample'), '<span class="ic f">' + SV.eye + '</span>', 'サンプルで見る', KIND[k] + 'にはこう見えます', 'ext');
+      out += '<div class="sec"><h2>' + KIND[k] + '<em>' + list.length + '</em></h2><div class="list">' + (rows || '<div class="empty">まだいません。</div>') + sample + '</div></div>';
+    });
+    $('ppl').innerHTML = out;
+    paint(document.getElementById('root').innerHTML);
+    $('bk').onclick = function () { home(D); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { personView(PEOPLE.people[+el.dataset.p]); }; });
+  }).catch(function (e) { $('ppl').innerHTML = '<div class="empty">' + esc(String(e.message || e)) + '</div>'; });
+}
+var ARM = null;
+function twice(btn, key, label, go) {
+  if (ARM === key) { ARM = null; go(); return; }
+  ARM = key; var o = btn.textContent; btn.textContent = label;
+  setTimeout(function () { if (ARM === key) { ARM = null; btn.textContent = o; } }, 4000);
+}
+function personView(p) {
+  var h = '<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + 'みんなの見え方</button><img src="' + LOGO + '" alt="MOTIF"></div>';
+  h += '<div class="ptitle">' + esc(p.name || p.email) + '</div><div class="pnote">' + esc(p.email) + '・' + KIND[p.kind] + '</div>';
+  h += '<a class="primary" href="' + esc(p.preview) + '" target="_blank" rel="noopener">' + SV.eye.replace('<svg', '<svg style="stroke:#fff"') + 'この人の画面を見る' + SV.ext + '</a>';
+  if (p.kind === 'staff') h += '<div class="notice">' + SV.info + '<span>社員はドライブ全体のメンバーです。ドライブから外すときは「共有管理」を使ってください。</span></div>';
+  if (p.projects.length) h += '<div class="sec"><h2>見えている案件<em>' + p.projects.length + '</em></h2><div class="list">' + p.projects.map(function (x, i) {
+    return '<div class="it"><span class="ic f">' + IC.folder + '</span><span class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span><button class="act stop" data-s="' + i + '" style="color:#e5484d">止める</button></div>';
+  }).join('') + '</div></div>';
+  h += '<div class="sec"><div class="list"><div class="it" id="kick"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b style="color:#e5484d">ログインを止める</b><small>' + (p.devices ? 'ログイン中の ' + p.devices + '台すべて' : 'いまログイン中の端末はありません') + '。次に開くと確認コードが必要になります</small></span></div></div></div>';
+  h += '</div>';
+  paint(h);
+  $('bk').onclick = adminView;
+  Array.prototype.forEach.call(document.querySelectorAll('.stop'), function (b) { b.onclick = function () {
+    var x = p.projects[+b.dataset.s];
+    twice(b, 's' + b.dataset.s, 'もう一度押すと外す', function () {
+      b.textContent = '外しています…'; b.disabled = true;
+      run('ptStop', B.k, x.id, p.email).then(function () { p.projects.splice(+b.dataset.s, 1); personView(p); }).catch(function (e) { b.disabled = false; b.textContent = '止める'; alertBox(e); });
+    });
+  }; });
+  $('kick').onclick = function () {
+    var b = $('kick').querySelector('b');
+    twice(b, 'kick', 'もう一度押すと止めます', function () {
+      b.textContent = '止めています…';
+      run('ptKick', B.k, p.email).then(function () { p.devices = 0; b.textContent = 'ログインを止めました'; }).catch(alertBox);
+    });
+  };
+}
+function alertBox(e) { var d = document.createElement('div'); d.className = 'notice'; d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:24px;z-index:9'; d.textContent = String(e.message || e).replace(/^Error:\s*/, ''); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4000); }
+
+function openProject(p, stack) {
+  OPEN = { p: p, stack: stack };
+  var client = CL || D.kind === 'client';
+  var cur = stack.length ? stack[stack.length - 1] : null;
+  var h = D.preview ? '<div class="pv">見え方の確認中：' + esc(D.email) + 'の画面</div>' : '';
+  h += '<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + (cur ? (stack.length > 1 ? stack[stack.length - 2].name : p.name) : (client ? 'プロジェクト' : '案件')) + '</button><img src="' + LOGO + '" alt="MOTIF"></div>';
+  if (!cur) {
+    h += '<div class="ptitle">' + esc(p.name) + '</div>' + (p.note ? '<div class="pnote">' + esc(p.note) + '</div>' : '');
+    if (!client && p.clients) h += '<div class="notice">' + SV.info + '<span>クライアントもこのフォルダの中身をすべて見られます。社内だけの資料は置かないでください。</span></div>';
+    if (p.url) h += '<a class="primary" href="' + (D.preview ? '#' : esc(p.url)) + '" target="_blank" rel="noopener">' + SV.drive.replace('<svg', '<svg style="width:18px;height:18px;background:#fff;border-radius:4px;padding:1px"') + 'Googleドライブで開く' + SV.ext + '</a>';
+  } else h += '<div class="ptitle">' + esc(cur.name) + '</div><div class="crumb">' + esc([p.name].concat(stack.map(function (s) { return s.name; })).join(' / ')) + '</div>';
+  h += '<div class="sec"><h2>資料<em id="cnt"></em></h2><div class="list" id="files"><div class="spin">読み込み中…</div></div></div>';
+  h += '<div class="legend"><span>' + SV.next + 'アプリ内で開く</span><span>' + SV.ext + 'ドライブで開く</span></div></div>';
+  paint(h);
+  $('bk').onclick = function () { if (stack.length) openProject(p, stack.slice(0, -1)); else home(D); };
+  run('ptFiles', B.as ? '' : ls(TOK), B.as, B.k, p.id, cur ? cur.id : '').then(function (r) {
+    if (!OPEN || OPEN.p !== p || OPEN.stack !== stack) return;
+    if (!r.files.length) { $('files').innerHTML = '<div class="empty">まだ資料はありません。</div>'; return; }
+    $('cnt').textContent = r.files.length;
+    if (r.files.length >= 8 && !$('fq')) { var lb = document.createElement('label'); lb.className = 'srch'; lb.style.marginBottom = '10px'; lb.innerHTML = SV.find + '<input id="fq" type="search" placeholder="資料を探す" autocomplete="off">'; $('files').before(lb);
+      $('fq').oninput = function () { var q = $('fq').value.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll('#files .it'), function (el) { el.style.display = !q || el.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; }); }; }
+    $('files').innerHTML = r.files.map(function (f, k) {
+      var t = TY(f.mimeType), folder = !t;
+      var ic = folder ? icon('folder') : '<span class="ic ty" style="background:' + t[1] + '">' + t[0] + '</span>';
+      var sub = folder ? 'フォルダ' : ymd(f.modifiedTime) + ' 更新';
+      if (folder) return '<div class="it" data-k="' + k + '">' + ic + '<span class="tx"><b>' + esc(f.name) + '</b><small>' + sub + '</small></span>' + goMark('in') + '</div>';
+      return '<a class="it"' + (f.webViewLink && !D.preview ? ' href="' + esc(f.webViewLink) + '" target="_blank" rel="noopener"' : '') + '>' + ic + '<span class="tx"><b>' + esc(f.name) + '</b><small>' + sub + '</small></span>' + goMark('ext') + '</a>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function (el) {
+      var f = r.files[+el.dataset.k];
+      el.onclick = function () { openProject(p, stack.concat([{ id: f.id, name: f.name }])); };
+    });
+  }).catch(function (e) { $('files').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
+}
+
+function paint(h) {
+  document.body.classList.remove('dock', 'gallery'); document.documentElement.classList.remove('homev'); document.documentElement.style.background = '';
+  var side = D && !CL && D.kind !== 'client' && NAV && h.indexOf('<aside class="sd"') < 0;
+  document.body.classList.toggle('side', !!(side || h.indexOf('<aside class="sd"') >= 0));
+  $('root').innerHTML = side ? sideHtml(D, NAV) + '<main class="mn">' + h + '</main>' : h; bindSide(); opReady();
+  window.scrollTo(0, 0);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) { b.onclick = function () {
+    var t = b.dataset.copy, a = b.querySelector('.act'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (a) { a.innerHTML = SV.ok + 'コピーしました'; setTimeout(function () { a.textContent = 'コピー'; }, 1800); } }).catch(function () { prompt('このリンクをコピーしてください', t); }); }; });
+  if ($('lo')) $('lo').onclick = function () { run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
+}
+
+/* 速く開く：前回の画面をすぐ出して、裏で最新に入れ替える（変わっていなければ何もしない） */
+function meKey() { return B.as ? '' : (B.admin ? 'owner' : ls(TOK)); }
+function load() {
+  var key = meKey(), shown = '';
+  if (key) { try { var c = JSON.parse(ls('motif_me') || 'null'); if (c && c.key === key && c.d) { if (c.d.k) B.k = c.d.k; shown = JSON.stringify(c.d); home(c.d); } } catch (e) {} }
+  run(FN.me, B.as ? '' : ls(TOK), B.as, B.k).then(function (d) {
+    if (d && d.k && !B.as) B.k = d.k;
+    var s = JSON.stringify(d);
+    if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
+    // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
+    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview]); } catch (e) { return ''; } };
+    if (!shown || vis(s) !== vis(shown)) home(d); else D = d;
+    if (!load.routed) { load.routed = 1; if (location.hash === '#cases') casesView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+  }).catch(function (e) {
+    if (B.as || B.admin) { $('root').innerHTML = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><p>' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</p></div>'; return; }
+    ls(TOK, ''); ls('motif_me', ''); loginView(1);
+  });
+}
+if (B.as || B.admin || ls(TOK)) load(); else loginView(1);
+</script>
+<!--OPENING-->
+<!-- メンバーページ専用のオープニング「額縁」
+     会社サイトは「3つの円が重なってロゴ」。こちらは「暗い展示室に額縁が描かれ、灯りがつく」。
+     ① 白い線が額縁を一筆で描く → ② 額の中にMOTIF、下に「Good morning, ○○」→
+     ③ 読み込み中は光の粒が額縁をぐるぐる回る（＝ローディング表示）→
+     ④ 読み込み完了（最短1.9秒）で灯りがつき、額縁がホームの絵の位置まで広がって消え、ロゴはヘッダーへ。
+     タップでスキップ。動きを減らす設定の人には出さない。 -->
+<style>
+.mo{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#f2f2f2;cursor:pointer;overflow:hidden;transition:background-color .8s ease .3s}
+.mo.gone{display:none}
+.mo.out{background-color:rgba(11,11,11,0);pointer-events:none}
+.mo-fr{position:absolute;transition:left .95s cubic-bezier(.7,0,.2,1),top .95s cubic-bezier(.7,0,.2,1),width .95s cubic-bezier(.7,0,.2,1),height .95s cubic-bezier(.7,0,.2,1),opacity .45s ease .75s}
+.mo-fr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mo-fr rect{fill:none;vector-effect:non-scaling-stroke}
+.mo-fr .r1{stroke:rgba(255,255,255,.85);stroke-width:1;stroke-dasharray:1 1;stroke-dashoffset:1;animation:mo-draw 1.15s cubic-bezier(.65,0,.35,1) .15s forwards}
+.mo-fr .r2{stroke:#fff;stroke-width:2;stroke-dasharray:.07 .93;opacity:0;filter:drop-shadow(0 0 5px rgba(255,255,255,.9));animation:mo-fade .4s ease 1.3s forwards,mo-run 1.8s linear 1.3s infinite;transition:opacity .25s}
+.mo-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,250,235,.22),rgba(255,250,235,0) 70%);transition:opacity .35s ease}
+.mo.lit .mo-glow{opacity:1}
+.mo.lit .r2{opacity:0!important}
+.mo-out .r1{stroke:rgba(255,255,255,.55)}
+.mo-lg{position:absolute;left:50%;top:50%;height:20px;width:auto;margin:0;filter:invert(1);opacity:0;transform:translate(-50%,-50%);animation:mo-logo .9s cubic-bezier(.2,.7,.2,1) .75s forwards;transform-origin:center}
+.mo-lg.fly{animation:none;opacity:1;transition:transform .95s cubic-bezier(.7,0,.2,1),filter .95s ease}
+.mo-cap{position:absolute;left:0;right:0;text-align:center;opacity:0;animation:mo-fade .9s ease 1.05s forwards;transition:opacity .3s}
+.mo-cap b{display:block;font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-style:italic;font-weight:400;font-size:17px;letter-spacing:.01em}
+.mo-cap span{display:block;font-size:10px;letter-spacing:.34em;color:#8a8a8e;margin-top:8px;padding-left:.34em}
+.mo.lit .mo-cap{opacity:0!important;animation:none}
+@keyframes mo-draw{to{stroke-dashoffset:0}}
+@keyframes mo-run{to{stroke-dashoffset:-1}}
+@keyframes mo-fade{to{opacity:1}}
+@keyframes mo-logo{from{opacity:0;transform:translate(-50%,calc(-50% + 6px))}to{opacity:1;transform:translate(-50%,-50%)}}
+#root{transition:opacity .9s ease .35s}
+body.mo-on #root{opacity:0}
+body.mo-fly #root img[alt=MOTIF]{visibility:hidden}
+@media (min-width:1024px){.mo-lg{height:24px}.mo-cap b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.mo{display:none}body.mo-on #root{opacity:1}}
+</style>
+<div class="mo" id="opening" aria-hidden="true">
+  <div class="mo-fr" id="moFr">
+    <svg><rect class="r1" x="0" y="0" width="100%" height="100%" pathLength="1"/><rect class="r2" x="0" y="0" width="100%" height="100%" pathLength="1"/></svg>
+    <div class="mo-glow"></div>
+    <img class="mo-lg" id="introLogo" alt="">
+  </div>
+  <div class="mo-cap" id="moCap"><b id="moHi">Members</b><span>MOTIF MEMBERS</span></div>
+</div>
+<script>
+(function () {
+  var op = document.getElementById('opening'), fr = document.getElementById('moFr'), lg = document.getElementById('introLogo'), cap = document.getElementById('moCap'), done = false, leaving = false;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { op.remove(); window.__opReady = function () {}; return; }
+  lg.src = LOGO;
+  document.body.classList.add('mo-on', 'mo-fly');
+  // 前回ログインした人の名前があれば「Good evening, Aki」
+  try { var me = JSON.parse(localStorage.getItem('motif_me') || 'null'), nm = me && me.d && me.d.name; } catch (e) {}
+  var hr = new Date().getHours(), gr = hr < 5 ? 'Good night' : hr < 11 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('moHi').textContent = nm ? gr + ', ' + String(nm).split(/\s+/)[0] : gr;
+  // 額縁の大きさ：4:5、画面に合わせる
+  function place() {
+    if (leaving) return;
+    var W = innerWidth, H = innerHeight, w = Math.round(Math.min(W * .56, H * .42 * .8, W >= 1024 ? 360 : 300)), h = Math.round(w * 1.25);
+    var x = Math.round((W - w) / 2), y = Math.round(H * .46 - h / 2);
+    fr.style.left = x + 'px'; fr.style.top = y + 'px'; fr.style.width = w + 'px'; fr.style.height = h + 'px';
+    cap.style.top = (y + h + 26) + 'px';
+  }
+  fr.style.transition = 'none'; place(); fr.offsetWidth; fr.style.transition = '';
+  addEventListener('resize', place);
+  function vis(el) { var r = el.getBoundingClientRect(); return r.width && r.height ? r : null; }
+  function target(sel) { var L = document.querySelectorAll(sel); for (var i = 0; i < L.length; i++) { var r = vis(L[i]); if (r) return { el: L[i], r: r }; } return null; }
+  function end() { if (done) return; done = true; op.classList.add('gone'); document.body.classList.remove('mo-on', 'mo-fly'); removeEventListener('resize', place); }
+  function leave(fast) {
+    if (leaving) return; leaving = true;
+    op.classList.add('lit');
+    setTimeout(function () {
+      // 額縁 → ホームの絵の場所（なければ画面いっぱいに広がって消える）
+      var art = target('#root .art .fr img.on') || target('#root .art .fr');
+      var r = art ? art.r : { left: -20, top: -20, width: innerWidth + 40, height: innerHeight + 40 };
+      fr.style.left = r.left + 'px'; fr.style.top = r.top + 'px'; fr.style.width = r.width + 'px'; fr.style.height = r.height + 'px'; fr.style.opacity = 0;
+      // ロゴ → ヘッダー（PCでは左メニュー）のロゴ
+      var t = target('#root img[alt=MOTIF]'), a = lg.getBoundingClientRect();
+      lg.classList.add('fly');
+      if (t) {
+        var dx = (t.r.left + t.r.width / 2) - (a.left + a.width / 2), dy = (t.r.top + t.r.height / 2) - (a.top + a.height / 2), sc = t.r.height / a.height;
+        lg.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(' + sc.toFixed(3) + ')';
+        lg.style.filter = getComputedStyle(t.el).filter === 'none' ? 'invert(0)' : getComputedStyle(t.el).filter;
+      } else lg.style.opacity = 0;
+      op.classList.add('out'); document.body.classList.remove('mo-on');
+      setTimeout(end, 1050);
+    }, fast ? 60 : 320);
+  }
+  // 読み込みが終わるまで額縁の光が回り続ける。終わったら（最短1.9秒）灯りがついて開く
+  var t0 = Date.now();
+  window.__opReady = function () { setTimeout(function () { leave(false); }, Math.max(0, 1900 - (Date.now() - t0))); };
+  setTimeout(function () { leave(false); }, 12000);
+  if (!document.querySelector('#root .loading')) window.__opReady();   // 先に画面（ログインなど）が出ていた場合
+  op.addEventListener('click', function () { leave(true); });
+})();
+</script>
+<!--/OPENING-->
+</body></html>
