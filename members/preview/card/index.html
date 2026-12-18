@@ -236,17 +236,21 @@ function swipeDel(row, label, onDel) {
   wrap.style.cssText = 'position:relative;overflow:hidden;border-radius:' + cs.borderRadius + ';margin:' + cs.margin;
   row.parentNode.insertBefore(wrap, row); wrap.appendChild(row);
   var bg = swBg(row);
-  row.style.margin = '0'; row.style.position = 'relative'; row.style.zIndex = 1; row.style.background = bg; row.style.transition = 'transform .2s'; row.style.touchAction = 'pan-y';
+  row.style.margin = '0'; row.style.borderRadius = '0'; row.style.backgroundClip = 'border-box'; row.style.position = 'relative'; row.style.zIndex = 1; row.style.background = bg; row.style.transition = 'transform .2s'; row.style.touchAction = 'pan-y';
   var btn = document.createElement('button');
   btn.setAttribute('aria-label', '削除');
-  btn.style.cssText = 'position:absolute;top:1px;right:1px;bottom:1px;width:' + SWIPE_W + 'px;border:0;background:#ff3b30;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
+  btn.style.cssText = 'position:absolute;top:2px;right:2px;bottom:2px;width:' + SWIPE_W + 'px;border:0;background:#ff3b30;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   wrap.insertBefore(btn, row);
+  // 閉じているときは赤いボタンを隠す（角に赤い線がにじまないように）
+  btn.style.visibility = 'hidden';
+  row.addEventListener('transitionend', function () { var t = row.style.transform; if (!t || t === 'translateX(0px)') btn.style.visibility = 'hidden'; });
   var me = { row: row }, x0 = 0, y0 = 0, dx = 0, on = false, moved = false, base = 0;
   row.addEventListener('pointerdown', function (e) { if (e.button) return; on = true; moved = false; x0 = e.clientX; y0 = e.clientY; dx = 0; base = SW_OPEN === me ? -SWIPE_W : 0; if (SW_OPEN && SW_OPEN !== me) swClose(SW_OPEN); });
   row.addEventListener('pointermove', function (e) {
     if (!on) return; dx = e.clientX - x0;
     if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { moved = true; row.style.transition = 'none'; try { row.setPointerCapture(e.pointerId); } catch (er) {} }
+    if (moved) btn.style.visibility = 'visible';
     if (moved) row.style.transform = 'translateX(' + Math.max(-SWIPE_W - 20, Math.min(0, base + dx)) + 'px)';
   });
   var end = function () { if (!on) return; on = false; row.style.transition = 'transform .2s';
