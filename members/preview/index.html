@@ -224,7 +224,7 @@ body.gallery .top img,body.gallery .lg img{filter:invert(1)}
 body.gallery .av{background:#1c1c1e;color:#bbb}
 body.gallery .art .fr img{box-shadow:none}
 body.gallery .art .cap{margin-top:18px;align-items:flex-start}
-body.gallery .art .cap b{font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-style:italic;font-weight:400;font-size:16px;letter-spacing:.01em}
+
 body.gallery .art .cap span{font-size:11px;letter-spacing:.04em;color:#8a8a8e}
 body.gallery .art .cap em{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8e;padding-top:4px}
 body.gallery.dock .home{background:rgba(28,28,30,.68);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
@@ -277,7 +277,6 @@ html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset
   body.side .pcx{display:flex;flex-direction:column;gap:30px;align-self:center}
   .pcx-hi small{display:block;font-size:12px;color:var(--sub);letter-spacing:.04em}
   .pcx-hi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-top:4px}
-  body.gallery .pcx-hi b{font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-weight:400;font-style:italic;font-size:30px}
   .pcx h2{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;color:var(--sub);margin:0 2px 10px}
   .pcx h2 button{border:0;background:none;color:var(--accent);font-size:12px;cursor:pointer}
   .pcx,.pcx-c>*,.pcx-q>*{min-width:0}
@@ -1129,7 +1128,7 @@ if (B.as || B.admin || ls(TOK)) load(); else loginView(1);
 .mo-lg{position:absolute;left:50%;top:50%;height:20px;width:auto;margin:0;filter:invert(1);opacity:0;transform:translate(-50%,-50%);animation:mo-logo .9s cubic-bezier(.2,.7,.2,1) .75s forwards;transform-origin:center}
 .mo-lg.fly{animation:none;opacity:1;transition:transform .95s cubic-bezier(.7,0,.2,1),filter .95s ease}
 .mo-cap{position:absolute;left:0;right:0;text-align:center;opacity:0;animation:mo-fade .9s ease 1.05s forwards;transition:opacity .3s}
-.mo-cap b{display:block;font-family:"Times New Roman","Hiragino Mincho ProN",serif;font-style:italic;font-weight:400;font-size:17px;letter-spacing:.01em}
+.mo-cap b{display:block;font-weight:600;font-size:15px;letter-spacing:.01em}
 .mo-cap span{display:block;font-size:10px;letter-spacing:.34em;color:#8a8a8e;margin-top:8px;padding-left:.34em}
 .mo.lit .mo-cap{opacity:0!important;animation:none}
 @keyframes mo-draw{to{stroke-dashoffset:0}}
@@ -1139,7 +1138,7 @@ if (B.as || B.admin || ls(TOK)) load(); else loginView(1);
 #root{transition:opacity .9s ease .35s}
 body.mo-on #root{opacity:0}
 body.mo-fly #root img[alt=MOTIF]{visibility:hidden}
-@media (min-width:1024px){.mo-lg{height:24px}.mo-cap b{font-size:20px}}
+@media (min-width:1024px){.mo-lg{height:24px}.mo-cap b{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.mo{display:none}body.mo-on #root{opacity:1}}
 </style>
 <div class="mo" id="opening" aria-hidden="true">
