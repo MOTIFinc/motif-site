@@ -1110,7 +1110,7 @@ if (B.as || B.admin || ls(TOK)) load(); else loginView(1);
      会社サイトは「3つの円が重なってロゴ」。こちらは「暗い展示室に額縁が描かれ、灯りがつく」。
      ① 白い線が額縁を一筆で描く → ② 額の中にMOTIF、下に「Good morning, ○○」→
      ③ 読み込み中は光の粒が額縁をぐるぐる回る（＝ローディング表示）→
-     ④ 読み込み完了（最短1.9秒）で灯りがつき、額縁がホームの絵の位置まで広がって消え、ロゴはヘッダーへ。
+     ④ 読み込み完了（最短3秒）で灯りがつき、額縁がホームの絵の位置まで広がって消え、ロゴはヘッダーへ。
      タップでスキップ。動きを減らす設定の人には出さない。 -->
 <style>
 .mo{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#f2f2f2;cursor:pointer;overflow:hidden;transition:background-color .8s ease .3s}
@@ -1192,9 +1192,9 @@ body.mo-fly #root img[alt=MOTIF]{visibility:hidden}
       setTimeout(end, 1050);
     }, fast ? 60 : 320);
   }
-  // 読み込みが終わるまで額縁の光が回り続ける。終わったら（最短1.9秒）灯りがついて開く
+  // 読み込みが終わるまで額縁の光が回り続ける。終わったら（最短3秒）灯りがついて開く
   var t0 = Date.now();
-  window.__opReady = function () { setTimeout(function () { leave(false); }, Math.max(0, 1900 - (Date.now() - t0))); };
+  window.__opReady = function () { setTimeout(function () { leave(false); }, Math.max(0, 3000 - (Date.now() - t0))); };
   setTimeout(function () { leave(false); }, 12000);
   if (!document.querySelector('#root .loading')) window.__opReady();   // 先に画面（ログインなど）が出ていた場合
   op.addEventListener('click', function () { leave(true); });
