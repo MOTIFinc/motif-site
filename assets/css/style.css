@@ -59,9 +59,6 @@ img, video { display: block; width: 100%; }
 .place { font-size: 12px; letter-spacing: .08em; }
 .nav { display: flex; gap: 43px; font-size: 12px; letter-spacing: .08em; }
 .nav a { text-decoration: underline; text-underline-offset: 3px; }
-.nav { align-items: center; }
-.nav a.nav-members { text-decoration: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; margin-left: -19px; line-height: 1; transition: background-color .2s ease, color .2s ease; }
-.nav a.nav-members:hover { background: #000; color: #fff; }
 
 /* ---------- hero ---------- */
 .hero-img { width: 100%; height: auto; aspect-ratio: 1107 / 634; max-height: 82vh; }
