@@ -807,7 +807,7 @@ function ncLoad() {
   var b = NC.boot ? Promise.resolve(NC.boot) : run('apBoot', NC.k).then(function (x) { NC.boot = x; NC.owner = !!x.owner; return x; });
   return b.then(function (x) {
     // チーム用のログインが別に必要な人は、今までの Name Card の画面で開く
-    if (x.team && NC.k.indexOf('|') < 0) { location.href = NC.url.indexOf('/') === 0 ? NC.url : NC.url; throw new Error('移動します'); }
+    if (x.team && NC.k.indexOf('|') < 0) { var mt = ''; try { mt = localStorage.getItem('motif_meishi_token') || ''; } catch (e) {} if (mt) { var k0 = NC.k; NC.k = k0 + '|' + mt; return ncRun('appList').catch(function (e) { NC.k = k0; location.href = NC.url; throw e; }); } location.href = NC.url.indexOf('/') === 0 ? NC.url : NC.url; throw new Error('移動します'); }
     return ncRun('appList');
   }).then(function (res) { ncSet(res); return res; });
 }
