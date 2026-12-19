@@ -492,13 +492,29 @@ function bindSide() {
   sd.onclick = function (e) { var el = e.target.closest('[data-nav]'); if (el && act[el.dataset.nav]) act[el.dataset.nav](); };
   sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
 }
+/* Case Book の画像：D列が出ないときは I列の保存画像（1枚目）を出す */
+var cbT = null;
+function cbImg(x) {
+  clearTimeout(cbT); cbT = setTimeout(cbFbAll, 0);
+  return x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-cid="' + esc(x.id) + '" onerror="cbShot(this)">' : '<span class="cbfb" data-cid="' + esc(x.id) + '">' + esc(initial(x.title)) + '</span>';
+}
+function cbShot(el) {
+  var id = el.getAttribute('data-cid'); var x = (CASES || []).filter(function (y) { return y.id === id; })[0];
+  var s = x && x.sh && x.sh[0];
+  var fail = function () { if (el.tagName === 'IMG') el.remove(); };
+  if (!s) { fail(); return; }
+  el.removeAttribute('data-cid'); el.onerror = null;
+  run('ptShot', tok(), B.as, B.k, s.f, s.s).then(function (r) { if (!r || !r.src) return fail(); var im = document.createElement('img'); im.src = r.src; im.alt = ''; el.replaceWith(im); }).catch(fail);
+}
+function cbFbAll() { Array.prototype.forEach.call(document.querySelectorAll('.cbfb[data-cid]'), function (el) { cbShot(el); }); }
+window.cbShot = cbShot;
 /* PCホームの右側：最近の Case Book（裏で読んだものを使う） */
 function fillPcx() {
   var el = $('pcxc'); if (!el || !CASES) return;
   var L = CASES.slice(0, 4);
   el.innerHTML = L.length ? L.map(function (x) {
     var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
-    return '<div class="card" data-pc="' + esc(x.id) + '"><div class="ph">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</div><div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
+    return '<div class="card" data-pc="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + '</div><div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
   }).join('') : '<div class="empty" style="grid-column:1/-1;padding:0">まだありません。</div>';
   Array.prototype.forEach.call(el.querySelectorAll('[data-pc]'), function (c) { c.onclick = function () { caseView(CASES.filter(function (y) { return y.id === c.dataset.pc; })[0]); }; });
 }
@@ -594,7 +610,7 @@ function casesView() {
     var gen = function (x) { var g = (x.genre || '').split(/[｜|]/); return (g[1] || g[0] || '').trim(); };
     if (VIEW === 'list' && L.length) {
       $('cl').innerHTML = '<div class="rows">' + L.map(function (x) {
-        return '<div class="row" data-c="' + esc(x.id) + '"><span class="th">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</span>' +
+        return '<div class="row" data-c="' + esc(x.id) + '"><span class="th">' + cbImg(x) + '</span>' +
           '<span class="tx"><i>' + esc([gen(x), x.date].filter(Boolean).join('・')) + '</i><b>' + esc(x.title) + '</b><small>' + esc(x.summary || '概要は毎朝自動で入ります') + '</small></span>' + goMark('in') + '</div>';
       }).join('') + '</div>';
       Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
@@ -602,7 +618,7 @@ function casesView() {
     }
     $('cl').innerHTML = L.length ? '<div class="grid">' + L.map(function (x) {
       var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
-      return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : esc(initial(x.title))) + '</div>' +
+      return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + '</div>' +
         '<div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
     }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : '右下の ＋ から、リンク・画像・PDFを入れられます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
@@ -840,7 +856,7 @@ function account() {
       (D.adminLinks && D.adminLinks.system ? '<a class="it" href="' + esc(D.adminLinks.system) + '" target="_blank" rel="noopener"><span class="ic f">' + IC.gear + '</span><span class="tx"><b>システムのドライブ</b><small>プログラム・名簿・リンクの控え</small></span>' + goMark('ext') + '</a>' : '') +
       '</div>';
   }
-  if (ext) h += '<div class="list" style="margin-top:14px"><div class="it" id="a-out"><span class="tx"><b style="color:#e5484d;text-align:center">ログアウト</b></span></div></div>';
+  h += '<div class="list" style="margin-top:14px"><div class="it" id="a-out"><span class="tx"><b style="color:#e5484d;text-align:center">ログアウト</b></span></div></div>';
   var s = sheet(h);
   Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (b) { b.onclick = function () {
     var dk = b.dataset.t === 'dark'; document.body.classList.toggle('dark', dk); ls('motif_theme', dk ? 'dark' : 'light');
@@ -872,6 +888,22 @@ function account() {
   if ($('a-slk')) $('a-slk').onclick = slackSetup;
   if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
 }
+/* 招待メールを送ったあと：名刺 → MOTIF がつながるアニメーション */
+function connected(name, kind, email) {
+  var css = '<style>.cn{text-align:center;padding:18px 0 6px}.cn-row{display:flex;align-items:center;justify-content:center;gap:0;margin:6px auto 18px;max-width:300px}' +
+    '.cn-card{width:74px;height:48px;border-radius:9px;background:var(--card,#fff);border:1px solid var(--line,#ddd);box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;animation:cnIn .5s ease both}' +
+    '.cn-logo{height:48px;padding:0 12px;border-radius:9px;background:#fff;border:1px solid var(--line,#ddd);box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;animation:cnIn .5s .15s ease both}.cn-logo img{height:16px;width:auto}' +
+    '.cn-line{flex:1;height:2px;margin:0 8px;position:relative;background:repeating-linear-gradient(90deg,var(--line,#ccc) 0 5px,transparent 5px 10px)}' +
+    '.cn-line i{position:absolute;left:0;top:0;height:2px;width:0;background:#1aa35a;animation:cnFill .7s .6s ease forwards}' +
+    '.cn-line b{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#1aa35a;animation:cnDot .7s .6s ease forwards;opacity:0}' +
+    '.cn-ok{width:54px;height:54px;border-radius:50%;background:#1aa35a;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;transform:scale(0);animation:cnPop .45s 1.3s cubic-bezier(.3,1.6,.5,1) forwards}.cn-ok svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3}' +
+    '.cn h4{font-size:24px;font-weight:800;letter-spacing:.02em;margin:0;opacity:0;animation:cnUp .4s 1.5s ease forwards}.cn p{font-size:12.5px;color:var(--sub);margin:6px 0 0;opacity:0;animation:cnUp .4s 1.65s ease forwards}' +
+    '@keyframes cnIn{from{opacity:0;transform:translateY(8px) scale(.9)}}@keyframes cnFill{to{width:100%}}@keyframes cnDot{0%{opacity:1;left:0}90%{opacity:1}100%{opacity:0;left:calc(100% - 10px)}}' +
+    '@keyframes cnPop{to{transform:scale(1)}}@keyframes cnUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style>';
+  sheet(css + '<div class="cn"><div class="cn-row"><div class="cn-card">' + esc(initial(name)) + '</div><div class="cn-line"><i></i><b></b></div><div class="cn-logo"><img src="' + LOGO + '" alt="MOTIF"></div></div>' +
+    '<div class="cn-ok">' + SV.ok + '</div><h4>Connected!</h4><p>' + esc(name) + (kind === 'client' ? ' 様' : ' さん') + 'に招待メールを送りました<br>' + esc(email) + '</p></div>' +
+    '<button class="primary" style="margin-top:16px" onclick="closeSheet()">閉じる</button>');
+}
 function jobInvite(preId) {
   var kind = 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
   var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button></div>' +
@@ -901,7 +933,7 @@ function jobInvite(preId) {
       $('cp').onclick = function () { var t = $('txt').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('cp').querySelector('.act').innerHTML = SV.ok + 'コピーしました'; }).catch(function () { $('txt').select(); }); };
       $('mail').onclick = function () {
         $('mail').disabled = true; $('mail').style.opacity = .5; $('msg2').textContent = '送っています…';
-        run('ptSendInvite', tok(), B.as, B.k, kind, v.name, v.email, pn || '', $('txt').value).then(function () { done('送りました', v.email + ' に招待メールを送りました'); load(); })
+        run('ptSendInvite', tok(), B.as, B.k, kind, v.name, v.email, pn || '', $('txt').value).then(function () { connected(v.name || v.email, kind, v.email); load(); })
           .catch(function (e) { $('mail').disabled = false; $('mail').style.opacity = 1; $('msg2').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
       };
       load();
