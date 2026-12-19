@@ -170,6 +170,8 @@ body.dark .lgfill img{filter:invert(1)}
 .cv-t{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:18px 2px 6px}
 .cv-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--sub);margin:0 2px 16px}
 .acts{display:flex;gap:8px;margin-bottom:6px}
+.acts .pill{white-space:nowrap;min-width:0;padding:0 10px}
+@media (max-width:560px){.acts.nc{flex-wrap:wrap}.acts.nc .pill{flex:1 1 calc(33% - 8px)}}
 .pill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:14px;border:0;font-size:14px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink)}
 .pill.pri{background:var(--ink);color:var(--bg)}
 .pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -860,7 +862,7 @@ function cardView(c) {
   if (c['住所']) A.push('<a class="pill" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c['住所']) + '" target="_blank" rel="noopener">地図' + SV.ext + '</a>');
   if (url) A.push('<a class="pill" href="' + esc(url) + '" target="_blank" rel="noopener">サイト' + SV.ext + '</a>');
   A.push('<button class="pill pri" id="ned">編集</button>');
-  h += '<div class="acts">' + A.join('') + '</div>';
+  h += '<div class="acts nc">' + A.join('') + '</div>';
   if (st === 'pending' && NC.owner) h += '<div class="blk key"><h3>どちらに振り分けますか？</h3><div class="acts" style="margin-top:6px"><button class="pill pri" data-r="motif">MOTIF（社用）</button><button class="pill" data-r="private">自分だけ</button></div></div>';
   h += grp('会ったときのこと', [row('会った日', String(c['会った日'] || '').replace(/-/g, '/')), row('会った人', c['会った人']), row('きっかけ・場所', c['きっかけ・場所']), row('交換方法', c['交換方法']), row('LINE・SNS', c['LINE・SNS']), row('メモ', c['メモ'])]);
   h += grp('連絡先', [row('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), row('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), row('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), row('住所', c['住所']), row('URL', c['URL'], url)]);
