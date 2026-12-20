@@ -801,7 +801,15 @@ function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）�
   });
   (d.tools || []).forEach(function (t) { if (!NC.k && t._k) { NC.k = t._k; NC.url = t._u || ''; } });
 }
-function ncRun(fn) { var a = Array.prototype.slice.call(arguments, 1); return run.apply(null, [fn, NC.k].concat(a)); }
+function ncRun(fn) {   // 名刺の鍵が古くなっていたら、メンバーページのログインで取り直して一度だけやり直す（別のログインはさせない）
+  var a = Array.prototype.slice.call(arguments, 1), go = function () { return run.apply(null, [fn, NC.k].concat(a)); };
+  return go().catch(function (e) { if (!/LOGIN/.test(String(e && e.message || e))) throw e; return ncRenew().then(go).catch(function (e2) { throw /LOGIN/.test(String(e2 && e2.message || e2)) ? new Error('名刺を開けませんでした。ページを読み込み直してください。') : e2; }); });
+}
+function ncRenew() {
+  if (!NC.renew) NC.renew = run(FN.me, B.as ? '' : ls(TOK), B.as, B.k).then(function (d) { NC.k = ''; NC.boot = null; ncSetup(d); if (!NC.k) throw new Error('LOGIN'); })
+    .then(function () { NC.renew = null; }, function (e) { NC.renew = null; throw e; });
+  return NC.renew;
+}
 function ncStatus(c) { var R = (NC.boot && NC.boot.route) || {}; return c.box === 'shared' ? 'motif' : (c.route === R.PENDING ? 'pending' : 'private'); }
 function ncFind(id) { return (NC.cards || []).filter(function (c) { return c.id === id; })[0]; }
 function ncSet(res) { if (res && res.cards) { NC.cards = res.cards; NC.dupes = res.dupes || []; } if (res && res.me) NC.owner = !!res.me.owner; }
@@ -809,11 +817,8 @@ function ncName(c) { return c['氏名'] || c['会社名'] || '（氏名なし）
 function ncInit(c) { var s = String(c['会社名'] || c['氏名'] || '?').replace(/^(株式会社|有限会社|合同会社|一般社団法人)\s*/, '').trim(); return (s.charAt(0) || '?').toUpperCase(); }
 function ncLoad() {
   if (!NC.k) return Promise.reject(new Error('Name Card を開く情報がありません'));
-  var b = NC.boot ? Promise.resolve(NC.boot) : run('apBoot', NC.k).then(function (x) { NC.boot = x; NC.owner = !!x.owner; return x; });
-  return b.then(function (x) {
-    // チーム用のログインが別に必要な人は、今までの Name Card の画面で開く
-    if (x.team && NC.k.indexOf('|') < 0) { var mt = ''; try { mt = localStorage.getItem('motif_meishi_token') || ''; } catch (e) {} if (mt) { var k0 = NC.k; NC.k = k0 + '|' + mt; return ncRun('appList').catch(function (e) { NC.k = k0; location.href = NC.url; throw e; }); } location.href = NC.url.indexOf('/') === 0 ? NC.url : NC.url; throw new Error('移動します'); }
-    return ncRun('appList');
+  return ncRun('appList').then(function (res) {
+    return NC.boot ? res : run('apBoot', NC.k).then(function (x) { NC.boot = x; NC.owner = !!x.owner; return res; });
   }).then(function (res) { ncSet(res); return res; });
 }
 function cardsView() {
