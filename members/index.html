@@ -1095,16 +1095,14 @@ function castReview(o) {
   if (!o) return;
   var kv = [['生まれた年', o.b + '年（今年で' + (new Date().getFullYear() - o.b) + '歳）'], ['メール', o.mail], ['紹介した人', o.by + 'さん'], ['応募した日', csDay(o.at)], ['消える日', csDay(o.at + 30 * 864e5) + '（承認しないとき）']];
   sheet('<h3>' + esc(o.n) + 'さんの応募</h3>' + csPh(o, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + kv.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
-    '<div class="cs-ck" style="margin-top:12px"><label class="cs-t"><input type="checkbox" id="rv-m">承認するが、仕事は紹介しない</label><label class="cs-t"><input type="checkbox" id="rv-f">ファッションの仕事をしている（仕事は紹介しません）</label></div>' +
-    '<button class="primary" id="go">' + SV.ok + '承認して、招待のメールを送る</button><button class="delc" id="rv-x">見送る</button><div class="msg" id="msg"></div>').classList.add('tall');
+    '<button class="primary" id="go" style="margin-top:14px">承認する</button><button class="delc" id="rv-x">承認しない</button><div class="msg" id="msg"></div>').classList.add('tall');
   csImgs();
-  $('rv-f').onchange = function () { if ($('rv-f').checked) $('rv-m').checked = true; $('rv-m').disabled = $('rv-f').checked; };
   var gone = function () { CS.wait = CS.wait.filter(function (y) { return y !== o; }); D.castWait = CS.wait.length; closeSheet(); castView(); };
   $('go').onclick = function () {
     csBusy(true, '承認しています…');
-    csRun('csApprove', o.id, { mute: $('rv-m').checked ? 1 : 0, fa: $('rv-f').checked ? 1 : 0 }).then(function (r) { csPut('people', r.p); gone(); alertBox(r.sent ? o.n + 'さんに招待のメールを送りました' : '承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送ってください'); }).catch(function (e) { csBusy(false, csErr(e)); });
+    csRun('csApprove', o.id, {}).then(function (r) { csPut('people', r.p); gone(); alertBox(r.sent ? o.n + 'さんに招待のメールを送りました' : '承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送ってください'); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
-  $('rv-x').onclick = function () { twice($('rv-x'), 'rv' + o.id, 'もう一度押すと、応募と写真が消えます', function () { $('rv-x').textContent = '消しています…'; csRun('csDecline', o.id).then(gone).catch(function (e) { $('rv-x').textContent = '見送る'; csBusy(false, csErr(e)); }); }); };
+  $('rv-x').onclick = function () { twice($('rv-x'), 'rv' + o.id, 'もう一度押すと、応募と写真が消えます', function () { $('rv-x').textContent = '消しています…'; csRun('csDecline', o.id).then(gone).catch(function (e) { $('rv-x').textContent = '承認しない'; csBusy(false, csErr(e)); }); }); };
 }
 /* ---- モデルを招待：24時間使える合言葉 ---- */
 function csCopy(t, b) {
