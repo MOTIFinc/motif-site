@@ -355,6 +355,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .cs-w1{position:relative;min-width:0}.cs-w1.off .cs-c{opacity:.38}.cs-mk{display:inline-flex;gap:4px}.cs-w1 .cs-mk{position:absolute;z-index:2;right:6px;top:6px}
 .cs-mk button{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--sub);font:400 20px/1 sans-serif;cursor:pointer}.cs-w1 .cs-mk button{background:rgba(0,0,0,.42);color:#fff}.cs-mk [data-mk="1"][aria-pressed=true]{color:#f0a400}.cs-w1 .cs-mk [data-mk="1"][aria-pressed=true]{background:#fff;color:#e09600}.cs-mk [data-mk="-1"][aria-pressed=true]{background:#111;color:#fff}
 .cs-w1 .cs-b{left:8px;top:54px}
+.iv-s{display:flex;max-width:420px}.iv-s button:disabled{opacity:.6}
 .pm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.pm-h .ptitle{margin-top:0}.pm-h .pill{flex:none;padding:0 18px}.pm-h .pill svg{width:18px;height:18px}.pm-t em{font-style:normal;opacity:.6;margin-left:5px;font-weight:400}.pm-t{max-width:560px}.pm .srch{margin:0 0 10px}.pm-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 4px 0}.pm-f>*{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:none;cursor:pointer}.pm-f svg{width:15px;height:15px;stroke:currentColor;fill:none}.pm-f .act{padding:0;background:none;color:inherit;font-size:inherit;margin-left:-6px}.pm-d{display:none}@media(max-width:560px){.pm-t button{font-size:12.5px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}}.sheet .seg button{white-space:nowrap}@media(max-width:560px){.pm-t button{flex:1 1 auto}.sheet .seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}}@media(min-width:900px){.pm{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.pm-d{display:block;position:sticky;top:20px;background:var(--card);border-radius:22px;padding:26px 24px;min-height:320px}.pm-d:empty{visibility:hidden}.pm-d .list,.pm-d .notice{background:var(--bg)}.pm .it.sel{background:var(--accentSoft)}}
 .cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.2em;font-weight:500}.sheet .cs-tp{margin:0 2px 2px}
 .cs-dot{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:600 12px/20px sans-serif;text-align:center;padding:0 5px;font-style:normal}.sd-it .cs-dot{position:static;margin-left:auto}
@@ -972,6 +973,7 @@ function castPerson(p, from) {
     (inn.length ? '<div class="cs-in" style="margin-top:12px">候補に入っている案件：' + inn.map(function (j) { return esc(j.t); }).join('、') + '</div>' : '') + '</div></div>' +
     blk('普段の仕事と発信', p.day) + csIg(p) +
     (p.self ? '<div class="blk"><h3>本人が登録した内容</h3>' + kv([['生まれた年と月', csBorn(p) || '未確認'], ['身長', p.ht ? p.ht + 'cm' : '未記入'], ['事務所', p.j === 1 ? '入っている（事務所を通す）' : p.j === 0 ? '入っていない' : '未確認']].concat(p.j === 1 ? [['事務所のメール', p.agm || '未記入'], ['事務所の電話', p.agt || '未記入']] : [], [['出演でNG', (p.ng || []).map(function (i) { return CS_OKS[i]; }).join('、') || '未記入']])) + '</div>' : '') +
+    csInv(p) +
     '<div class="blk"><h3>お願いするときの条件</h3>' + kv([['好きな案件', csFav(p) || '未記入'], ['どんな人か', CS_KIND[p.k] || '未記入'], ['受けてもらえるお礼', (p.g || []).map(function (g) { return CS_GIVE[g]; }).join('、') || '未確認'], ['連絡の期限', CS_LEAD[p.l] || '未確認'], ['気をつけること', p.no || '未記入'], ['出会ったきっかけ', p.from || '未記入']]) + '</div>' +
     '<div class="blk"><h3>起用の記録と相性</h3>' + ((p.h || []).length ? p.h.map(function (x) { return '<p style="margin-bottom:8px">' + esc(x.t + '（' + x.d + '・' + x.r + '）' + (x.m ? '\n' + x.m : '')) + '</p>'; }).join('') : '<p>まだ起用していません</p>') + '</div>' + blk('社内メモ', p.memo) +
     '<div class="blk"><h3>連絡先と同意（電話とメールが見えるのは、Akiさんとカンナさんだけです）</h3>' + kv([['電話', p.tel || '未記入'], ['メール', p.mail || '未記入'], ['クライアントに見せる同意', p.ok ? 'もらった' : 'まだ']]) + '</div>' +
@@ -980,6 +982,7 @@ function castPerson(p, from) {
   $('bk').onclick = function () { if (from && csJ(from)) castJob(csJ(from)); else castView(); };
   csMkBind(function (x) { if (OPEN && OPEN.cast === 'p' + x.id) castPerson(x, from); });
   $('cse').onclick = function () { castEdit(p, from); };
+  csInvBind(p, function (q) { castPerson(q, from); });
   $('csr').onclick = function () { castRecord(p, from); };
   if ($('csj')) $('csj').onclick = function () { castPick(p); };
   if ($('csre')) $('csre').onclick = function () { var b = $('csre'); b.disabled = true; b.textContent = '送っています…'; csRun('csResend', p.id).then(function (r) { b.textContent = r.sent ? '送りました' : '送れませんでした。時間をおいてお試しください'; }).catch(function (e) { b.disabled = false; b.textContent = '招待のメールをもう一度送る'; alertBox(e); }); };
@@ -1156,10 +1159,10 @@ function castInvite(here) {   // here：「人を招待」の中に出すとき
   var R, err = function (e) { if ($('iv')) { if (R) { draw(); $('ivm').textContent = csErr(e); } else $('iv').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; } };
   var put = function (x) { R.list = R.list.map(function (y) { return y.key === x.key ? x : y; }); if ($('iv')) draw(); };
   var draw = function () {
-    var me = R.list.filter(function (x) { return x.key === R.mine; })[0], rest = R.list.filter(function (x) { return x !== me; });
+    var me = R.list.filter(function (x) { return x.key === R.mine; })[0], rest = R.list.filter(function (x) { return x !== me && (!x.no || x.w); });
     $('iv').innerHTML = '<div class="cs-bx">' + (me.off ? '<p>招待は、いま止められています。</p>' : me.w ? '<p>いまの合言葉</p><div class="cs-cd">' + esc(me.w) + '</div><p>' + csTime(me.exp) + 'まで使えます。同じ合言葉で、何人でも応募できます。</p><button class="primary" id="ivc">' + SV.link + 'リンクと合言葉をコピー</button><button class="act" id="ivn" style="margin-top:10px">新しい合言葉に変える（前のものは使えなくなります）</button>' :
       '<p>6文字の合言葉ができます。登録ページのリンクといっしょに渡してください。作ってから24時間使えます。</p><button class="primary" id="ivn">合言葉を作る</button>') + '<div class="msg" id="ivm"></div></div>' +
-      (D.cast === 'all' ? '<span class="cs-l">ほかの人の合言葉（本登録が終わった人は、1人につき月3人まで紹介できます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
+      (D.cast === 'all' ? '<span class="cs-l">ほかの人の合言葉（登録した人は、Castingのその人の画面で「知り合いの紹介」を選ぶと出ます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
     if ($('ivn')) $('ivn').onclick = function () { $('ivn').disabled = true; $('ivn').textContent = '作っています…'; csRun('csWordNew').then(put).catch(err); };
     if ($('ivc')) $('ivc').onclick = function () { csCopy('MOTIFのメンバー登録のご案内です。\nhttps://motif-tokyo.com/invite/\n\n合言葉：' + me.w + '\n' + csTime(me.exp) + 'までにご登録ください。', $('ivc')); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) { b.onclick = function () { var x = rest.filter(function (y) { return y.key === b.dataset.st; })[0]; b.disabled = true; b.textContent = '変えています…'; csRun('csWordStop', x.key, x.off ? 0 : 1).then(put).catch(err); }; });
@@ -1182,7 +1185,7 @@ function csOfferBind(el, j, c) {
     b.disabled = true; b.textContent = '作っています…';
     CS_Q.then(function () { return csRun('csOffer', j.id, c.p); }).then(function (r) {
       var y = window.scrollY; csPut('jobs', r.j); if (!OPEN || OPEN.cast !== 'j' + j.id) return; castJob(r.j); window.scrollTo(0, y);
-      var p = csP(c.p), t = p.n + 'さん、MOTIFの' + (D.name || '') + 'です。\n撮影のご相談があります。ログインして、内容を見てください。\n' + r.url;
+      var p = csP(c.p), t = p.n + 'さん、MOTIFの' + (D.name || '') + 'です。\n案件のお声がけです。ログインして、内容を見てください。\n' + r.url;
       sheet('<h3>案件のリンクができました</h3><div class="cs-bx"><p style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(t) + '</p></div><button class="primary" id="ofc">文面をコピー</button><div class="cs-in" style="margin-top:12px">' + esc(p.n) + 'さん本人がログインしたときだけ開きます。連絡先：' + esc(p.mail || '') + '</div>');
       $('ofc').onclick = function () { csCopy(t, $('ofc')); };
     }).catch(function (e) { alertBox(e); castJob(j); });
@@ -1190,6 +1193,18 @@ function csOfferBind(el, j, c) {
 }
 /* ---- クライアントに渡すPDF（コンポジット）。1人1ページ、A4横。端末の中で作り、どこにも保存しない ---- */
 function csNameOk(v) { return /^\p{Script=Latin}[\p{Script=Latin}\p{M}'‘’ʼ .‐-―−-]*$/u.test(String(v || '').normalize('NFKC').trim()); }   // 名前は英語（ローマ字）だけ
+/* 紹介の枠（代表だけ）。変えても本人には知らせない。「なし」の人のページには、招待の欄が出ない */
+function csInv(p) {
+  if (!p.self || !p.appr || D.cast !== 'all') return '';
+  return '<div class="blk" data-iv><h3>知り合いの紹介</h3><div class="cs-seg iv-s">' + [[0, 'なし'], [3, '月3人まで'], [-1, '無制限']].map(function (x) { return '<button data-inv="' + x[0] + '"' + ((p.iv || 0) === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + '</button>'; }).join('') + '</div><div class="cs-in" id="ivn2">' + (p.pr ? '本登録が終わると使えるようになります。' : '') + '変えても、本人には通知されません。「なし」にすると、本人のページから招待の欄が消えます。配った合言葉は、24時間が過ぎるまで使えます。</div></div>';
+}
+function csInvBind(p, done) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-inv]'), function (b) { b.onclick = function () {
+    var v = +b.dataset.inv, all = document.querySelectorAll('[data-inv]'); if (v === (p.iv || 0)) return;
+    Array.prototype.forEach.call(all, function (x) { x.disabled = true; x.classList.toggle('on', x === b); });
+    csRun('csSavePerson', { id: p.id, inv: v }).then(function (r) { done(csPut('people', r)); }).catch(function (e) { alertBox(csErr(e)); done(p); });
+  }; });
+}
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
 var CS_TOP = 'PREMIER';
 function csTop(p) { return p.j === 1 ? '<span class="cs-tp">' + esc(CS_TOP) + '</span>' : ''; }
@@ -2146,6 +2161,7 @@ function personHtml(p) {   // 1人分の内容。PCでは右側に、スマホ�
   var h = '<div class="ptitle">' + esc(p.name || p.email) + '</div><div class="pnote">' + esc([p.email, KIND[p.kind]].filter(Boolean).join('・')) + '</div>';
   if (p.kind === 'member') h += '<button class="primary" id="pmc">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + 'Castingでこの人を開く</button><div class="notice">' + SV.info + '<span>' + (p.cast.pr ? '招待のメールを送りました。本人の本登録を待っています。' : 'この人に見えるのは、自分のページと、自分に届いた案件だけです。') + '</span></div>';
   else h += '<a class="primary" href="' + esc(p.preview) + '" target="_blank" rel="noopener">' + SV.eye.replace('<svg', '<svg style="stroke:#fff"') + 'この人の画面を見る' + SV.ext + '</a>';
+  if (p.kind === 'member') h += csInv(p.cast);
   if (p.kind === 'staff') h += '<div class="notice">' + SV.info + '<span>社員はドライブ全体のメンバーです。ドライブから外すときは「共有管理」を使ってください。</span></div>';
   if (p.projects.length) h += '<div class="sec"><h2>見えている案件<em>' + p.projects.length + '</em></h2><div class="list">' + p.projects.map(function (x, i) {
     return '<div class="it" style="cursor:default"><span class="ic f">' + IC.folder + '</span><span class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span><button class="act stop" data-s="' + i + '" style="color:#e5484d">止める</button></div>';
@@ -2162,6 +2178,7 @@ function personBind(p, el, redraw) {
       run('ptStop', B.k, x.id, p.email).then(function () { p.projects = p.projects.filter(function (y) { return y !== x; }); if (b.isConnected) redraw(); }).catch(function (e) { b.disabled = false; b.textContent = '止める'; alertBox(e); });
     });
   }; });
+  if (p.kind === 'member') csInvBind(p.cast, function (q) { p.cast = q; redraw(); });
   if ($('pmc')) $('pmc').onclick = function () { castPerson(p.cast); };
   if ($('kick')) $('kick').onclick = function () {
     var b = $('kick').querySelector('b');
