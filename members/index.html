@@ -839,6 +839,7 @@ function jobProject() {
 var CS_FAV = ['カフェ・食べもの', 'ホテル・旅', '音楽・イベント', 'スポーツ・体を動かす', '暮らし・日用品', '美容・健康', 'アート・展示', '地元のお店・街'];
 var CS_OKS = ['顔が写る', 'SNSに載る', 'Web広告に載る', '店頭やポスターに載る', '名前が出る'];
 function csDot(d) { return d.castWait ? '<i class="cs-dot" aria-label="応募が' + d.castWait + '件">' + d.castWait + '</i>' : ''; }
+function csArea(p) { return String(p.a || '').replace(/（.*/, ''); }
 function csFav(p) { return (p.v || []).map(function (i) { return CS_FAV[i]; }).filter(Boolean).join('、'); }
 var CS = null, CS_IMG = {}, CS_Q = Promise.resolve();
 var CS_KIND = ['地元の人・常連さん', '職人・専門家', '表現する人', 'つくる人'];
@@ -846,7 +847,7 @@ var CS_GIVE = ['出演料', '写真の提供', '宿泊・体験', '商品', '継
 var CS_LEAD = ['前日まで', '3日前まで', '1週間前まで', '2週間前まで', '1か月前まで', '案件による'];
 var CS_ST = ['候補', '声かけ中', 'OK', '見送り'];
 var CS_RATE = ['また呼びたい', '条件が合えば', '今回だけ'];
-var CS_PREF = '北海道（札幌）,青森県（青森）,岩手県（盛岡）,宮城県（仙台）,秋田県（秋田）,山形県（山形）,福島県（福島）,茨城県（水戸）,栃木県（宇都宮）,群馬県（前橋）,埼玉県（さいたま）,千葉県（千葉）,東京都（東京）,神奈川県（横浜）,新潟県（新潟）,富山県（富山）,石川県（金沢）,福井県（福井）,山梨県（甲府）,長野県（長野）,岐阜県（岐阜）,静岡県（静岡）,愛知県（名古屋）,三重県（津）,滋賀県（大津）,京都府（京都）,大阪府（大阪）,兵庫県（神戸）,奈良県（奈良）,和歌山県（和歌山）,鳥取県（鳥取）,島根県（松江）,岡山県（岡山）,広島県（広島）,山口県（山口）,徳島県（徳島）,香川県（高松）,愛媛県（松山）,高知県（高知）,福岡県（福岡・博多）,佐賀県（佐賀）,長崎県（長崎）,熊本県（熊本）,大分県（大分）,宮崎県（宮崎）,鹿児島県（鹿児島）,沖縄県（那覇）,海外'.split(',');
+var CS_PREF = '北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県,海外'.split(',');
 function csRun(fn) { return run.apply(null, [fn, tok(), B.as, B.k].concat(Array.prototype.slice.call(arguments, 1))); }
 function csErr(e) { return String(e && e.message || e).replace(/^Error:\s*/, ''); }
 function csP(id) { return CS.people.filter(function (p) { return p.id === id; })[0]; }
@@ -888,7 +889,7 @@ function castView(tab) {
 var CS_F = { q: '', v: -1, k: -1, a: '', free: false, again: false, quick: false, mute: false };
 function csPeople() {
   var F = CS_F, on = function (v) { return '<button class="chip' + (v[2] ? ' on' : '') + '" aria-pressed="' + !!v[2] + '" data-f="' + v[0] + '">' + esc(v[1]) + '</button>'; };
-  var areas = CS_PREF.filter(function (a) { return CS.people.some(function (p) { return p.a === a; }); });
+  var areas = CS_PREF.filter(function (a) { return CS.people.some(function (p) { return csArea(p) === a; }); });
   if (!CS.people.length) {
     $('cn').textContent = '';
     $('csb').innerHTML = csWaitHtml() + '<div class="empty" style="text-align:center;padding:48px 16px"><p style="font-size:16px;color:var(--ink);margin-bottom:6px">まだ誰もいません</p>合言葉を渡して登録してもらうか、会った人を写真といっしょに入れていきます。<button class="primary" id="csinv" style="max-width:320px;margin:20px auto 0">' + SV.link + 'モデルを招待</button><button class="act" id="csadd" style="margin:12px auto 0;display:block">自分で1人を追加</button></div>'; csWaitBind(); $('csinv').onclick = castInvite;
@@ -902,7 +903,7 @@ function csPeople() {
   var draw = function () {
     var q = F.q.trim().toLowerCase();
     var L = CS.people.filter(function (p) {
-      return !!p.mute === F.mute && (F.v < 0 || (p.v || []).indexOf(F.v) >= 0) && (F.k < 0 || p.k === F.k) && (!F.a || p.a === F.a) && (!F.free || (p.g || []).some(function (g) { return g > 0 && g < 4; })) && (!F.again || csAgain(p)) && (!F.quick || p.l === 0 || p.l === 1) &&
+      return !!p.mute === F.mute && (F.v < 0 || (p.v || []).indexOf(F.v) >= 0) && (F.k < 0 || p.k === F.k) && (!F.a || csArea(p) === F.a) && (!F.free || (p.g || []).some(function (g) { return g > 0 && g < 4; })) && (!F.again || csAgain(p)) && (!F.quick || p.l === 0 || p.l === 1) &&
         (!q || [p.n, p.w, p.a, p.one, p.day, p.memo, p.from, csFav(p)].join(' ').toLowerCase().indexOf(q) >= 0);
     });
     $('cn').textContent = CS.people.filter(csCan).length + '人';
@@ -958,9 +959,9 @@ function csBusy(on, t) { $('go').disabled = on; $('go').style.opacity = on ? .5 
 function castEdit(p, from) {
   var x = p || { g: [], ph: [], h: [] }, ph = (x.ph || []).slice();
   var s = sheet('<h3>' + (p ? esc(p.n) + 'さんを編集' : '呼べる人を追加') + '</h3><span class="cs-l">写真（最初の1枚が一覧に出ます。8枚まで）</span><div class="cs-pic" id="cpic"></div>' +
-    csF('n', '名前（必須）', x.n) + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), x.a) + csS('k', 'どんな人か', CS_KIND, x.k) +
+    csF('n', '名前（必須）', x.n) + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
     csF('one', 'この人のいいところを一言で', x.one, '例：立っているだけで画が持つ') + csF('day', '普段の仕事と発信', x.day, '何をよく投稿しているか', true) + csF('sns', 'Instagramのアカウント', x.sns, '@') +
-    csS('l', 'いつまでに連絡があれば対応できるか', CS_LEAD, x.l) + (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
+    csS('l', 'いつまでに連絡があれば対応できるか', CS_LEAD.map(function (t, i) { return [i, t]; }).filter(function (y) { return y[0] || x.l === 0; }), x.l) + (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
     csF('tel', '電話', x.tel) + csF('mail', 'メール', x.mail) + csF('no', '気をつけること', x.no, '例：平日の昼は難しい') + csF('from', '出会ったきっかけ', x.from) + csF('memo', '社内メモ', x.memo, '', true) +
     '<div class="cs-ck"><label class="cs-t"><input type="checkbox" id="cf-ok"' + (x.ok ? ' checked' : '') + '>名前と写真をクライアントに見せる同意を、本人からもらった</label><label class="cs-t"><input type="checkbox" id="cf-mute"' + (x.mute ? ' checked' : '') + '>仕事は紹介しない</label><label class="cs-t"><input type="checkbox" id="cf-fa">ファッションのモデルやキャスティングの仕事をしている</label></div><div id="cfa"></div>' +
     '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
