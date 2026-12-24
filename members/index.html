@@ -524,7 +524,7 @@ function bindDock() {
   if ($('slk')) $('slk').onclick = openSlack;
   if ($('plusapp')) $('plusapp').onclick = jobs;
 }
-function mcardInfo() { if (NC.k) return cardsView(); alertBox('Name Card（名刺）：MOTIFの名刺の一覧が見えて、検索と登録ができます（「自分だけ」の名刺は見えません）'); }
+function mcardInfo() { if (NC.k) return cardsView(); alertBox('Name Card（名刺）：MOTIFの名刺の一覧が見えて、検索と登録ができます'); }
 function openSlack() {
     var team = 'T0CNL2RLXF0', mob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (mob) { try { window.top.location.href = 'slack://open?team=' + team; } catch (e) { location.href = 'slack://open?team=' + team; } }
@@ -1085,7 +1085,7 @@ function ncLoad() {
 function cardsView() {
   if (!NC.k) return alertBox('Name Card：名刺の一覧が見えて、検索と登録ができます');
   OPEN = { cards: 1 }; NAV = 'mcard';
-  var tabs = [['all', 'すべて'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け']];
+  var tabs = [['all', 'すべて'], ['motif', 'MOTIF（社用）'], ['pending', '未振り分け']];
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Name Card</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small></span></div>' +
     '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前・会社・メモで探す" autocomplete="off"></label>' +
@@ -1134,7 +1134,7 @@ function cardView(c) {
   if (url) A.push('<a class="pill" href="' + esc(url) + '" target="_blank" rel="noopener">サイト' + SV.ext + '</a>');
   A.push('<button class="pill pri" id="ned">編集</button>');
   h += '<div class="acts nc">' + A.join('') + '</div>';
-  if (st === 'pending' && NC.owner) h += '<div class="blk key"><h3>どちらに振り分けますか？</h3><div class="acts" style="margin-top:6px"><button class="pill pri" data-r="motif">MOTIF（社用）</button><button class="pill" data-r="private">自分だけ</button></div></div>';
+  if (st === 'pending' && NC.owner) h += '<div class="blk key"><h3>どちらに振り分けますか？</h3><div class="acts" style="margin-top:6px"><button class="pill pri" data-r="motif">MOTIF（社用）</button></div></div>';
   h += grp('会ったときのこと', [row('会った日', String(c['会った日'] || '').replace(/-/g, '/')), row('会った人', c['会った人']), row('きっかけ・場所', c['きっかけ・場所']), row('交換方法', c['交換方法']), row('LINE・SNS', c['LINE・SNS']), row('メモ', c['メモ'])]);
   h += grp('連絡先', [row('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), row('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), row('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), row('住所', c['住所']), row('URL', c['URL'], url)]);
   h += grp('登録', [row('登録日', String(c['登録日'] || '').replace(/-/g, '/')), row('受け取った人', c['受け取った人'])]);
@@ -1178,8 +1178,8 @@ function jobContact() {
   var go = function () {
     var s = sheet('<h3>名刺なしで追加</h3>' + ['氏名', '会社名', '部署・役職', 'LINE・SNS', 'メール', '電話'].map(function (k) { return ncField(k, ''); }).join('') +
       ['交換方法', '会った日', 'きっかけ・場所', 'メモ'].map(function (k) { return ncField(k, k === '交換方法' ? 'LINE' : k === '会った日' ? today : ''); }).join('') +
-      '<button class="primary" id="go" data-r="motif">' + SV.ok + (NC.owner ? 'MOTIFに追加' : '追加する') + '</button>' +
-      (NC.owner ? '<button class="primary" id="go2" style="background:#3a3a3c;margin-top:8px">' + SV.ok + '自分用に追加</button>' : '') + '<div class="msg" id="msg"></div>');
+      '<button class="primary" id="go" data-r="motif">' + SV.ok + '追加する' + '</button>' +
+      '<div class="msg" id="msg"></div>');
     s.classList.add('tall');
     var send = function (route) {
       var v = ncRead(s); v['会った人'] = (D && D.name) || '';
@@ -1393,7 +1393,7 @@ function jobImport() {
       $('igo').textContent = n + '件を登録する'; $('igo').disabled = !n;
     };
     s = sheet('<h3>登録する内容の確認</h3><div class="notice" id="isum" style="display:block;line-height:1.6"></div>' +
-      (NC.owner ? '<div class="seg" style="margin-top:12px"><button data-rt="motif" class="on">MOTIF（社用）</button><button data-rt="private">自分だけ</button></div>' : '<p class="impp">MOTIF（社用）の名刺として登録します。</p>') +
+      (NC.owner ? '<p class="impp">MOTIF（社用）の名刺として登録します。</p>' : '<p class="impp">MOTIF（社用）の名刺として登録します。</p>') +
       '<div class="impl">' + L.map(function (v, i) {
         return '<label class="impi"><input type="checkbox" data-ii="' + i + '"' + (v._on ? ' checked' : '') + '><span><b>' + esc(v['氏名'] || '（氏名なし）') + '</b><small>' + esc([v['会社名'], v['部署・役職']].filter(Boolean).join('・') || ' ') + '</small>' +
           '<small>' + esc([v['メール'], v['電話'] || v['携帯'], v['会った日']].filter(Boolean).join('　')) + '</small>' + (v._dup ? '<i>' + esc(v._dup) + '</i>' : '') + '</span></label>';
@@ -1766,28 +1766,52 @@ function cardCorners(st, note) {   // 四隅を指で合わせる
   c.onpointermove = function (e) { if (on < 0) return; var p = at(e); q[on] = [Math.max(0, Math.min(im.width, p[0] + off[0])), Math.max(0, Math.min(im.height, p[1] + off[1]))]; draw(); zoom(); };
   c.onpointerup = c.onpointercancel = function () { on = -1; draw(); zoom(); };
   draw();
-  $('go').onclick = function () { var o = scOrder(q); if (!scConvex(o) || scArea(o) < im.width * im.height * .01) { $('msg').textContent = '四隅が名刺の形になるように合わせてください'; return; } st.q = o; cardReview(st); };
-  $('all').onclick = function () { st.q = null; cardReview(st); };
+  $('go').onclick = function () { var o = scOrder(q); if (!scConvex(o) || scArea(o) < im.width * im.height * .01) { $('msg').textContent = '四隅が名刺の形になるように合わせてください'; return; } st.q = o; cardReview(st.parent || st); };
+  $('all').onclick = function () { st.q = null; cardReview(st.parent || st); };
+}
+function cardBackUrl(bs) { return bs.q ? scWarp(bs.img, bs.q, bs.rot) : bs.raw; }
+function cardAddBack(st) {   // 裏面（任意）：表と同じように範囲を見つけて切り抜く
+  pickFile('image/*', true, false, function (fs) {
+    if (!fs.length) return;
+    sheet('<h3>裏面</h3><div class="spin">名刺の範囲を探しています…</div>');
+    shrink(fs[0], 2400, function (raw) { scLoad(raw, function (img) { setTimeout(function () {
+      var f = null; try { f = scFind(img); } catch (e) { /* 手で合わせてもらう */ }
+      var bs = { raw: raw, img: img, q: f && f.q, rot: 0, parent: st };
+      st.back = bs;
+      if (bs.q) cardReview(st); else cardCorners(bs, '裏面の範囲を自動で見つけられませんでした。四隅を名刺に合わせてください。');
+    }, 30); }, function () { cardReview(st); alertBox('この画像は開けませんでした。もう一度撮ってください。'); }); });
+  });
 }
 function cardReview(st) {
-  var url = st.q ? scWarp(st.img, st.q, st.rot) : st.raw;
-  // 彬人さんは「MOTIF」か「自分用」かを、登録ボタンそのもので選ぶ（見落とさないように2つの大きなボタン）
-  sheet('<h3>名刺を登録</h3><img class="prev scp" src="' + url + '" alt="切り抜いた名刺">' +
+  var url = st.q ? scWarp(st.img, st.q, st.rot) : st.raw, bs = st.back, burl = bs ? cardBackUrl(bs) : '';
+  var small = bs ? ' style="max-height:180px"' : '';   // 両面のときは並べて見やすく
+  var cap = function (t) { return '<div style="font-size:11px;color:var(--sub);margin:2px 0 4px">' + t + '</div>'; };
+  // 登録先は MOTIF（社用）だけ（「自分だけ」はなくした）
+  sheet('<h3>名刺を登録</h3>' + (bs ? cap('表') : '') + '<img class="prev scp"' + small + ' src="' + url + '" alt="切り抜いた名刺">' +
     '<div class="acts"><button class="pill" id="fix">範囲を直す</button>' + (st.q ? '<button class="pill" id="rot">向きを変える</button>' : '') + '</div>' +
+    (bs ? cap('裏') + '<img class="prev scp"' + small + ' src="' + burl + '" alt="切り抜いた名刺の裏面">' +
+      '<div class="acts"><button class="pill" id="bfix">範囲を直す</button>' + (bs.q ? '<button class="pill" id="brot">向きを変える</button>' : '') + '<button class="pill" id="bdel">裏面を外す</button></div>'
+      : '<button class="sclk" id="badd">＋ 裏面も撮る（任意）</button>') +
     '<input class="fld" id="ctx" placeholder="きっかけ・場所（任意）例：〇〇展示会" value="' + esc(st.ctx) + '">' +
-    '<button class="primary" id="go" data-r="motif">' + SV.ok + (D.owner ? 'MOTIFに登録' : '登録する') + '</button>' +
-    (D.owner ? '<button class="primary" id="go2" data-r="private" style="background:#3a3a3c;margin-top:8px">' + SV.ok + '自分用に登録</button>' : '') +
+    '<button class="primary" id="go" data-r="motif">' + SV.ok + '登録する' + '</button>' +
     '<div class="msg" id="msg"></div>');
-  $('fix').onclick = function () { st.ctx = $('ctx').value; cardCorners(st); };
-  if ($('rot')) $('rot').onclick = function () { st.ctx = $('ctx').value; st.rot = (st.rot + 1) % 4; cardReview(st); };
+  var keep = function () { st.ctx = $('ctx').value; };
+  $('fix').onclick = function () { keep(); cardCorners(st); };
+  if ($('rot')) $('rot').onclick = function () { keep(); st.rot = (st.rot + 1) % 4; cardReview(st); };
+  if ($('badd')) $('badd').onclick = function () { keep(); cardAddBack(st); };
+  if ($('bfix')) $('bfix').onclick = function () { keep(); cardCorners(bs); };
+  if ($('brot')) $('brot').onclick = function () { keep(); bs.rot = (bs.rot + 1) % 4; cardReview(st); };
+  if ($('bdel')) $('bdel').onclick = function () { keep(); st.back = null; cardReview(st); };
+  var btns = ['go', 'go2', 'fix', 'rot', 'badd', 'bfix', 'brot', 'bdel'];
   var send = function (route) {
-    ['go', 'go2', 'fix', 'rot'].forEach(function (i) { if ($(i)) { $(i).disabled = true; $(i).style.opacity = .5; } });
-    $('msg').textContent = '読み取っています…（10秒ほど）';
+    btns.forEach(function (i) { if ($(i)) { $(i).disabled = true; $(i).style.opacity = .5; } });
+    $('msg').textContent = bs ? '表と裏を読み取っています…（15秒ほど）' : '読み取っています…（10秒ほど）';
     var pay = { data: b64(url), mime: 'image/jpeg', context: $('ctx').value, route: route };
     if (st.q) pay.original = b64(scSmall(st.img, 1600));   // 元の写真も残す（切り抜きをやり直せるように）
+    if (bs) pay.back = b64(burl);
     run('ptCard', tok(), B.as, B.k, pay)
       .then(function (r) { NC.cards = null; done(route === 'private' ? '自分用に登録しました' : '登録しました', [r.name, r.company].filter(Boolean).join('・') || 'Name Cardに入りました'); })
-      .catch(function (e) { ['go', 'go2', 'fix', 'rot'].forEach(function (i) { if ($(i)) { $(i).disabled = false; $(i).style.opacity = 1; } }); $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+      .catch(function (e) { btns.forEach(function (i) { if ($(i)) { $(i).disabled = false; $(i).style.opacity = 1; } }); $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
   };
   $('go').onclick = function () { send('motif'); };
   if ($('go2')) $('go2').onclick = function () { send('private'); };
