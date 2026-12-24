@@ -1511,28 +1511,53 @@ function cardCorners(st, note) {   // 四隅を指で合わせる
   c.onpointermove = function (e) { if (on < 0) return; var p = at(e); q[on] = [Math.max(0, Math.min(im.width, p[0] + off[0])), Math.max(0, Math.min(im.height, p[1] + off[1]))]; draw(); zoom(); };
   c.onpointerup = c.onpointercancel = function () { on = -1; draw(); zoom(); };
   draw();
-  $('go').onclick = function () { var o = scOrder(q); if (!scConvex(o) || scArea(o) < im.width * im.height * .01) { $('msg').textContent = '四隅が名刺の形になるように合わせてください'; return; } st.q = o; cardReview(st); };
-  $('all').onclick = function () { st.q = null; cardReview(st); };
+  $('go').onclick = function () { var o = scOrder(q); if (!scConvex(o) || scArea(o) < im.width * im.height * .01) { $('msg').textContent = '四隅が名刺の形になるように合わせてください'; return; } st.q = o; cardReview(st.parent || st); };
+  $('all').onclick = function () { st.q = null; cardReview(st.parent || st); };
+}
+function cardBackUrl(bs) { return bs.q ? scWarp(bs.img, bs.q, bs.rot) : bs.raw; }
+function cardAddBack(st) {   // 裏面（任意）：表と同じように範囲を見つけて切り抜く
+  pickFile('image/*', true, false, function (fs) {
+    if (!fs.length) return;
+    sheet('<h3>裏面</h3><div class="spin">名刺の範囲を探しています…</div>');
+    shrink(fs[0], 2400, function (raw) { scLoad(raw, function (img) { setTimeout(function () {
+      var f = null; try { f = scFind(img); } catch (e) { /* 手で合わせてもらう */ }
+      var bs = { raw: raw, img: img, q: f && f.q, rot: 0, parent: st };
+      st.back = bs;
+      if (bs.q) cardReview(st); else cardCorners(bs, '裏面の範囲を自動で見つけられませんでした。四隅を名刺に合わせてください。');
+    }, 30); }, function () { cardReview(st); alertBox('この画像は開けませんでした。もう一度撮ってください。'); }); });
+  });
 }
 function cardReview(st) {
-  var url = st.q ? scWarp(st.img, st.q, st.rot) : st.raw;
+  var url = st.q ? scWarp(st.img, st.q, st.rot) : st.raw, bs = st.back, burl = bs ? cardBackUrl(bs) : '';
+  var small = bs ? ' style="max-height:180px"' : '';   // 両面のときは並べて見やすく
+  var cap = function (t) { return '<div style="font-size:11px;color:var(--sub);margin:2px 0 4px">' + t + '</div>'; };
   // 彬人さんは「MOTIF」か「自分用」かを、登録ボタンそのもので選ぶ（見落とさないように2つの大きなボタン）
-  sheet('<h3>名刺を登録</h3><img class="prev scp" src="' + url + '" alt="切り抜いた名刺">' +
+  sheet('<h3>名刺を登録</h3>' + (bs ? cap('表') : '') + '<img class="prev scp"' + small + ' src="' + url + '" alt="切り抜いた名刺">' +
     '<div class="acts"><button class="pill" id="fix">範囲を直す</button>' + (st.q ? '<button class="pill" id="rot">向きを変える</button>' : '') + '</div>' +
+    (bs ? cap('裏') + '<img class="prev scp"' + small + ' src="' + burl + '" alt="切り抜いた名刺の裏面">' +
+      '<div class="acts"><button class="pill" id="bfix">範囲を直す</button>' + (bs.q ? '<button class="pill" id="brot">向きを変える</button>' : '') + '<button class="pill" id="bdel">裏面を外す</button></div>'
+      : '<button class="sclk" id="badd">＋ 裏面も撮る（任意）</button>') +
     '<input class="fld" id="ctx" placeholder="きっかけ・場所（任意）例：〇〇展示会" value="' + esc(st.ctx) + '">' +
     '<button class="primary" id="go" data-r="motif">' + SV.ok + (D.owner ? 'MOTIFに登録' : '登録する') + '</button>' +
     (D.owner ? '<button class="primary" id="go2" data-r="private" style="background:#3a3a3c;margin-top:8px">' + SV.ok + '自分用に登録</button>' : '') +
     '<div class="msg" id="msg"></div>');
-  $('fix').onclick = function () { st.ctx = $('ctx').value; cardCorners(st); };
-  if ($('rot')) $('rot').onclick = function () { st.ctx = $('ctx').value; st.rot = (st.rot + 1) % 4; cardReview(st); };
+  var keep = function () { st.ctx = $('ctx').value; };
+  $('fix').onclick = function () { keep(); cardCorners(st); };
+  if ($('rot')) $('rot').onclick = function () { keep(); st.rot = (st.rot + 1) % 4; cardReview(st); };
+  if ($('badd')) $('badd').onclick = function () { keep(); cardAddBack(st); };
+  if ($('bfix')) $('bfix').onclick = function () { keep(); cardCorners(bs); };
+  if ($('brot')) $('brot').onclick = function () { keep(); bs.rot = (bs.rot + 1) % 4; cardReview(st); };
+  if ($('bdel')) $('bdel').onclick = function () { keep(); st.back = null; cardReview(st); };
+  var btns = ['go', 'go2', 'fix', 'rot', 'badd', 'bfix', 'brot', 'bdel'];
   var send = function (route) {
-    ['go', 'go2', 'fix', 'rot'].forEach(function (i) { if ($(i)) { $(i).disabled = true; $(i).style.opacity = .5; } });
-    $('msg').textContent = '読み取っています…（10秒ほど）';
+    btns.forEach(function (i) { if ($(i)) { $(i).disabled = true; $(i).style.opacity = .5; } });
+    $('msg').textContent = bs ? '表と裏を読み取っています…（15秒ほど）' : '読み取っています…（10秒ほど）';
     var pay = { data: b64(url), mime: 'image/jpeg', context: $('ctx').value, route: route };
     if (st.q) pay.original = b64(scSmall(st.img, 1600));   // 元の写真も残す（切り抜きをやり直せるように）
+    if (bs) pay.back = b64(burl);
     run('ptCard', tok(), B.as, B.k, pay)
       .then(function (r) { NC.cards = null; done(route === 'private' ? '自分用に登録しました' : '登録しました', [r.name, r.company].filter(Boolean).join('・') || 'Name Cardに入りました'); })
-      .catch(function (e) { ['go', 'go2', 'fix', 'rot'].forEach(function (i) { if ($(i)) { $(i).disabled = false; $(i).style.opacity = 1; } }); $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+      .catch(function (e) { btns.forEach(function (i) { if ($(i)) { $(i).disabled = false; $(i).style.opacity = 1; } }); $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
   };
   $('go').onclick = function () { send('motif'); };
   if ($('go2')) $('go2').onclick = function () { send('private'); };
