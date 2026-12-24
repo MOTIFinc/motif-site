@@ -355,6 +355,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .cs-w1{position:relative;min-width:0}.cs-w1.off .cs-c{opacity:.38}.cs-mk{display:inline-flex;gap:4px}.cs-w1 .cs-mk{position:absolute;z-index:2;right:6px;top:6px}
 .cs-mk button{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--sub);font:400 20px/1 sans-serif;cursor:pointer}.cs-w1 .cs-mk button{background:rgba(0,0,0,.42);color:#fff}.cs-mk [data-mk="1"][aria-pressed=true]{color:#f0a400}.cs-w1 .cs-mk [data-mk="1"][aria-pressed=true]{background:#fff;color:#e09600}.cs-mk [data-mk="-1"][aria-pressed=true]{background:#111;color:#fff}
 .cs-w1 .cs-b{left:8px;top:54px}
+.pm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.pm-h .ptitle{margin-top:0}.pm-h .pill{flex:none;padding:0 18px}.pm-h .pill svg{width:18px;height:18px}.pm-t em{font-style:normal;opacity:.6;margin-left:5px;font-weight:400}.pm-t{max-width:560px}.pm .srch{margin:0 0 10px}.pm-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 4px 0}.pm-f>*{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:none;cursor:pointer}.pm-f svg{width:15px;height:15px;stroke:currentColor;fill:none}.pm-f .act{padding:0;background:none;color:inherit;font-size:inherit;margin-left:-6px}.pm-d{display:none}@media(max-width:560px){.pm-t button{font-size:12.5px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}}.sheet .seg button{white-space:nowrap}@media(max-width:560px){.pm-t button{flex:1 1 auto}.sheet .seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}}@media(min-width:900px){.pm{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.pm-d{display:block;position:sticky;top:20px;background:var(--card);border-radius:22px;padding:26px 24px;min-height:320px}.pm-d:empty{visibility:hidden}.pm-d .list,.pm-d .notice{background:var(--bg)}.pm .it.sel{background:var(--accentSoft)}}
 .cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.2em;font-weight:500}.sheet .cs-tp{margin:0 2px 2px}
 .cs-dot{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:600 12px/20px sans-serif;text-align:center;padding:0 5px;font-style:normal}.sd-it .cs-dot{position:static;margin-left:auto}
 .cs-wt{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:0;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;text-align:left;color:inherit;font-family:inherit}.cs-wt .cs-p{width:52px;flex:none;border-radius:12px;font-size:18px}.cs-wt b{display:block;font-size:16px}.cs-wt small{color:var(--sub);font-size:13px}
@@ -997,7 +998,7 @@ function csBusy(on, t) { $('go').disabled = on; $('go').style.opacity = on ? .5 
 function castEdit(p, from) {
   var x = p || { g: [], ph: [], h: [] }, ph = (x.ph || []).slice();
   var s = sheet('<h3>' + (p ? esc(p.n) + 'さんを編集' : '呼べる人を追加') + '</h3><span class="cs-l">写真（最初の1枚が一覧に出ます。8枚まで）</span><div class="cs-pic" id="cpic"></div>' +
-    csF('n', '名前（必須）', x.n) + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
+    csF('n', '名前（必須・英語で）', x.n, '例：Haru Tanaka') + '<div id="cf-ne" role="alert" style="color:#e5484d;font-size:12.5px;margin:-4px 4px 8px"></div>' + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
     csF('one', 'この人のいいところを一言で', x.one, '例：立っているだけで画が持つ') + csF('day', '普段の仕事と発信', x.day, '何をよく投稿しているか', true) + csF('sns', 'Instagramのアカウント', x.sns, '@') +
     csS('l', 'いつまでに連絡があれば対応できるか', CS_LEAD.map(function (t, i) { return [i, t]; }).filter(function (y) { return y[0] || x.l === 0; }), x.l) + (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
     csF('tel', '電話', x.tel) + csF('mail', 'メール', x.mail) + csF('no', '気をつけること', x.no, '例：平日の昼は難しい') + csF('from', '出会ったきっかけ', x.from) + csF('memo', '社内メモ', x.memo, '', true) +
@@ -1011,8 +1012,9 @@ function castEdit(p, from) {
     csImgs();
   };
   pics();
+  $('cf-n').oninput = function () { var ng = csV('n') && csV('n') !== x.n && !csNameOk(csV('n')); $('cf-n').style.color = ng ? '#e5484d' : ''; $('cf-ne').textContent = ng ? '英語（ローマ字）で入れてください' : ''; };
   $('go').onclick = function () {
-    if (!csV('n')) { $('msg').textContent = '名前を入れてください'; $('cf-n').focus(); return; }
+    if (!csV('n') || csV('n') !== x.n && !csNameOk(csV('n'))) { $('msg').textContent = '名前を、英語（ローマ字）で入れてください。例：Haru Tanaka'; $('msg').style.color = '#e5484d'; $('cf-n').focus(); return; }
     var num = function (k) { var v = csV(k); return v === '' ? null : +v; };
     var y = { id: x.id || '', at: x.at || 0, n: csV('n'), w: csV('w'), a: csV('a'), k: num('k'), one: csV('one'), day: csV('day'), sns: csV('sns'), l: num('l'), g: [], v: [], tel: csV('tel'), mail: csV('mail'), no: csV('no'), from: csV('from'), memo: csV('memo'), ok: $('cf-ok').checked ? 1 : 0, mute: x.mute ? 1 : 0, st: x.st ? 1 : 0, h: x.h || [] };
     Array.prototype.forEach.call(s.querySelectorAll('[data-g]'), function (c) { if (c.checked) y.g.push(+c.dataset.g); });
@@ -1149,8 +1151,8 @@ function csCopy(t, b) {
   var old = b.innerHTML, done = function () { b.innerHTML = SV.ok + 'コピーしました'; setTimeout(function () { b.innerHTML = old; }, 1800); };
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(done).catch(function () { prompt('コピーしてください', t); });
 }
-function castInvite() {
-  sheet('<h3>モデルを招待</h3><div id="iv">' + ML('読み込み中') + '</div>').classList.add('tall');
+function castInvite(here) {   // here：「人を招待」の中に出すとき
+  if (here !== 1) sheet('<h3>モデルを招待</h3><div id="iv">' + ML('読み込み中') + '</div>').classList.add('tall');
   var R, err = function (e) { if ($('iv')) { if (R) { draw(); $('ivm').textContent = csErr(e); } else $('iv').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; } };
   var put = function (x) { R.list = R.list.map(function (y) { return y.key === x.key ? x : y; }); if ($('iv')) draw(); };
   var draw = function () {
@@ -1187,6 +1189,7 @@ function csOfferBind(el, j, c) {
   };
 }
 /* ---- クライアントに渡すPDF（コンポジット）。1人1ページ、A4横。端末の中で作り、どこにも保存しない ---- */
+function csNameOk(v) { return /^\p{Script=Latin}[\p{Script=Latin}\p{M}'‘’ʼ .‐-―−-]*$/u.test(String(v || '').normalize('NFKC').trim()); }   // 名前は英語（ローマ字）だけ
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
 var CS_TOP = 'PREMIER';
 function csTop(p) { return p.j === 1 ? '<span class="cs-tp">' + esc(CS_TOP) + '</span>' : ''; }
@@ -1429,7 +1432,7 @@ function jobs() {
   if (D.cast === 'all' && OPEN && OPEN.cast) items.push(['cjob', IC.folder, '撮影の案件をつくる', 'Castingの案件に、呼べる人を選んでいく']);
   items.push(['cs', SV.link, '事例を入れる', 'リンク・画像・PDFをCase Bookに']);
   if (D.staff) items.push(['pj', IC.folder, '案件を作る', '共有ドライブにフォルダを作る']);
-  if (D.staff) items.push(['inv', SV.person, '人を招待', (D.owner ? '社員・' : '') + 'チーム・クライアントを登録して、すぐリンクを渡す']);
+  if (D.staff) items.push(['inv', SV.person, '人を招待', (D.owner ? '社員・' : '') + 'チーム・クライアント' + (D.cast ? '・メンバー' : '') + 'に、すぐリンクを渡す']);
   // 開いているページに合う追加だけを出す（ホームでは全部）
   var sec = !OPEN ? '' : (OPEN.cards || OPEN.cardId) ? 'mcard' : (OPEN.cases || OPEN.caseId) ? 'cases' : OPEN.cast ? 'cast' : '';
   var only = { mcard: ['card', 'nc', 'imp'], cases: ['cs'], cast: ['cinv', 'cast', 'cjob'] }[sec];
@@ -1918,15 +1921,17 @@ function connected(name, kind, email) {
     '<div class="cn-ok">' + SV.ok + '</div><h4>Connected!</h4><p>' + esc(name) + (kind === 'client' ? ' 様' : ' さん') + 'に招待メールを送りました<br>' + esc(email) + '</p></div>' +
     '<button class="primary" style="margin-top:16px" onclick="closeSheet()">閉じる</button>');
 }
-function jobInvite(preId) {
-  var kind = 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
-  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button></div>' +
+function jobInvite(preId, want) {
+  var kind = want === 'client' || want === 'member' && D.cast || want === 'staff' && D.owner ? want : 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
+  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button>' + (D.cast ? '<button data-k="member">メンバー</button>' : '') + '</div><div id="iv" hidden></div><div id="ivf">' +
     '<input class="fld" id="nm" placeholder="名前（例：奥村 太郎）"><input class="fld" id="em2" type="email" placeholder="メールアドレス">' +
     '<div id="pjw"><select class="fld" id="pj">' + pj.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + '<option value="">＋ 新しい案件を作る</option></select>' +
     '<input class="fld" id="np" placeholder="新しい案件名（例：〇〇社 展示会2027）"></div>' +
-    '<div class="msg" id="hint" style="text-align:left;margin:0 4px 10px"></div><button class="primary" id="go">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + '招待する</button><div class="msg" id="msg"></div>');
+    '<div class="msg" id="hint" style="text-align:left;margin:0 4px 10px"></div><button class="primary" id="go">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + '招待する</button><div class="msg" id="msg"></div></div>');
   var hint = { staff: '経営・社内・共有のドライブに入り、Name Card（名刺）も使えるようになります。', team: '選んだ案件のフォルダを編集できるようになります。', client: '選んだ案件のフォルダを見て、コメントできるようになります。中身はすべて見えます。' };
   var upd = function () {
+    Array.prototype.forEach.call(s.querySelectorAll('[data-k]'), function (x) { x.classList.toggle('on', x.dataset.k === kind); });
+    var m = kind === 'member'; $('ivf').hidden = m; $('iv').hidden = !m; if (m) { if (!$('iv').innerHTML) { $('iv').innerHTML = ML('読み込み中'); castInvite(1); } return; }   // メンバーは名前を聞かず、合言葉とリンクを出す
     $('pjw').style.display = kind === 'staff' ? 'none' : '';
     $('np').style.display = kind !== 'staff' && !$('pj').value ? '' : 'none';
     $('hint').textContent = hint[kind];
@@ -2085,32 +2090,51 @@ function filterAll(q, nh) {
 
 /* ---------- 管理（彬人さんだけ） ---------- */
 var PEOPLE = null;
-var KIND = { staff: '社員', team: 'チーム', client: 'クライアント' };
+var KIND = { staff: '社員', team: 'チーム', client: 'クライアント', member: 'メンバー' };
+var PM = { tab: 'staff', q: '', sel: '' };   // 開いているタブ、探している言葉、選んでいる人
+var PM_WIDE = function () { return window.matchMedia('(min-width:900px)').matches; };
+function pmList() {   // 種類ごとの人。メンバーは、Castingに登録した人
+  if (PM.tab !== 'member') return PEOPLE ? PEOPLE.people.filter(function (p) { return p.kind === PM.tab; }) : null;
+  return CS && CS.people ? CS.people.filter(function (p) { return p.self; }).map(function (p) { return { kind: 'member', name: p.n, email: p.mail || '', projects: [], cast: p }; }) : null;
+}
+function pmSees(p) {   // その人に見えているものを1行で
+  if (p.kind === 'staff') return 'ドライブ全体';
+  if (p.kind === 'member') return p.cast.pr ? '本登録を待っています' : '自分のページだけ';
+  return p.projects.length ? p.projects[0].name + (p.projects.length > 1 ? '、ほか' + (p.projects.length - 1) + '件' : '') : '見えている案件はありません';
+}
 function adminView() {
-  OPEN = null;
-  var h = '<div class="wrap"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>';
-  h += '<div class="ptitle">みんなの見え方</div><div class="pnote">誰に何が見えているかの一覧です。間違っていたら、その場で止められます。</div>';
-  h += '<div id="ppl">' + ML('読み込み中') + '</div></div>';
-  paint(h);
+  OPEN = { admin: 1 }; var me = OPEN, kinds = ['staff', 'team', 'client'].concat(D.cast === 'all' ? ['member'] : []);
+  if (kinds.indexOf(PM.tab) < 0) PM.tab = 'staff';
+  paint('<div class="wrap wide"><div class="top"><button class="back" id="bk">' + SV.back + 'ホーム</button><img src="' + LOGO + '" alt="MOTIF"></div>' +
+    '<div class="pm-h"><div class="ptitle">人の管理</div><button class="pill pri" id="pmi">' + SV.person + '人を招待</button></div>' +
+    '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
+    '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div></div><div class="pm-d" id="pmd"></div></div></div>');
   $('bk').onclick = function () { home(D); };
-  run('ptPeople', B.k).then(function (r) {
-    PEOPLE = r;
-    var out = '<div class="sec"><h2>送るリンク</h2><div class="list"><div class="it" data-copy="' + esc(r.link) + '"><span class="ic f">' + SV.copy + '</span><span class="tx"><b>みんなに送るリンク</b><small>社員・チーム・クライアント共通</small></span><span class="act">コピー</span></div></div></div>';
-    ['staff', 'team', 'client'].forEach(function (k) {
-      var list = r.people.filter(function (p) { return p.kind === k; });
-      var rows = list.map(function (p) {
-        var i = r.people.indexOf(p);
-        var sub = (k === 'staff' ? 'ドライブ全体' : p.projects.length + '件の案件') + (p.devices ? '・ログイン中 ' + p.devices + '台' : '');
-        return '<div class="it" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(sub) + '</small></span>' + goMark('in') + '</div>';
-      }).join('');
-      var sample = k === 'staff' ? '' : itemLink(r.link + '&k=' + B.k + '&as=' + (k === 'client' ? '__sample_client' : '__sample'), '<span class="ic f">' + SV.eye + '</span>', 'サンプルで見る', KIND[k] + 'にはこう見えます', 'ext');
-      out += '<div class="sec"><h2>' + KIND[k] + '<em>' + list.length + '</em></h2><div class="list">' + (rows || '<div class="empty">まだいません。</div>') + sample + '</div></div>';
+  $('pmi').onclick = function () { jobInvite('', PM.tab); };
+  var err = {}, draw = function () {
+    if (OPEN !== me || !$('pml')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) {
+      var t = PM.tab; PM.tab = b.dataset.kd; var L = pmList(); PM.tab = t;
+      b.classList.toggle('on', b.dataset.kd === t); b.querySelector('em').textContent = L ? L.length : '';
     });
-    $('ppl').innerHTML = out;
-    paint(document.getElementById('root').innerHTML);
-    $('bk').onclick = function () { home(D); };
-    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { personView(PEOPLE.people[+el.dataset.p]); }; });
-  }).catch(function (e) { $('ppl').innerHTML = '<div class="empty">' + esc(String(e.message || e)) + '</div>'; });
+    var all = pmList(), q = PM.q.trim().toLowerCase(), e = err[PM.tab === 'member' ? 'cs' : 'pt'];
+    if (!all) { $('pml').innerHTML = e ? '<div class="empty">' + esc(e) + '</div>' : ML('読み込み中'); $('pmd').innerHTML = $('pmf').innerHTML = ''; return; }
+    var L = all.filter(function (p) { return !q || (p.name + ' ' + p.email).toLowerCase().indexOf(q) >= 0; }), cur = L.filter(function (p) { return p.email === PM.sel; })[0] || L[0];
+    $('pml').innerHTML = L.length ? L.map(function (p, i) {
+      return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + goMark('in') + '</div>';
+    }).join('') : '<div class="empty">' + (q ? '見つかりませんでした。' : 'まだいません。') + '</div>';
+    var r = PEOPLE;
+    $('pmf').innerHTML = PM.tab === 'member' || !r ? '' : '<button data-copy="' + esc(r.link) + '">' + SV.copy + '送るリンクを<span class="act">コピー</span></button>' +
+      (PM.tab === 'staff' ? '' : '<a href="' + esc(r.link + '&k=' + B.k + '&as=' + (PM.tab === 'client' ? '__sample_client' : '__sample')) + '" target="_blank" rel="noopener">' + SV.eye + KIND[PM.tab] + 'の画面をサンプルで見る</a>');
+    copyBind();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { var p = L[+el.dataset.p]; PM.sel = p.email; if (PM_WIDE()) draw(); else personView(p); }; });
+    $('pmd').innerHTML = cur ? personHtml(cur) : ''; if (cur) personBind(cur, $('pmd'), draw);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) { b.onclick = function () { PM.tab = b.dataset.kd; PM.sel = ''; PM.q = ''; $('pmq').value = ''; draw(); }; });
+  $('pmq').oninput = function () { PM.q = $('pmq').value; draw(); };
+  draw();
+  run('ptPeople', B.k).then(function (r) { PEOPLE = r; draw(); }).catch(function (e) { err.pt = String(e.message || e).replace(/^Error:\s*/, ''); draw(); });
+  if (D.cast === 'all') CS_Q.then(function () { return csRun('csList'); }).then(function (r) { CS = r; draw(); }).catch(function (e) { err.cs = csErr(e); draw(); });
 }
 var ARM = null;
 function twice(btn, key, label, go) {
@@ -2118,32 +2142,40 @@ function twice(btn, key, label, go) {
   ARM = key; var o = btn.textContent; btn.textContent = label;
   setTimeout(function () { if (ARM === key) { ARM = null; btn.textContent = o; } }, 4000);
 }
-function personView(p) {
-  var h = '<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + 'みんなの見え方</button><img src="' + LOGO + '" alt="MOTIF"></div>';
-  h += '<div class="ptitle">' + esc(p.name || p.email) + '</div><div class="pnote">' + esc(p.email) + '・' + KIND[p.kind] + '</div>';
-  h += '<a class="primary" href="' + esc(p.preview) + '" target="_blank" rel="noopener">' + SV.eye.replace('<svg', '<svg style="stroke:#fff"') + 'この人の画面を見る' + SV.ext + '</a>';
+function personHtml(p) {   // 1人分の内容。PCでは右側に、スマホでは1ページで出す
+  var h = '<div class="ptitle">' + esc(p.name || p.email) + '</div><div class="pnote">' + esc([p.email, KIND[p.kind]].filter(Boolean).join('・')) + '</div>';
+  if (p.kind === 'member') h += '<button class="primary" id="pmc">' + SV.person.replace('<svg', '<svg style="stroke:#fff"') + 'Castingでこの人を開く</button><div class="notice">' + SV.info + '<span>' + (p.cast.pr ? '招待のメールを送りました。本人の本登録を待っています。' : 'この人に見えるのは、自分のページと、自分に届いた案件だけです。') + '</span></div>';
+  else h += '<a class="primary" href="' + esc(p.preview) + '" target="_blank" rel="noopener">' + SV.eye.replace('<svg', '<svg style="stroke:#fff"') + 'この人の画面を見る' + SV.ext + '</a>';
   if (p.kind === 'staff') h += '<div class="notice">' + SV.info + '<span>社員はドライブ全体のメンバーです。ドライブから外すときは「共有管理」を使ってください。</span></div>';
   if (p.projects.length) h += '<div class="sec"><h2>見えている案件<em>' + p.projects.length + '</em></h2><div class="list">' + p.projects.map(function (x, i) {
-    return '<div class="it"><span class="ic f">' + IC.folder + '</span><span class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span><button class="act stop" data-s="' + i + '" style="color:#e5484d">止める</button></div>';
+    return '<div class="it" style="cursor:default"><span class="ic f">' + IC.folder + '</span><span class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span><button class="act stop" data-s="' + i + '" style="color:#e5484d">止める</button></div>';
   }).join('') + '</div></div>';
-  h += '<div class="sec"><div class="list"><div class="it" id="kick"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b style="color:#e5484d">ログインを止める</b><small>' + (p.devices ? 'ログイン中の ' + p.devices + '台すべて' : 'いまログイン中の端末はありません') + '。次に開くと確認コードが必要になります</small></span></div></div></div>';
-  h += '</div>';
-  paint(h);
-  $('bk').onclick = adminView;
-  Array.prototype.forEach.call(document.querySelectorAll('.stop'), function (b) { b.onclick = function () {
+  if (p.email) h += '<div class="sec"><div class="list"><div class="it" id="kick"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b style="color:#e5484d">ログインを止める</b><small style="white-space:normal">' + (p.kind === 'member' ? 'ログイン中の端末すべて' : p.devices ? 'ログイン中の ' + p.devices + '台すべて' : 'いまログイン中の端末はありません') + '。次に開くと確認コードが必要になります</small></span></div></div></div>';
+  return h;
+}
+function personBind(p, el, redraw) {
+  ARM = null;
+  Array.prototype.forEach.call(el.querySelectorAll('.stop'), function (b) { b.onclick = function () {
     var x = p.projects[+b.dataset.s];
     twice(b, 's' + b.dataset.s, 'もう一度押すと外す', function () {
       b.textContent = '外しています…'; b.disabled = true;
-      run('ptStop', B.k, x.id, p.email).then(function () { p.projects.splice(+b.dataset.s, 1); personView(p); }).catch(function (e) { b.disabled = false; b.textContent = '止める'; alertBox(e); });
+      run('ptStop', B.k, x.id, p.email).then(function () { p.projects = p.projects.filter(function (y) { return y !== x; }); if (b.isConnected) redraw(); }).catch(function (e) { b.disabled = false; b.textContent = '止める'; alertBox(e); });
     });
   }; });
-  $('kick').onclick = function () {
+  if ($('pmc')) $('pmc').onclick = function () { castPerson(p.cast); };
+  if ($('kick')) $('kick').onclick = function () {
     var b = $('kick').querySelector('b');
     twice(b, 'kick', 'もう一度押すと止めます', function () {
       b.textContent = '止めています…';
-      run('ptKick', B.k, p.email).then(function () { p.devices = 0; b.textContent = 'ログインを止めました'; }).catch(alertBox);
+      run('ptKick', B.k, p.email).then(function () { p.devices = 0; b.textContent = 'ログインを止めました'; }).catch(function (e) { b.textContent = 'ログインを止める'; alertBox(e); });
     });
   };
+}
+function personView(p) {
+  OPEN = null;
+  paint('<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + '人の管理</button><img src="' + LOGO + '" alt="MOTIF"></div><div id="pmd">' + personHtml(p) + '</div></div>');
+  $('bk').onclick = adminView;
+  personBind(p, $('pmd'), function () { personView(p); });
 }
 function alertBox(e) { var d = document.createElement('div'); d.className = 'notice'; d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:24px;z-index:9'; d.textContent = String(e.message || e).replace(/^Error:\s*/, ''); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4000); }
 
@@ -2182,14 +2214,17 @@ function openProject(p, stack) {
   }).catch(function (e) { $('files').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
 }
 
+function copyBind() {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) { b.onclick = function () {
+    var t = b.dataset.copy, a = b.querySelector('.act'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (a) { a.innerHTML = SV.ok + 'コピーしました'; setTimeout(function () { a.textContent = 'コピー'; }, 1800); } }).catch(function () { prompt('このリンクをコピーしてください', t); }); }; });
+}
 function paint(h) {
   document.body.classList.remove('dock', 'gallery'); document.documentElement.classList.remove('homev'); document.documentElement.style.background = '';
   var side = D && !CL && D.kind !== 'client' && NAV && h.indexOf('<aside class="sd"') < 0;
   document.body.classList.toggle('side', !!(side || h.indexOf('<aside class="sd"') >= 0));
   $('root').innerHTML = side ? sideHtml(D, NAV) + '<main class="mn">' + h + '</main>' : h; bindSide(); opReady();
   window.scrollTo(0, 0);
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) { b.onclick = function () {
-    var t = b.dataset.copy, a = b.querySelector('.act'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (a) { a.innerHTML = SV.ok + 'コピーしました'; setTimeout(function () { a.textContent = 'コピー'; }, 1800); } }).catch(function () { prompt('このリンクをコピーしてください', t); }); }; });
+  copyBind();
   if ($('lo')) $('lo').onclick = function () { run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
 }
 
