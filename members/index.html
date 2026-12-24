@@ -388,6 +388,14 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 @media (max-width:640px){.nf{flex-wrap:wrap}.nf .fld{flex:1 1 100%}}
 .nbx{background:var(--card);border-radius:16px;padding:12px 16px}.nn{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
 .nb>.act{padding:7px 12px;border-radius:10px;background:var(--soft);font-size:13px}.nb .act .act{padding:0;background:none;font-size:inherit}.nbx .cs-ln{margin:8px 0}
+/* 文字を少し小さく（入力欄は、iPhoneで画面が拡大されないように16pxのまま） */
+body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b,.pcx-hi b{font-size:22px}.sheet h3{font-size:16.5px}.it .tx b{font-size:14px}.primary{font-size:14.5px;padding-top:13px;padding-bottom:13px}.pill{font-size:13px}.act,.back{font-size:13.5px}.cs-n b{font-size:15px}.cs-j b{font-size:15px}.cs-k h4{font-size:14.5px}.cs-wt b{font-size:14.5px}.cs-cd{font-size:26px}.cs-seg button{font-size:13px}.cs-cl h2{font-size:20px}.cs-cl h3{font-size:16px}.blk h3{font-size:12.5px}
+/* 選ぶもの：選んだものは青くなる */
+.cs-t{border:1px solid transparent}.cs-t:has(input:checked){background:var(--accentSoft);border-color:var(--accent);color:var(--accent);font-weight:600}.cs-tw{display:flex;width:100%;margin-bottom:6px;padding:9px 12px;border-radius:12px;background:var(--card)}.cs-bx .cs-kv{grid-template-columns:5em minmax(0,1fr);padding:0}.cs-tw small{display:block;font-weight:400;color:var(--sub)}
+.sheet .cs-h{margin:26px 4px 2px;padding-top:18px;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:15px}.cs-ft{display:flex;align-items:center;gap:8px}.cs-ft .fld{flex:1;min-width:0}.cs-ft i{font-style:normal;margin-bottom:10px;color:var(--sub)}.sheet input[type=date].fld{min-height:48px;-webkit-appearance:none;appearance:none}
+.cs-c[aria-pressed=true] .cs-p{box-shadow:inset 0 0 0 4px var(--accent)}.cs-c[aria-pressed=true] img{opacity:.8}.cs-c[aria-pressed=true] .cs-p:after{content:"✓";position:absolute;inset:8px 8px auto auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:600 15px/26px sans-serif;text-align:center}.cs-stk{position:sticky;bottom:-1px;padding:10px 0;background:var(--bg)}.cs-stk .primary{margin-top:0}
+.cs-st{list-style:none;margin:16px 0 14px;padding:0;max-width:640px}.cs-st li{display:flex;gap:12px;padding:14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:1.5px solid transparent}.cs-st li.now{border-color:var(--accent)}.cs-st i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--sub);font:600 12px/24px sans-serif;text-align:center}.cs-st .now i{background:var(--accent);color:#fff}.cs-st .ok i{background:#0f8a7e;color:#fff}.cs-st div{flex:1;min-width:0}.cs-st b{display:block;font-size:14px}.cs-st small{display:block;color:var(--sub);font-size:12px}.cs-st p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}.cs-st .pill{flex:0 0 auto;padding:0 16px;background:var(--soft)}.cs-st .now .pill:first-child{background:var(--accent);color:#fff}.cs-st .pill:disabled{opacity:.4}
+.sheet .cs-ck[data-ck]{display:flex;flex-wrap:wrap;gap:8px;background:none;padding:0}.cs-ck[data-ck] .cs-t{background:var(--card);border-radius:12px;padding:0 13px 0 11px;font-size:13.5px;gap:7px}.cs-ck[data-ck] .cs-t:has(input:checked){background:var(--accent);color:#fff}.cs-ck[data-ck] input{width:16px;height:16px;accent-color:#fff}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -876,7 +884,7 @@ var CS_FAV = ['カフェ・食べもの', 'ホテル・旅', '音楽・イベン
 var CS_OKS = ['顔が写る', 'SNSに載る', 'Web広告に載る', '店頭やポスターに載る', '名前が出る'];
 /* ローディング。待つ画面はすべてこれを使う（ここと .ml を直せば全部変わる） */
 function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="status"><div class="ml-c"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="108" r="62" style="--x:0px;--y:42px"/><circle cx="113" cy="171" r="62" style="--x:37px;--y:-21px"/><circle cx="187" cy="171" r="62" style="--x:-37px;--y:-21px"/></svg><img src="' + LOGO + '" alt="MOTIF"></div>' + (t || '') + '</div>'; }
-function csDot(d) { return d.castWait ? '<i class="cs-dot" aria-label="応募が' + d.castWait + '件">' + d.castWait + '</i>' : ''; }
+function csDot(d) { return d.castWait ? '<i class="cs-dot" aria-label="仮登録が' + d.castWait + '件">' + d.castWait + '</i>' : ''; }
 function csHt(p) { return p.ht ? p.ht + 'cm' : ''; }
 function csIg(p) {   // プロフィールを開けるようにする。URLにする前の「@名前」の記録も同じ
   var v = String(p.sns || '').trim(), d = new Date(p.foAt || 0); if (!v) return '';
@@ -946,7 +954,7 @@ function castView(tab) {
   Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { castView(b.dataset.tab); }; });
   var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); };
   if (CS) draw();
-  CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; if (boss) D.castWait = r.wait.length; if (!same) draw(); })
+  CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; if (boss || D.cast === 'call') D.castWait = r.wait.length; if (!same) draw(); })
     .catch(function (e) { if (!CS && OPEN && OPEN.cast === tab && $('csb')) $('csb').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; });
 }
 var CS_F = { q: '', v: -1, k: -1, a: '', free: false, again: false, quick: false, star: false };
@@ -1070,45 +1078,201 @@ function castPick(p) {
 }
 function csJobs() {
   $('cn').textContent = CS.jobs.length ? CS.jobs.length + '件' : '';
-  $('csb').innerHTML = '<div class="cs-in">撮影が動き始めたら案件をつくり、「呼べる人」から候補を選んで、クライアントに見せます。</div><button class="primary" id="csn" style="margin:0 0 18px;max-width:320px">' + SV.plus + '案件をつくる</button>' + (CS.jobs.length ? CS.jobs.map(function (j) {
+  $('csb').innerHTML = '<div class="cs-in">企画の確認から、候補のPDFを送るところまで、順番に進められます。</div><button class="primary" id="csn" style="margin:0 0 18px;max-width:320px">' + SV.plus + '案件をつくる</button>' + (CS.jobs.length ? CS.jobs.map(function (j) {
     var F = j.c.map(function (c) { return csP(c.p); }).filter(Boolean);
-    return '<button class="cs-j" data-j="' + esc(j.id) + '">' + (F.length ? '<span class="cs-f">' + F.slice(0, 4).map(function (p) { return csPh(p); }).join('') + '</span>' : '') + '<b>' + esc(j.t) + '</b><small>' + esc([j.when || '時期は未定', '候補' + F.length + '人', 'OK ' + j.c.filter(function (c) { return c.s === 2; }).length + '人'].join('・')) + '</small></button>';
+    return '<button class="cs-j" data-j="' + esc(j.id) + '">' + (F.length ? '<span class="cs-f">' + F.slice(0, 4).map(function (p) { return csPh(p); }).join('') + '</span>' : '') + '<b>' + esc(j.t) + '</b><small>' + esc([csWhen(j) || '日程は未定', '候補' + F.length + '人', 'OK ' + j.c.filter(function (c) { return c.s === 2; }).length + '人'].join('・')) + '</small></button>';
   }).join('') : '<div class="empty" style="text-align:center">まだ案件はありません。</div>');
   $('csn').onclick = function () { castJobEdit(); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (el) { el.onclick = function () { castJob(csJ(el.dataset.j)); }; });
   csImgs();
 }
+/* ---- 案件：選んで決める条件（j.q）。クライアントに見せるもの、本人に見せるもの、社内だけのものを分ける ---- */
+var CS_MD = ['柔らかい', '落ち着いた', '明るい', '知的', '個性的', '元気', '自然体', '大人っぽい'], CS_TM = ['朝', '昼', '夕方', '夜', '1日'];
+var CS_FEE = ['5,000円', '10,000円', '15,000円', '20,000円', '30,000円', '50,000円', '80,000円', '100,000円', '150,000円', '200,000円', '300,000円', '相談して決める'];
+function csPick(L, v) { return (v || []).map(function (i) { return L[i]; }).filter(Boolean).join('、'); }
+function csD(s, y) { var d = /^\d{4}-\d\d-\d\d$/.test(s || '') ? new Date(s + 'T00:00:00') : null; return d ? (y ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'[d.getDay()] + '）' : ''; }
+function csWhen(j) { var q = j.q || {}, t = csD(q.d1, 1) + (q.d2 && q.d2 !== q.d1 ? '〜' + csD(q.d2) : ''); return [t, csPick(CS_TM, q.tm), j.when].filter(Boolean).join('・'); }
+function csRange(a, b, u) { return a && b ? (a === b ? a + u : a + '〜' + b + u) : a ? a + u + '以上' : b ? b + u + '以下' : ''; }
+function csAutoT(q) { var k = csPick(CS_FAV, (q || {}).k); return k ? k + 'の撮影' : '撮影'; }
+function csCond(j) {   // クライアントに確認する項目。決まっていないものは空
+  var q = j.q || {};
+  return [['内容', csPick(CS_FAV, q.k)], ['日程', csWhen(j)], ['場所', q.pf || ''], ['人数', q.n ? q.n + '人' : ''], ['年齢', csRange(q.a1, q.a2, '歳')], ['身長', csRange(q.h1, q.h2, 'cm'), 1], ['雰囲気', csPick(CS_MD, q.md)], ['載る場所', csPick(CS_OKS.map(function (x) { return x.replace(/に載る$/, ''); }), q.use)], ['予算（1人あたり）', j.b || ''], ['そのほか', j.want || '', 1]];
+}
+function csChips(k, L, v, from) { return '<div class="cs-ck" data-ck="' + k + '">' + L.map(function (t, i) { return i < (from || 0) ? '' : '<label class="cs-t"><input type="checkbox" value="' + i + '"' + ((v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + t + '</label>'; }).join('') + '</div>'; }
+function csSel(k, name, L, v) { return '<select class="fld" id="cf-' + k + '" aria-label="' + name + '"><option value="">指定なし</option>' + (v && L.map(String).indexOf(String(v)) < 0 ? [v].concat(L) : L).map(function (x) { return '<option' + (String(x) === String(v) ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>'; }
+function csTwo(label, a, b) { return '<span class="cs-l">' + label + '</span><div class="cs-ft">' + a + '<i>〜</i>' + b + '</div>'; }
+function csDate(k, name, v) { return '<input class="fld" type="date" id="cf-' + k + '" aria-label="' + name + '" value="' + esc(v || '') + '">'; }
+function csSeq(a, b, s) { var L = []; for (; a <= b; a += s || 1) L.push(a); return L; }
 function castJobEdit(j, pid) {
-  var x = j || { c: [] };
-  sheet('<h3>' + (j ? '案件を編集' : '案件をつくる') + '</h3>' + csF('t', '案件の名前（必須・クライアントに見えます）', x.t, '例：海辺のホテル｜朝の撮影') + csF('want', 'どんな人に来てほしいか（クライアントに見えます）', x.want, '', true) + csF('look', '選ぶときに見ること（社内用）', x.look, '', true) + csF('when', '時期', x.when) + csF('b', '予算', x.b) + csF('g', 'お礼', x.g) + '<h3 style="margin-top:18px">本人に見せる内容</h3><div class="cs-in" style="margin-bottom:4px">案件のリンクを送った人の、案件ページに出ます。ここに書いたことだけが見えます。</div>' + csF('ot', 'どんな撮影か', (x.of || {}).t, '例：カフェで過ごす時間の撮影') + csF('ow', '場所', (x.of || {}).w) + csF('od', '日程', (x.of || {}).d) + csF('og', 'お礼', (x.of || {}).g) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>').classList.add('tall');
+  var x = j || { c: [] }, q = x.q || {}, of = x.of || {}, many = '（いくつでも）';
+  var s = sheet('<h3>' + (j ? '案件を編集' : '案件をつくる') + '</h3><div class="cs-in" style="margin-bottom:4px">決まっているところだけ選べば、企画（仮）のPDFができます。空いているところは、クライアントに確認する項目として出ます。</div>' +
+    csF('t', '案件の名前（必須・クライアントに見えます）', x.t, '例：海辺のホテル｜朝の撮影') +
+    '<h3 class="cs-h">撮影の内容</h3><span class="cs-l">どんな撮影か' + many + '</span>' + csChips('k', CS_FAV, q.k) +
+    '<label class="cs-l" for="cf-pf">場所</label>' + csSel('pf', '場所', CS_PREF, q.pf) + csTwo('日程', csDate('d1', '日程のはじめ', q.d1), csDate('d2', '日程の終わり', q.d2)) + '<span class="cs-l">時間帯' + many + '</span>' + csChips('tm', CS_TM, q.tm) + csF('when', '日程が決まっていないとき（クライアントと本人に見えます）', x.when, '例：9月末') +
+    '<h3 class="cs-h">来てほしい人</h3><label class="cs-l" for="cf-n">人数</label>' + csSel('n', '人数', csSeq(1, 20), q.n) + csTwo('年齢', csSel('a1', '年齢の下', csSeq(18, 80), q.a1), csSel('a2', '年齢の上', csSeq(18, 80), q.a2)) + csTwo('身長（cm）', csSel('h1', '身長の下', csSeq(140, 200, 5), q.h1), csSel('h2', '身長の上', csSeq(140, 200, 5), q.h2)) + '<span class="cs-l">雰囲気' + many + '</span>' + csChips('md', CS_MD, q.md) + csF('want', 'そのほかの希望（クライアントに見えます）', x.want, '', true) +
+    '<h3 class="cs-h">条件</h3><span class="cs-l">写真が載る場所' + many + '</span>' + csChips('use', CS_OKS, q.use, 1) + '<label class="cs-l" for="cf-b">予算（1人あたり・クライアントに見えます）</label>' + csSel('b', '予算', CS_FEE, x.b) +
+    '<h3 class="cs-h">モデルに伝えること</h3><div class="cs-in" style="margin-bottom:4px">案件の名前、クライアントの予算、社内用のメモは、モデルには見えません。</div><label class="cs-l" for="cf-pay">出演料（1人あたり）</label>' + csSel('pay', '出演料', CS_FEE, q.pay) + '<span class="cs-l">出演料のほかのお礼' + many + '</span>' + csChips('give', CS_GIVE, q.give, 1) + '<label class="cs-l" for="cf-due">お返事の締め切り</label>' + csDate('due', 'お返事の締め切り', q.due) +
+    csF('ot', 'どんな撮影か（空なら、上で選んだ内容から作ります）', of.t && of.t !== csAutoT(q) ? of.t : '', '例：カフェで過ごす時間の撮影') +
+    '<h3 class="cs-h">社内用</h3>' + csF('look', '選ぶときに見ること（社内だけ）', x.look, '', true) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
+  s.classList.add('tall');
+  $('cf-d1').onchange = function () { if (!$('cf-d2').value || $('cf-d2').value < $('cf-d1').value) $('cf-d2').value = $('cf-d1').value; };
   $('go').onclick = function () {
-    if (!csV('t')) { $('msg').textContent = '案件の名前を入れてください'; return; }
-    var y = { id: x.id || '', at: x.at || 0, c: x.c.concat(pid ? [{ p: pid, s: 0, on: 1, why: '' }] : []) };
-    ['t', 'want', 'look', 'when', 'b', 'g'].forEach(function (k) { y[k] = csV(k); });
-    y.of = { t: csV('ot'), w: csV('ow'), d: csV('od'), g: csV('og') };
+    var bad = function (t, k) { $('msg').textContent = t; $('cf-' + k).focus(); }, num = function (k) { return csV(k) ? +csV(k) : null; };
+    if (!csV('t')) return bad('案件の名前を入れてください', 't');
+    var z = { k: [], tm: [], md: [], use: [], give: [], pf: csV('pf'), d1: csV('d1'), d2: csV('d2'), due: csV('due'), pay: csV('pay'), n: num('n'), a1: num('a1'), a2: num('a2'), h1: num('h1'), h2: num('h2') };
+    if (z.a1 && z.a2 && z.a1 > z.a2) return bad('年齢の順番を確かめてください', 'a1');
+    if (z.h1 && z.h2 && z.h1 > z.h2) return bad('身長の順番を確かめてください', 'h1');
+    if (z.d1 && z.d2 && z.d1 > z.d2) return bad('日程の順番を確かめてください', 'd1');
+    if (z.d1 && z.due && z.due > z.d1) return bad('お返事の締め切りを、撮影の日より前にしてください', 'due');
+    Array.prototype.forEach.call(s.querySelectorAll('[data-ck]'), function (g) { z[g.dataset.ck] = Array.prototype.map.call(g.querySelectorAll(':checked'), function (c) { return +c.value; }); });
+    var y = { id: x.id || '', at: x.at || 0, q: z, pok: x.pok || 0, g: x.g || '', c: x.c.concat(pid ? [{ p: pid, s: 0, on: 1, why: '' }] : []) };
+    ['t', 'want', 'look', 'when', 'b'].forEach(function (k) { y[k] = csV(k); });
+    y.of = { t: csV('ot') || csAutoT(z), w: z.pf || (j && !j.q ? of.w : '') || '', d: csWhen(y), g: [z.pay && '出演料 ' + z.pay, csPick(CS_GIVE, z.give)].filter(Boolean).join('、') || (j && !j.q ? of.g : '') || '' };
     csBusy(true, '保存しています…');
     CS_Q.then(function () { if (j) { y.at = j.at; y.c = j.c; } return csRun('csSaveJob', y); }).then(function (r) { closeSheet(); castJob(csPut('jobs', r)); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
+}
+/* 条件に合うか。out：条件の外、no：まだわからないこと、near：好きな案件や拠点が近いほど大きい */
+function csFit(j, p) {
+  var q = j.q || {}, r = { out: [], no: [], near: 0 }, t = new Date();
+  if (q.a1 || q.a2) { if (!p.b) r.no.push('年齢が未確認'); else { var y = t.getFullYear() - p.b, m = t.getMonth() + 1, hi = p.bm && p.bm > m ? y - 1 : y, lo = p.bm && p.bm < m ? y : y - 1; if (q.a1 && hi < q.a1 || q.a2 && lo > q.a2) r.out.push('年齢'); } }
+  if (q.h1 || q.h2) { if (!p.ht) r.no.push('身長が未確認'); else if (q.h1 && p.ht < q.h1 || q.h2 && p.ht > q.h2) r.out.push('身長'); }
+  (q.use || []).forEach(function (i) { if ((p.ng || []).indexOf(i) >= 0) r.out.push(CS_OKS[i] + 'のはNG'); });
+  var need = [1, 3, 7, 14, 30][p.l]; if (q.d1 && need && (new Date(q.d1 + 'T00:00:00') - t) / 864e5 < need - 1) r.out.push('連絡は' + CS_LEAD[p.l]);
+  if (q.pf && csArea(p) === q.pf) r.near += 2;
+  (q.k || []).forEach(function (i) { if ((p.v || []).indexOf(i) >= 0) r.near++; });
+  if (p.st) r.near += 3;
+  return r;
+}
+/* 案件 → 人を選ぶ。条件に合う人から並べ、何人でもまとめて入れられる */
+function castAdd(j) {
+  var L = CS.people.filter(function (p) { return csCan(p) && !j.c.some(function (c) { return c.p === p.id; }); }).map(function (p) { return { p: p, f: csFit(j, p) }; }), on = {};
+  L.sort(function (a, b) { return a.f.out.length - b.f.out.length || a.f.no.length - b.f.no.length || b.f.near - a.f.near; });
+  var card = function (x) { var p = x.p, why = x.f.out.concat(x.f.no); return '<button class="cs-c" aria-pressed="false" data-a="' + esc(p.id) + '">' + csPh(p, false, '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csAge(p), csHt(p), csArea(p)].filter(Boolean).join('・')) + '</span>') + (why.length ? '<span class="cs-o">' + esc(why.join('、')) + '</span>' : '') + '</button>'; };
+  var ok = L.filter(function (x) { return !x.f.out.length; }), ng = L.filter(function (x) { return x.f.out.length; }), grid = function (t, M) { return M.length ? '<span class="cs-l">' + t + ' ' + M.length + '人</span><div class="cs-g" style="grid-template-columns:1fr 1fr">' + M.map(card).join('') + '</div>' : ''; };
+  var s = sheet('<h3>候補を選ぶ</h3>' + (L.length ? grid('条件に合う人', ok) + grid('条件から外れる人', ng) + '<div class="cs-stk"><button class="primary" id="go" disabled style="opacity:.5">選んでください</button></div>' : '<div class="empty">入れられる人がいません。</div><button class="primary" id="csx">' + SV.link + 'モデルを招待</button>'));
+  s.classList.add('tall'); csImgs();
+  if ($('csx')) $('csx').onclick = function () { castInvite(); };
+  Array.prototype.forEach.call(s.querySelectorAll('[data-a]'), function (el) { el.onclick = function () {
+    var id = el.dataset.a, n; if (on[id]) delete on[id]; else on[id] = 1; el.setAttribute('aria-pressed', !!on[id]); n = Object.keys(on).length;
+    $('go').disabled = !n; $('go').style.opacity = n ? 1 : .5; $('go').textContent = n ? n + '人を候補に入れる' : '選んでください';
+  }; });
+  if ($('go')) $('go').onclick = function () { closeSheet(); L.forEach(function (x) { if (on[x.p.id]) j.c.push({ p: x.p.id, s: 0, on: 1, why: '' }); }); csSaveJob(j).catch(function () {}); castJob(j); };
+}
+/* 案件の進め方：企画の確認 → 候補を選ぶ → 参加できるか聞く → 候補のPDF */
+function csAskable(c) { var p = csP(c.p); return !!p && csCan(p) && !!p.appr && !c.re && c.s < 2 && !!(p.j === 1 ? p.agm : p.mail); }
+function csGo(c) { return c.re === 'yes' && c.s !== 3 || c.s === 2; }
+function csSteps(j) {
+  var L = j.c.filter(function (c) { return csP(c.p); }), yes = L.filter(csGo).length, no = L.filter(function (c) { return c.re === 'no' || c.s === 3; }).length, ask = L.filter(csAskable), wait = ask.filter(function (c) { return c.ml; }).length, fresh = ask.length - wait;
+  var at = !j.pok ? 0 : !L.length ? 1 : !yes || fresh ? 2 : 3;
+  var S = [
+    ['企画（仮）をクライアントに確認する', j.pok ? csDay(j.pok) + 'にOKをもらいました' : 'PDFを送って、OKをもらいます', '<button class="pill" id="s-plan">企画（仮）のPDFを作る</button>' + (j.pok ? '<button class="act" id="s-ok">OKを取り消す</button>' : '<button class="pill" id="s-ok">OKをもらった</button>')],
+    ['合うモデルを選ぶ', L.length ? '候補 ' + L.length + '人' : '条件に合う人から順に出ます', '<button class="pill" id="csm">' + (L.length ? '候補を足す' : '候補を選ぶ') + '</button>'],
+    ['参加できるか、まとめて聞く', L.length ? '参加 ' + yes + '人・見送り ' + no + '人・返事待ち ' + wait + '人' + (fresh ? '・まだ聞いていない ' + fresh + '人' : '') : '参加できる人は、今の顔と全身を撮って返事します', '<button class="pill" id="s-ask"' + (ask.length ? '' : ' disabled') + '>' + (fresh || !wait ? 'メールで聞く' : 'もう一度メールを送る') + '</button>'],
+    ['候補のPDFをクライアントに送る', yes ? '参加できる人 ' + yes + '人' : '参加できる人がそろったら作ります', '<button class="pill" id="cpdf"' + (L.length ? '' : ' disabled') + '>候補のPDFを作る</button>']];
+  return '<ol class="cs-st">' + S.map(function (x, i) { var ok = [j.pok, L.length, yes && !fresh && !wait, 0][i]; return '<li class="' + (i === at && !j.end ? 'now' : '') + (ok ? ' ok' : '') + '"><i>' + (ok ? '✓' : i + 1) + '</i><div><b>' + x[0] + '</b><small>' + x[1] + '</small>' + (j.end ? '' : '<p>' + x[2] + '</p>') + '</div></li>'; }).join('') + '</ol>';
+}
+function csStepsBind(j) {
+  var on = function (k, f) { if ($(k)) $(k).onclick = f; };
+  on('s-plan', function () { castPlan(j); }); on('csm', function () { castAdd(j); }); on('cpdf', function () { castPdf(j); }); on('s-ask', function () { castAsk(j); });
+  on('s-ok', function () { j.pok = j.pok ? 0 : Date.now(); csSaveJob(j).catch(function () {}); var y = window.scrollY; castJob(j); window.scrollTo(0, y); });
+}
+/* 参加できるかを、選んだ人にまとめてメールで聞く。送る前に、相手と内容を確かめる */
+function castAsk(j) {
+  if (!(j.of && j.of.t)) { castJobEdit(j); $('msg').textContent = '先に「モデルに伝えること」を確かめて、保存してください'; return; }
+  var L = j.c.filter(csAskable), fresh = L.filter(function (c) { return !c.ml; }), of = j.of, due = csD((j.q || {}).due);
+  sheet('<h3>参加できるか、メールで聞く</h3><span class="cs-l">送る相手</span><div id="cal">' + L.map(function (c) { var p = csP(c.p); return '<label class="cs-t cs-tw"><input type="checkbox" value="' + esc(c.p) + '"' + (!c.ml || !fresh.length ? ' checked' : '') + '><span>' + esc(p.n) + '<small>' + esc((p.j === 1 ? '事務所：' + p.agm : p.mail) + (c.ml ? '・' + csDay(c.ml) + 'に送りました' : '')) + '</small></span></label>'; }).join('') + '</div><span class="cs-l">伝える内容</span><div class="cs-bx"><dl class="cs-kv" style="margin:0">' + [['内容', of.t], ['場所', of.w], ['日程', of.d], ['お礼', of.g], ['お返事', due && due + 'までに']].map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1] || '書きません') + '</dd>'; }).join('') + '</dl></div><div class="cs-in">メールには、返事をするページのリンクが入ります。参加できる人は、そこで今の顔と全身を撮って返事します。事務所に入っている人は、事務所にメールで聞きます。</div><button class="primary" id="go" style="margin-top:12px"></button><div class="msg" id="msg"></div>').classList.add('tall');
+  var ids = function () { return Array.prototype.map.call(document.querySelectorAll('#cal input:checked'), function (x) { return x.value; }); }, upd = function () { var n = ids().length; $('go').textContent = n ? n + '人に送る' : '送る相手を選んでください'; $('go').disabled = !n; $('go').style.opacity = n ? 1 : .5; };
+  $('cal').onchange = upd; upd();
+  $('go').onclick = function () {
+    var I = ids(); csBusy(true, '送っています…'); $('cal').style.pointerEvents = 'none';
+    CS_Q.then(function () { return csRun('csOffer', j.id, I); }).then(function (r) {
+      csPut('jobs', r.j); closeSheet(); if (OPEN && OPEN.cast === 'j' + j.id) castJob(r.j);
+      alertBox(r.sent.length + '人に送りました' + (r.ng.length ? '。送れなかった人：' + r.ng.map(function (x) { return (csP(x.p) || {}).n + '（' + x.why.replace(/。$/, '') + '）'; }).join('、') : ''));
+    }).catch(function (e) { $('cal').style.pointerEvents = ''; csBusy(false, csErr(e)); });
+  };
+}
+/* ---- PDFの部品（1ページ＝A4横の画像1枚） ---- */
+var CS_A4 = { S: 11.8, W: Math.round(297 * 11.8), H: Math.round(210 * 11.8) };   // 300dpi
+function csLogo() { return new Promise(function (ok, ng) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ng; i.src = LOGO; }); }
+function csPage(draw) {
+  var cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = CS_A4.W; cv.height = CS_A4.H; x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.scale(CS_A4.S, CS_A4.S); x.imageSmoothingQuality = 'high'; x.fillStyle = '#000';
+  draw(x); var d = atob(cv.toDataURL('image/jpeg', .9).split(',')[1]); cv.width = 1; return d;
+}
+/* 幅に合わせて折り返す。英語の単語の途中では、できるだけ切らない。max 行を超えたら … */
+function csWrap(x, s, w, max) {
+  var out = [], line = ''; (String(s).match(/[A-Za-z0-9'’.,&-]+|\n|[\s\S]/g) || []).forEach(function (t) {
+    if (t === '\n') { out.push(line); line = ''; return; }
+    if (line && x.measureText(line + t).width > w) { out.push(line); line = ''; if (t === ' ') return; }
+    while (x.measureText(t).width > w) { var n = t.length; while (n > 1 && x.measureText(t.slice(0, n)).width > w) n--; out.push(t.slice(0, n)); t = t.slice(n); }
+    line += t;
+  }); if (line) out.push(line);
+  if (out.length > max) { out = out.slice(0, max); out[max - 1] = out[max - 1].slice(0, -1) + '…'; } return out;
+}
+function csToday() { var d = new Date(); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+/* 表紙：MOTIF castings for 案件名 */
+function csCover(j, logo, n) {
+  var F = getComputedStyle(document.body).fontFamily;
+  return csPage(function (x) {
+    var size = 19, L; x.drawImage(logo, 20, 20, 6 * logo.width / logo.height, 6);
+    do { x.font = '400 ' + size + 'px ' + F; L = csWrap(x, j.t, 257, 9); size -= 1; } while (L.length > 3 && size > 9);
+    size += 1; var y = 112 - (L.length - 1) * size * .65;
+    x.font = '400 9px ' + F; x.fillText('MOTIF castings for', 20, y - size - 4);
+    x.font = '400 ' + size + 'px ' + F; L.slice(0, 5).forEach(function (t, i) { x.fillText(t, 20, y + i * size * 1.3); });
+    x.fillRect(20, 176, 257, .25); x.font = '400 3.8px ' + F; x.fillText(csToday(), 20, 186); x.textAlign = 'right'; x.fillText('候補 ' + n + '人', 277, 186); x.textAlign = 'left';
+  });
+}
+/* 企画（仮）：クライアントに確認する1枚 */
+function csPlanPage(j, logo) {
+  var F = getComputedStyle(document.body).fontFamily, A = csCond(j), have = A.filter(function (r) { return r[1]; }), miss = A.filter(function (r) { return !r[1] && !r[2]; });
+  return csPage(function (x) {
+    x.drawImage(logo, 20, 16, 5 * logo.width / logo.height, 5); x.font = '400 3.6px ' + F; x.textAlign = 'right'; x.fillText(csToday(), 277, 20); x.textAlign = 'left';
+    x.font = '400 4.6px ' + F; x.fillText('撮影企画（仮）', 20, 38); x.font = '400 10px ' + F; var T = csWrap(x, j.t, 257, 2); T.forEach(function (t, i) { x.fillText(t, 20, 51 + i * 12.5); });
+    var y = 58 + (T.length - 1) * 12.5, sz = 4.2, rows, h; do { x.font = '400 ' + sz + 'px ' + F; rows = have.map(function (r) { return csWrap(x, r[1], 125, 6); }); h = rows.reduce(function (a, r) { return a + r.length * sz * 1.5 + 5; }, 0); sz -= .2; } while (y + h > 186 && sz > 2.4); sz += .2;
+    have.forEach(function (r, i) { x.fillStyle = '#ccc'; x.fillRect(20, y, 167, .2); x.fillStyle = '#666'; x.font = '400 3.4px ' + F; x.fillText(r[0], 20, y + 2.5 + sz * 1.1); x.fillStyle = '#000'; x.font = '400 ' + sz + 'px ' + F; rows[i].forEach(function (t, k) { x.fillText(t, 62, y + 2.5 + sz * 1.1 + k * sz * 1.5); }); y += rows[i].length * sz * 1.5 + 5; });
+    var l = 200, t = 58 + (T.length - 1) * 12.5; x.fillStyle = '#f3f3f3'; x.fillRect(l, t, 77, (miss.length ? 26 + miss.length * 7.5 : 21) + 26); x.fillStyle = '#000'; x.font = '400 4.4px ' + F; x.fillText(miss.length ? '決めていただきたいこと' : 'ご確認のお願い', l + 7, t + 11);
+    x.font = '400 3.9px ' + F; miss.forEach(function (r, i) { x.strokeStyle = '#000'; x.lineWidth = .2; x.strokeRect(l + 7, t + 17.4 + i * 7.5, 3, 3); x.fillText(r[0], l + 13, t + 20.2 + i * 7.5); });
+    x.fillStyle = '#333'; x.font = '400 3.4px ' + F; csWrap(x, 'この内容でよろしければ、「OK」とだけお返事ください。変えたいところがあれば、その項目だけお知らせください。', 63, 6).forEach(function (s, i) { x.fillText(s, l + 7, t + (miss.length ? 26 + miss.length * 7.5 : 21) + i * 5.6); });
+    x.fillStyle = '#666'; x.font = '400 2.8px ' + F; x.fillText('仮の内容です。OKをいただいてから、出演者の候補をお送りします。', 20, 197);
+  });
+}
+function castPlan(j) { sheet('<div id="cpw">' + ML('PDFを作っています') + '</div>'); csLogo().then(function (logo) { csPdfDone(csPdfFile([csPlanPage(j, logo)]), 'MOTIF_企画（仮）_' + j.t); }).catch(csPdfNg); }
+function csPdfNg(e) { if ($('cpw')) $('cpw').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; }
+function csPdfDone(blob, title) {
+  if (!$('cpw')) return;
+  var u = URL.createObjectURL(blob), name = title.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60) + '.pdf', f = null;
+  try { f = new File([blob], name, { type: 'application/pdf' }); if (!navigator.canShare || !navigator.canShare({ files: [f] })) f = null; } catch (e) { f = null; }
+  $('cpw').innerHTML = '<h3>PDFができました</h3><a class="primary" id="cpd" style="text-decoration:none" href="' + u + '" download="' + esc(name) + '">保存する</a>' + (f ? '<button class="pill" id="cps" style="width:100%;margin-top:10px">共有する</button>' : '') + '<p class="cs-in" style="margin-top:12px">渡したPDFは、あとから消せません。送る相手を確かめてください。</p>';
+  if (f) $('cps').onclick = function () { navigator.share({ files: [f] }).catch(function () {}); };
+}
+function csPdfFile(pages) {
+  var W = CS_A4.W, H = CS_A4.H, parts = [], pos = 0, off = [], n = pages.length, add = function (s) { var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; parts.push(a); pos += a.length; }, obj = function (k, s) { off[k] = pos; add(k + ' 0 obj\n' + s + '\nendobj\n'); };
+  add('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, '<</Type/Pages/Count ' + n + '/Kids[' + pages.map(function (_, i) { return (3 + i * 3) + ' 0 R'; }).join(' ') + ']>>');
+  pages.forEach(function (d, i) { var k = 3 + i * 3, q = 'q 841.89 0 0 595.28 0 0 cm /I Do Q';
+    obj(k, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 841.89 595.28]/Resources<</XObject<</I ' + (k + 1) + ' 0 R>>>>/Contents ' + (k + 2) + ' 0 R>>');
+    obj(k + 1, '<</Type/XObject/Subtype/Image/Width ' + W + '/Height ' + H + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + d.length + '>>stream\n' + d + '\nendstream');
+    obj(k + 2, '<</Length ' + q.length + '>>stream\n' + q + '\nendstream'); });
+  var x = pos, m = 3 + n * 3; add('xref\n0 ' + m + '\n0000000000 65535 f \n'); for (var i = 1; i < m; i++) add(('000000000' + off[i]).slice(-10) + ' 00000 n \n');
+  add('trailer<</Size ' + m + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF'); return new Blob(parts, { type: 'application/pdf' });
 }
 function castJob(j) {
   if (!j) return castView('jobs');
   var warn = function (c, p) { var w = []; if (!c.on || c.s === 3) return ''; if (p.mute) w.push('×をつけた人'); if (!p.ok) w.push('本人の同意がまだ'); if (!String(c.why || '').trim()) w.push('選んだ理由が空'); return w.length ? '<div class="cs-w">クライアントに見せる画面にはまだ出ません：' + w.join('、') + '</div>' : ''; };
   var L = j.c.filter(function (c) { return csP(c.p); }), n = L.filter(csReady).length;
-  var h = '<div class="wrap wide"><div class="top"><button class="back" id="bk">' + SV.back + '撮影の案件</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="cv-t" style="margin-top:0">' + esc(j.t) + '</div><div class="cv-m">' + esc([j.when || '時期は未定', j.b ? '予算 ' + j.b : '', j.g ? 'お礼 ' + j.g : ''].filter(Boolean).join('・')) + '</div>' +
-    '<div class="acts" style="max-width:560px"><button class="pill pri" id="csc"' + (n ? '' : ' disabled style="opacity:.45"') + '>' + SV.eye + 'クライアントに見せる（' + n + '人）</button><button class="pill" id="cse" style="flex:0 0 auto;padding:0 18px">編集</button></div><button class="pill" id="cpdf" style="max-width:560px;width:100%;margin:8px 0 18px"' + (j.c.length ? '' : ' disabled') + '>クライアント用のPDFを作る</button>' +
+  var h = '<div class="wrap wide"><div class="top"><button class="back" id="bk">' + SV.back + '撮影の案件</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="cv-t" style="margin-top:0">' + esc(j.t) + '</div><div class="cv-m">' + esc([csWhen(j) || '日程は未定', (j.q || {}).pf, (j.q || {}).n ? j.q.n + '人' : '', j.b ? '予算 ' + j.b : ''].filter(Boolean).join('・')) + '</div>' + csSteps(j) +
+    '<div class="acts" style="max-width:560px"><button class="pill" id="csc"' + (n ? '' : ' disabled style="opacity:.45"') + '>' + SV.eye + '画面で見せる（' + n + '人）</button><button class="pill" id="cse" style="flex:0 0 auto;padding:0 18px">案件を編集</button></div>' +
     (j.want ? '<div class="blk"><h3>どんな人に来てほしいか</h3><p>' + esc(j.want) + '</p></div>' : '') + (j.look ? '<div class="blk"><h3>選ぶときに見ること（社内用）</h3><p>' + esc(j.look) + '</p></div>' : '') +
     '<div class="blk"><h3>候補 ' + L.length + '人</h3>' + L.map(function (c) {
       var p = csP(c.p);
       return '<div class="cs-k" data-c="' + esc(c.p) + '"><span data-open style="display:block" role="button" tabindex="0" aria-label="' + esc(p.n) + 'さんの詳細">' + csPh(p) + '</span><div><h4>' + esc(p.n) + '</h4><small>' + esc([p.w, p.a, CS_LEAD[p.l] ? '連絡は' + CS_LEAD[p.l] : ''].filter(Boolean).join('・')) + '</small><div class="cs-s">' + CS_ST.map(function (s, i) { return '<button data-s="' + i + '"' + (c.s === i ? ' class="on"' : '') + ' aria-pressed="' + (c.s === i) + '">' + s + '</button>'; }).join('') + '</div>' +
         '<label class="cs-l" for="why-' + esc(c.p) + '">選んだ理由（クライアントに見えます）</label><textarea id="why-' + esc(c.p) + '" placeholder="なぜこの人が、この案件に合うのか">' + esc(c.why) + '</textarea><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px"><label class="cs-t"><input type="checkbox" data-on' + (c.on ? ' checked' : '') + '>クライアントに見せる</label><button class="act" data-rm style="color:var(--sub);font-size:13px">候補から外す</button></div>' + warn(c, p) + csOfferHtml(j, c, p) + '</div></div>';
-    }).join('') + '<button class="primary" id="csm" style="max-width:320px">' + SV.plus + 'リストから候補を足す</button></div>' + (j.end ? '<div class="cs-in">この案件は終わりました。届いた全身の写真は消してあります。</div>' : j.c.some(function (c) { return c.lk; }) ? '<button class="pill" id="csend" style="max-width:320px;margin:0 0 14px">案件を終える（全身の写真を消す）</button>' : '') + (D.staff ? '<button class="delc" id="csd">この案件を消す</button>' : '') + '</div>';
+    }).join('') + '</div>' + (j.end ? '<div class="cs-in">この案件は終わりました。届いた全身の写真は消してあります。</div>' : j.c.some(function (c) { return c.lk; }) ? '<button class="pill" id="csend" style="max-width:320px;margin:0 0 14px">案件を終える（全身の写真を消す）</button>' : '') + (D.staff ? '<button class="delc" id="csd">この案件を消す</button>' : '') + '</div>';
   csOpen(h, 'j' + j.id); document.body.classList.remove('dock');
   var again = function () { var y = window.scrollY; castJob(j); window.scrollTo(0, y); };
   $('bk').onclick = function () { castView('jobs'); };
   $('cse').onclick = function () { castJobEdit(j); };
   $('csc').onclick = function () { castClient(j); };
-  $('cpdf').onclick = function () { castPdf(j); };
-  $('csm').onclick = function () { castAdd(j); };
+  csStepsBind(j);
   if ($('csend')) $('csend').onclick = function () { twice($('csend'), 'end' + j.id, 'もう一度押すと、案件を終えて全身の写真を消します', function () { $('csend').disabled = true; $('csend').textContent = '終えています…'; CS_Q.then(function () { return csRun('csJobEnd', j.id); }).then(function (r) { castJob(csPut('jobs', r)); }).catch(function (e) { alertBox(e); again(); }); }); };
   Array.prototype.forEach.call(document.querySelectorAll('.cs-k'), function (el) {
     var c = j.c.filter(function (y) { return y.p === el.dataset.c; })[0], ta = el.querySelector('textarea');
@@ -1122,19 +1286,11 @@ function castJob(j) {
   });
   if ($('csd')) $('csd').onclick = function () { twice($('csd'), 'csd' + j.id, 'もう一度押すと消えます', function () { $('csd').textContent = '消しています…'; CS_Q.then(function () { return csRun('csDelJob', j.id); }).then(function (r) { CS = r; castView('jobs'); }).catch(function (e) { alertBox(e); castJob(j); }); }); };
 }
-/* 案件 → 人を選ぶ */
-function castAdd(j) {
-  var L = CS.people.filter(function (p) { return csCan(p) && !j.c.some(function (c) { return c.p === p.id; }); });
-  var s = sheet('<h3>候補に入れる人を選ぶ</h3>' + (L.length ? '<div class="cs-g" style="grid-template-columns:1fr 1fr">' + L.map(function (p) { return '<button class="cs-c" data-a="' + esc(p.id) + '">' + csPh(p, false, '<span class="cs-n"><b>' + esc(p.n) + '</b>' + esc(p.w || '') + '</span>') + '</button>'; }).join('') + '</div>' : '<div class="empty">入れられる人がいません。</div><button class="primary" id="csx">' + SV.plus + '呼べる人を追加</button>'));
-  s.classList.add('tall'); csImgs();
-  if ($('csx')) $('csx').onclick = function () { castEdit(); };
-  Array.prototype.forEach.call(s.querySelectorAll('[data-a]'), function (el) { el.onclick = function () { closeSheet(); j.c.push({ p: el.dataset.a, s: 0, on: 1, why: '' }); csSaveJob(j).catch(function () {}); castJob(j); }; });
-}
 /* ---- 代表以外の一覧：顔写真・名前・好きな案件（連絡先まで見られる人には、電話とメールも返ってくる） ---- */
 function csFavSel() { return '<select class="chip" id="csv" aria-label="好きな案件で絞る"><option value="">好きな案件：すべて</option>' + CS_FAV.map(function (f, i) { return '<option value="' + i + '"' + (CS_F.v === i ? ' selected' : '') + '>' + f + '</option>'; }).join('') + '</select>'; }
 function csLite() {
   var F = CS_F;
-  $('csb').innerHTML = '<div class="acts" style="max-width:320px;margin-bottom:14px"><button class="pill pri" id="csinv">' + SV.link + 'モデルを招待</button></div><label class="srch">' + SV.find + '<input id="csq" type="search" placeholder="名前・好きな案件で探す" autocomplete="off" value="' + esc(F.q) + '"></label><div class="tagrow">' + csFavSel() + '</div><div class="cs-g" id="csg"></div>';
+  $('csb').innerHTML = csWaitHtml() + '<div class="acts" style="max-width:320px;margin-bottom:14px"><button class="pill pri" id="csinv">' + SV.link + 'モデルを招待</button></div><label class="srch">' + SV.find + '<input id="csq" type="search" placeholder="名前・好きな案件で探す" autocomplete="off" value="' + esc(F.q) + '"></label><div class="tagrow">' + csFavSel() + '</div><div class="cs-g" id="csg"></div>';
   var draw = function () {
     var q = F.q.trim().toLowerCase(), L = CS.people.filter(function (p) { return (F.v < 0 || (p.v || []).indexOf(F.v) >= 0) && (!q || (p.n + ' ' + csFav(p)).toLowerCase().indexOf(q) >= 0); });
     $('cn').textContent = CS.people.length ? CS.people.length + '人' : '';
@@ -1142,37 +1298,38 @@ function csLite() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { csLiteOne(csP(el.dataset.p)); }; });
     csImgs();
   };
-  $('csinv').onclick = castInvite;
+  $('csinv').onclick = castInvite; csWaitBind();
   $('csq').oninput = function () { F.q = $('csq').value; draw(); };
   $('csv').onchange = function () { F.v = $('csv').value === '' ? -1 : +$('csv').value; draw(); };
   draw();
 }
+/* 連絡先（電話・メール・Instagram）は、サーバーが連絡の担当者にだけ返す */
 function csLiteOne(p) {
-  var L = [['身長', csHt(p) || '未記入'], ['好きな案件', csFav(p) || '未記入']]; if (p.tel !== undefined) L.push(['電話', p.tel || '未記入'], ['メール', p.mail || '未記入']);
+  var L = [['年齢', csAge(p) || '未確認'], ['拠点', csArea(p) || '未記入'], ['身長', csHt(p) || '未記入'], ['好きな案件', csFav(p) || '未記入'], ['出演でNG', csPick(CS_OKS, p.ng) || '未記入'], ['連絡の期限', CS_LEAD[p.l] || '未確認'], ['お仕事', p.w || '未記入'], ['普段していること', p.day || '未記入'], ['うれしいお礼', csPick(CS_GIVE, p.g) || '未記入']]; if (p.tel !== undefined) L.push(['電話', p.tel || '未記入'], ['メール', p.mail || '未記入']);
   if (p.agm !== undefined) L.push(['事務所のメール', p.agm || '未記入'], ['事務所の電話', p.agt || '未記入']);
-  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>').classList.add('tall');
+  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + csIg(p)).classList.add('tall');
   csImgs();
 }
-/* ---- 届いた応募（代表だけ） ---- */
+/* ---- 届いた仮登録（代表と、連絡の担当者） ---- */
 function csWaitHtml() {
   var W = CS.wait || []; if (!W.length) return '';
-  return '<div class="blk" style="margin-top:0"><h3>応募が' + W.length + '件届いています</h3>' + W.map(function (o) { return '<button class="cs-wt" data-w="' + esc(o.id) + '">' + csPh(o) + '<span><b>' + esc(o.n) + '</b><small>' + esc(o.by) + 'さんの紹介・' + csDay(o.at) + '</small></span></button>'; }).join('') + '</div>';
+  return '<div class="blk" style="margin-top:0"><h3>仮登録が' + W.length + '件届いています</h3>' + W.map(function (o) { return '<button class="cs-wt" data-w="' + esc(o.id) + '">' + csPh(o) + '<span><b>' + esc(o.n) + '</b><small>' + esc(o.by) + 'さんの紹介・' + csDay(o.at) + '</small></span></button>'; }).join('') + '</div>';
 }
 function csWaitBind() { Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (el) { el.onclick = function () { castReview(CS.wait.filter(function (o) { return o.id === el.dataset.w; })[0]); }; });  csImgs(); }
 function csDay(t) { var d = new Date(t); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 function csTime(t) { var d = new Date(t); return csDay(t) + ' ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
 function castReview(o) {
   if (!o) return;
-  var kv = [['生まれた年と月', csBorn(o)], ['メール', o.mail], ['紹介した人', o.by + 'さん'], ['応募した日', csDay(o.at)], ['消える日', csDay(o.at + 30 * 864e5) + '（承認しないとき）']];
-  sheet('<h3>' + esc(o.n) + 'さんの応募</h3>' + csPh(o, true).replace('class="cs-p"', 'class="cs-p cs-big"') + ((o.ph || []).length > 1 ? '<div class="cs-2" style="margin:0 auto 14px;max-width:260px">' + o.ph.slice(1).map(function (f) { return csPh({ n: o.n, ph: [f] }, true); }).join('') + '</div>' : '') + '<dl class="cs-kv">' + kv.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
+  var kv = [['生まれた年と月', csBorn(o)], ['メール', o.mail], ['紹介した人', o.by + 'さん'], ['仮登録した日', csDay(o.at)], ['消える日', csDay(o.at + 30 * 864e5) + '（承認しないとき）']];
+  sheet('<h3>' + esc(o.n) + 'さんの仮登録</h3>' + csPh(o, true).replace('class="cs-p"', 'class="cs-p cs-big"') + ((o.ph || []).length > 1 ? '<div class="cs-2" style="margin:0 auto 14px;max-width:260px">' + o.ph.slice(1).map(function (f) { return csPh({ n: o.n, ph: [f] }, true); }).join('') + '</div>' : '') + '<dl class="cs-kv">' + kv.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
     '<button class="primary" id="go" style="margin-top:14px">承認する</button><button class="delc" id="rv-x">承認しない</button><div class="msg" id="msg"></div>').classList.add('tall');
   csImgs();
   var gone = function () { CS.wait = CS.wait.filter(function (y) { return y !== o; }); D.castWait = CS.wait.length; closeSheet(); castView(); };
   $('go').onclick = function () {
     csBusy(true, '承認しています…');
-    csRun('csApprove', o.id, {}).then(function (r) { csPut('people', r.p); gone(); alertBox(r.sent ? o.n + 'さんに招待のメールを送りました' : '承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送ってください'); }).catch(function (e) { csBusy(false, csErr(e)); });
+    csRun('csApprove', o.id, {}).then(function (r) { if (r.p) csPut('people', r.p); gone(); alertBox(r.sent ? o.n + 'さんに招待のメールを送りました' : '承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送れます（代表だけ）'); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
-  $('rv-x').onclick = function () { twice($('rv-x'), 'rv' + o.id, 'もう一度押すと、応募と写真が消えます', function () { $('rv-x').textContent = '消しています…'; csRun('csDecline', o.id).then(gone).catch(function (e) { $('rv-x').textContent = '承認しない'; csBusy(false, csErr(e)); }); }); };
+  $('rv-x').onclick = function () { twice($('rv-x'), 'rv' + o.id, 'もう一度押すと、内容と写真が消えます', function () { $('rv-x').textContent = '消しています…'; csRun('csDecline', o.id).then(gone).catch(function (e) { $('rv-x').textContent = '承認しない'; csBusy(false, csErr(e)); }); }); };
 }
 /* ---- モデルを招待：24時間使える合言葉 ---- */
 function csCopy(t, b) {
@@ -1199,14 +1356,14 @@ function csOfferHtml(j, c, p) {
   if (c.re === 'yes') return '<div class="blk" style="margin-bottom:0"><h3>参加の希望が届きました（' + csDay(c.rt) + '）</h3>' + (c.body ? '<div class="cs-2">' + csPh(p) + csPh({ n: p.n, ph: [c.body] }).replace('class="cs-p"', 'class="cs-p" data-full') + '</div>' : '<p>全身の写真は消してあります。</p>') + (c.oc ? '<p>変わったこと：' + esc(c.oc) + '</p>' : '') + (c.od ? '<p>難しい日や気になること：' + esc(c.od) + '</p>' : '') + '</div>';
   if (c.re === 'no') return '<div class="cs-in" style="margin:10px 0 0">今回は見送るとお返事がありました（' + csDay(c.rt) + '）' + (c.od ? '：' + esc(c.od) : '') + '</div>';
   if (j.end || c.s === 3 || !p.appr || !csCan(p)) return '';
-  if (p.j === 1) return '<div class="cs-w" style="margin:10px 0 0">事務所に入っている人です。ご依頼は、本人ではなく事務所に連絡してください。\n事務所のメール：' + esc(p.agm || '未記入') + '\n事務所の電話：' + esc(p.agt || '未記入') + '</div>';
-  return '<button class="pill" data-of style="margin-top:10px">' + SV.link + (c.lk ? '案件のリンクをもう一度コピー' : '案件のリンクを作ってコピー') + '</button>' + (c.lk ? '<div class="cs-in" style="margin:6px 0 0">' + csDay(c.lk) + 'にリンクを作りました。お返事を待っています。</div>' : '');
+  if (p.j === 1) return '<div class="cs-w" style="margin:10px 0 0">事務所に入っている人です。ご依頼は、本人ではなく事務所に連絡してください。\n事務所のメール：' + esc(p.agm || '未記入') + '\n事務所の電話：' + esc(p.agt || '未記入') + (c.ml ? '\n' + csDay(c.ml) + 'に、事務所へメールで聞きました。お返事が来たら「OK」か「見送り」を押してください。' : '') + '</div>';
+  return '<button class="pill" data-of style="margin-top:10px">' + SV.link + (c.lk ? '案件のリンクをもう一度コピー' : '案件のリンクを作ってコピー') + '</button>' + (c.lk ? '<div class="cs-in" style="margin:6px 0 0">' + csDay(c.lk) + 'に' + (c.ml ? 'メールで聞きました' : 'リンクを作りました') + '。お返事を待っています。</div>' : '');
 }
 function csOfferBind(el, j, c) {
   var f = el.querySelector('[data-full]'); if (f) f.onclick = function () { var L = [CS_IMG[c.body.f]].filter(Boolean); if (L.length) return lightbox(L, 0); csRun('csPhotos', [c.body.f]).then(function (r) { Object.keys(r).forEach(function (k) { CS_IMG[k] = r[k]; }); if (CS_IMG[c.body.f]) lightbox([CS_IMG[c.body.f]], 0); }).catch(alertBox); };
   var b = el.querySelector('[data-of]'); if (!b) return;
   b.onclick = function () {
-    if (!(j.of && j.of.t)) { castJobEdit(j); $('msg').textContent = '先に「本人に見せる内容」の「どんな撮影か」を書いてください'; $('cf-ot').focus(); return; }
+    if (!(j.of && j.of.t)) { castJobEdit(j); $('msg').textContent = '先に「モデルに伝えること」を確かめて、保存してください'; return; }
     b.disabled = true; b.textContent = '作っています…';
     CS_Q.then(function () { return csRun('csOffer', j.id, c.p); }).then(function (r) {
       var y = window.scrollY; csPut('jobs', r.j); if (!OPEN || OPEN.cast !== 'j' + j.id) return; castJob(r.j); window.scrollTo(0, y);
@@ -1241,18 +1398,15 @@ function csAge(p) {
 function csBorn(p) { return p.b ? p.b + '年' + (p.bm ? p.bm + '月' : '（月は未記入）') + '・' + csAge(p) : ''; }
 function csPdfWhy(j, c) { var p = csP(c.p); return !p || !csCan(p) ? '×をつけたか、本登録がまだの人です' : !p.ok ? 'クライアントに見せる確認がまだです' : c.s === 3 ? '見送りになっています' : !(p.ph || []).length ? '写真がありません' : ''; }
 function castPdf(j) {
-  sheet('<h3>クライアント用のPDFを作る</h3><span class="cs-l">載せる人（1人1ページ）</span><div id="cpl">' + j.c.map(function (c) { var p = csP(c.p), no = csPdfWhy(j, c); return !p ? '' : '<label class="cs-t" style="display:flex;width:100%;margin-bottom:6px' + (no ? ';opacity:.5' : '') + '"><input type="checkbox" value="' + esc(c.p) + '"' + (no ? ' disabled' : c.on ? ' checked' : '') + '><span>' + esc(p.n) + (no ? '<br><small>' + no + '</small>' : csCliNew(j, c, p) ? '' : '<br><small>この案件の写真がまだなので、本人が選んだ写真で作ります</small>') + '</span></label>'; }).join('') + '</div><button class="primary" id="go">PDFを作る</button><div class="msg" id="msg"></div>').classList.add('tall');
+  var some = j.c.some(csGo);   // 参加できる人がいれば、その人だけに最初から印をつける
+  sheet('<h3>候補のPDFを作る</h3><span class="cs-l">載せる人（表紙のあとに、1人1ページ）</span><div id="cpl">' + j.c.map(function (c) { var p = csP(c.p), no = csPdfWhy(j, c); return !p ? '' : '<label class="cs-t cs-tw"' + (no ? ' style="opacity:.5"' : '') + '><input type="checkbox" value="' + esc(c.p) + '"' + (no ? ' disabled' : (some ? csGo(c) : c.on) ? ' checked' : '') + '><span>' + esc(p.n) + (no ? '<br><small>' + no + '</small>' : csCliNew(j, c, p) ? '' : '<br><small>この案件の写真がまだなので、本人が選んだ写真で作ります</small>') + '</span></label>'; }).join('') + '</div><button class="primary" id="go">PDFを作る</button><div class="msg" id="msg"></div>').classList.add('tall');
   $('go').onclick = function () {
     var ids = Array.prototype.map.call(document.querySelectorAll('#cpl input:checked'), function (x) { return x.value; });
     if (!ids.length) { $('msg').textContent = '載せる人を選んでください'; return; }
     $('cpl').parentNode.innerHTML = '<div id="cpw">' + ML('PDFを作っています') + '</div>';
     csPdf(j, j.c.filter(function (c) { return ids.indexOf(c.p) >= 0 && !csPdfWhy(j, c); })).then(function (blob) {
-      if (!$('cpw')) return;
-      var u = URL.createObjectURL(blob), name = 'MOTIF_' + j.t.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) + '.pdf', f = null;
-      try { f = new File([blob], name, { type: 'application/pdf' }); if (!navigator.canShare || !navigator.canShare({ files: [f] })) f = null; } catch (e) { f = null; }
-      $('cpw').innerHTML = '<h3>PDFができました</h3><a class="primary" id="cpd" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="' + u + '" download="' + esc(name) + '">保存する</a>' + (f ? '<button class="pill" id="cps" style="width:100%;margin-top:10px">共有する</button>' : '') + '<p class="cs-in" style="margin-top:12px">渡したPDFは、あとから消せません。送る相手を確かめてください。</p>';
-      if (f) $('cps').onclick = function () { navigator.share({ files: [f] }).catch(function () {}); };
-    }).catch(function (e) { if ($('cpw')) $('cpw').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; });
+      csPdfDone(blob, 'MOTIF_castings_for_' + j.t);
+    }).catch(csPdfNg);
   };
 }
 function csCliNew(j, c, p) { return c.re === 'yes' && c.body && p.fc && p.fc.j === j.id; }
@@ -1261,7 +1415,7 @@ function csPdf(j, L) {
   var pic = function (id) { return (CS_IMG[id] ? Promise.resolve() : csRun('csPhotos', [id]).then(function (r) { if (r && r[id]) CS_IMG[id] = r[id]; })).then(function () {
     if (!CS_IMG[id]) throw new Error('写真を読み込めませんでした。もう一度お試しください。');
     return new Promise(function (ok, ng) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ng(new Error('写真を読み込めませんでした。')); }; i.src = CS_IMG[id]; }); }); };
-  var logo = new Promise(function (ok, ng) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ng; i.src = LOGO; });
+  var logo = csLogo();
   var one = function (c) {
     var p = csP(c.p), own = p.ph || [], now = csCliNew(j, c, p), main = now ? [p.fc, c.body] : own.slice(0, 2), sub = now ? own.slice(0, 3) : own.slice(2, 3);
     return Promise.all([logo].concat(main.concat(sub).map(function (f) { return pic(f.f); }))).then(function (I) {
@@ -1290,16 +1444,7 @@ function csPdf(j, L) {
       pages.push(atob(cv.toDataURL('image/jpeg', .88).split(',')[1])); cv.width = 1;
     });
   };
-  return L.reduce(function (pr, c) { return pr.then(function () { return one(c); }); }, Promise.resolve()).then(function () {
-    var parts = [], pos = 0, off = [], n = pages.length, add = function (s) { var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; parts.push(a); pos += a.length; }, obj = function (k, s) { off[k] = pos; add(k + ' 0 obj\n' + s + '\nendobj\n'); };
-    add('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, '<</Type/Pages/Count ' + n + '/Kids[' + pages.map(function (_, i) { return (3 + i * 3) + ' 0 R'; }).join(' ') + ']>>');
-    pages.forEach(function (d, i) { var k = 3 + i * 3, q = 'q 841.89 0 0 595.28 0 0 cm /I Do Q';
-      obj(k, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 841.89 595.28]/Resources<</XObject<</I ' + (k + 1) + ' 0 R>>>>/Contents ' + (k + 2) + ' 0 R>>');
-      obj(k + 1, '<</Type/XObject/Subtype/Image/Width ' + W + '/Height ' + H + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + d.length + '>>stream\n' + d + '\nendstream');
-      obj(k + 2, '<</Length ' + q.length + '>>stream\n' + q + '\nendstream'); });
-    var x = pos, m = 3 + n * 3; add('xref\n0 ' + m + '\n0000000000 65535 f \n'); for (var i = 1; i < m; i++) add(('000000000' + off[i]).slice(-10) + ' 00000 n \n');
-    add('trailer<</Size ' + m + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF'); return new Blob(parts, { type: 'application/pdf' });
-  });
+  return logo.then(function (I) { pages.push(csCover(j, I, L.length)); return L.reduce(function (pr, c) { return pr.then(function () { return one(c); }); }, Promise.resolve()); }).then(function () { return csPdfFile(pages); });
 }
 /* クライアントに見せる画面：名前・仕事・拠点・写真・選んだ理由だけ */
 function castClient(j) {
@@ -1976,7 +2121,7 @@ function account() {
   h += '<div class="seg" style="margin-top:12px"><button data-t="light"' + (dark ? '' : ' class="on"') + '>ライト</button><button data-t="dark"' + (dark ? ' class="on"' : '') + '>ダーク</button></div>';
   if (D.owner) {
     h += '<p class="sub2" style="margin-top:16px">表示を切り替える（見るだけ）</p><div class="list">' + (D.viewAs || []).map(function (v) {
-      return '<a class="it" href="' + esc(v.url) + '"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>' + esc(v.label) + '</b><small>その人に見えている形</small></span>' + goMark('in') + '</a>'; }).join('') + '</div>';
+      return '<a class="it" href="' + esc(v.url) + '"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>' + esc(v.label) + '</b><small>その人に見えている形</small></span>' + goMark('in') + '</a>'; }).join('') + '<a class="it" id="a-model" href="/invite/?model"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>モデルの画面</b><small>登録の前・本登録・登録のあと・お声がけ</small></span>' + goMark('in') + '</a></div>';
     h += '<p class="sub2" style="margin-top:16px">管理（彬人さんだけ）</p><div class="list">' +
       '<div class="it" id="a-ppl"><span class="ic f">' + SV.person + '</span><span class="tx"><b>人の管理</b><small>誰に何が見えているか・止める</small></span>' + goMark('in') + '</div>' +
       '<div class="it" id="a-slk"><span class="ic f">' + IC.chat + '</span><span class="tx"><b>Slackの連携</b><small>' + (D.slackOn ? 'つながっています・招待と案件で自動' : 'まだつながっていません') + '</small></span>' + goMark('in') + '</div>' +
@@ -2013,6 +2158,7 @@ function account() {
     });
   };
   if ($('a-ppl')) $('a-ppl').onclick = function () { closeSheet(); adminView(); };
+  if ($('a-model')) $('a-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); } catch (e) {} };
   if ($('a-slk')) $('a-slk').onclick = slackSetup;
   if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
 }
@@ -2353,7 +2499,7 @@ function load() {
     if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
     // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
     var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait]); } catch (e) { return ''; } };
-    if (!shown || vis(s) !== vis(shown)) home(d); else { pvFix(d); ncSetup(d); D = d; }
+    if (!shown || !OPEN && vis(s) !== vis(shown)) home(d); else { pvFix(d); ncSetup(d); D = d; }
     if (!load.routed) { load.routed = 1; if (location.hash === '#cases') casesView(); else if (location.hash === '#cast' && D.cast) castView(); else if (location.hash === '#cards' && NC.k) cardsView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
     if (B.as || B.admin) { $('root').innerHTML = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><p>' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</p></div>'; return; }
