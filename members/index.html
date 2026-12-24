@@ -1210,13 +1210,19 @@ function jobs() {
   if (D.staff && NC.k) items.push(['nc', SV.person, '名刺なしで追加', 'LINEだけ交換した人などをName Cardに']);
   if (D.staff && NC.k) items.push(['imp', SV.up, 'Excel・CSVから取り込む', '過去の名刺の一覧を、まとめてName Cardに']);
   items.push(['cast', IC.cast, '呼べる人を追加', '写真といっしょに、Castingのリストに']);
+  if (OPEN && OPEN.cast) items.push(['cjob', IC.folder, '撮影の案件をつくる', 'Castingの案件に、呼べる人を選んでいく']);
   items.push(['cs', SV.link, '事例を入れる', 'リンク・画像・PDFをCase Bookに']);
   if (D.staff) items.push(['pj', IC.folder, '案件を作る', '共有ドライブにフォルダを作る']);
   if (D.staff) items.push(['inv', SV.person, '人を招待', (D.owner ? '社員・' : '') + 'チーム・クライアントを登録して、すぐリンクを渡す']);
+  // 開いているページに合う追加だけを出す（ホームでは全部）
+  var sec = !OPEN ? '' : (OPEN.cards || OPEN.cardId) ? 'mcard' : (OPEN.cases || OPEN.caseId) ? 'cases' : OPEN.cast ? 'cast' : '';
+  var only = { mcard: ['card', 'nc', 'imp'], cases: ['cs'], cast: ['cast', 'cjob'] }[sec];
+  if (only) items = items.filter(function (x) { return only.indexOf(x[0]) >= 0; });
+  if (!items.length) return;
   var s = sheet('<h3>やりたいこと</h3><div class="list">' + items.map(function (x) {
-    return '<div class="it" data-job="' + x[0] + '"><span class="ic c" style="background:' + ({ inv: '#ff2d55', card: '#ff9500', nc: '#ff9f0a', imp: '#30b0c7', cast: '#0f8a7e', cs: '#af52de', pj: '#34c759' })[x[0]] + '">' + x[1] + '</span><span class="tx"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + goMark('in') + '</div>';
+    return '<div class="it" data-job="' + x[0] + '"><span class="ic c" style="background:' + ({ inv: '#ff2d55', card: '#ff9500', nc: '#ff9f0a', imp: '#30b0c7', cast: '#0f8a7e', cjob: '#0f8a7e', cs: '#af52de', pj: '#34c759' })[x[0]] + '">' + x[1] + '</span><span class="tx"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + goMark('in') + '</div>';
   }).join('') + '</div>');
-  Array.prototype.forEach.call(s.querySelectorAll('[data-job]'), function (el) { el.onclick = function () { ({ inv: function () { jobInvite(); }, card: jobCard, nc: jobContact, imp: jobImport, cast: function () { castEdit(); }, cs: jobCase, pj: jobProject })[el.dataset.job](); }; });
+  Array.prototype.forEach.call(s.querySelectorAll('[data-job]'), function (el) { el.onclick = function () { ({ inv: function () { jobInvite(); }, card: jobCard, nc: jobContact, imp: jobImport, cast: function () { castEdit(); }, cjob: function () { castJobEdit(); }, cs: jobCase, pj: jobProject })[el.dataset.job](); }; });
 }
 /* ---------- Excel・CSV から名刺をまとめて登録 ---------- */
 var IMP_F = ['氏名', '会社名', '部署・役職', 'メール', '電話', '携帯', 'FAX', '住所', 'URL', 'LINE・SNS', '会った人', '会った日', 'きっかけ・場所', '交換方法', 'メモ'];
