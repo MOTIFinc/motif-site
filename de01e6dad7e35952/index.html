@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>MOTIF</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#111;font:14px/1.9 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}p{margin:24px;color:#777}</style></head>
+<body><p id="m">読み込んでいます</p><script>
+(async()=>{const m=t=>{document.getElementById('m').textContent=t};
+const k=location.hash.slice(1);
+if(!/^[0-9a-f]{32}$/.test(k))return m('URLが途中で切れています。届いたURLを、最後まで含めて開いてください。');
+try{const r=await fetch('data.bin');if(!r.ok)throw 0;const b=await r.arrayBuffer();
+const key=await crypto.subtle.importKey('raw',new Uint8Array(k.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},key,new Uint8Array(b,12)));
+document.open();document.write(h);document.close()}
+catch(e){m('読み込めませんでした。時間をおいて、もう一度開いてください。')}})();
+</script></body></html>
