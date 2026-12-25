@@ -17,6 +17,10 @@ body { background: #fff; color: var(--ink); font-family: var(--font); line-heigh
 /* 日本語は文節の切れ目(tools/wbr.py が入れる <wbr>)でだけ改行する。
    keep-all は Safari でも効く(auto-phrase は Chrome だけなので使わない)。はみ出しそうなときだけ途中で折る */
 h1, h2, h3, p, dd, figcaption, label { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap: pretty; }
+/* かぎ括弧の空きを詰める(tools/wbr.py が付ける)。hw=括弧を半角幅に、nb=前の文字とくっつけて行の頭に落とさない。
+   Safari は text-spacing-trim に対応していないので、フォントの半角字形(halt)を直接使う */
+.hw { font-feature-settings: "halt"; text-spacing-trim: space-all; }
+.nb { white-space: nowrap; }
 a { color: inherit; text-decoration: none; }
 img, video { display: block; width: 100%; }
 
