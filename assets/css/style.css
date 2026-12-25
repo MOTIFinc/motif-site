@@ -121,6 +121,8 @@ img, video { display: block; width: 100%; }
 .tl-row { display: grid; grid-template-columns: 1fr minmax(320px, 420px); gap: 64px; align-items: center;
   padding: 36px 0 40px; border-bottom: 1px solid var(--line); }
 .tl-row:first-child { border-top: 1px solid var(--line); }
+/* タブレットの縦持ち:図と横に並べると文章の幅がなくなり、1文字ずつ改行されるので、スマホと同じく縦に積む */
+@media (min-width: 761px) and (max-width: 1000px) { .tl-row { grid-template-columns: 1fr; gap: 24px; } .tl-row .flow { max-width: 260px; } .tl-row .flow .lbl text { font-size: 10px; } }
 .tl-text .r-sub { margin: 6px 0 10px; }
 .tl-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .tl-figure figcaption { text-align: center; }
