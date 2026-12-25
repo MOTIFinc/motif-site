@@ -1149,7 +1149,7 @@ function csPut(key, x) { var L = CS[key], i = L.map(function (y) { return y.id; 
 function csAgain(p) { return (p.h || []).some(function (h) { return h.r === CS_RATE[0]; }); }
 /* クライアントに見せる写真。この案件で撮った顔と全身が届いていれば、その2枚。なければ、本人が選んだ代表の写真 */
 function csCliPh(j, c, p) {
-  if (c.re === 'yes' && c.body && p.fc && p.fc.j === j.id) return '<div class="cs-2" style="margin:0;max-width:none">' + csPh({ n: p.n, ph: [p.fc] }, true) + csPh({ n: p.n, ph: [c.body] }, true) + '</div>';
+  if (c.re === 'yes' && c.body && p.fc && p.fc.j === j.id) return '<div class="cs-2" style="margin:0;max-width:none">' + csPh({ n: p.n, ph: [p.fc] }, true) + csPh({ n: p.n, ph: [c.body] }, true) + (c.body2 ? csPh({ n: p.n, ph: [c.body2] }, true) : '') + '</div>';
   return csPh({ n: p.n, ph: p.ph }, true);
 }
 /* 星（使いたい人）と×（仕事は紹介しない人）。つけられるのは代表だけ */
@@ -1259,9 +1259,9 @@ function castPerson(p, from) {
     (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 8px">' + SV.plus + '案件の候補に入れる</button>') +
     '<div class="acts"><button class="pill" id="cse">編集する</button><button class="pill" id="csr">記録を足す</button></div>' +
     sec('連絡先', dl(row('電話', p.tel && '<a href="tel:' + esc(tel) + '">' + esc(p.tel) + '</a>', 1) + row('メール', p.mail && '<a href="mailto:' + esc(p.mail) + '">' + esc(p.mail) + '</a>', 1) + '<div><dt>見せる同意</dt><dd>' + (p.ok ? 'クライアントに見せてよい' : '<em>まだもらっていません</em>') + '</dd></div>'), '電話とメールが見えるのは、Akiさんとカンナさんだけです') +
-    sec('この人のこと', about) + sec('お願いするとき', cond) + csMood(p).replace('class="blk"', 'class="mp-s"').replace('（本人には見えません）', '<small>本人には見えません</small>') + sec('起用の記録', log) + sec('社内のこと', memo) + csInv(p).replace('class="blk"', 'class="mp-s"') +
+    sec('この人のこと', about) + sec('お願いするとき', cond) + csMood(p).replace('class="blk"', 'class="mp-s"').replace('（本人には見えません）', '<small>本人には見えません</small>') + sec('起用の記録', log) + (csShots(p) ? sec('案件で撮った全身の写真', csShots(p), 'ほかの案件のクライアントには見せません') : '') + sec('社内のこと', memo) + csInv(p).replace('class="blk"', 'class="mp-s"') +
     (miss.length ? '<p class="mp-n">まだ聞いていないこと：' + miss.join('、') + '</p>' : '') + (D.staff ? '<button class="delc" id="csd">この人をリストから消す</button>' : '') + '</div></div></div>';
-  csOpen(h, 'p' + p.id); document.body.classList.remove('dock');
+  csOpen(h, 'p' + p.id); document.body.classList.remove('dock'); csFull(document);
   $('bk').onclick = function () { if (from && csJ(from)) castJob(csJ(from)); else castView(); };
   csMkBind(function (x) { if (OPEN && OPEN.cast === 'p' + x.id) castPerson(x, from); });
   csMoodBind(p); $('cse').onclick = function () { castEdit(p, from); };
@@ -1589,14 +1589,14 @@ function castJob(j) {
       var p = csP(c.p);
       return '<div class="cs-k" data-c="' + esc(c.p) + '"><span data-open style="display:block" role="button" tabindex="0" aria-label="' + esc(p.n) + 'さんの詳細">' + csPh(p) + '</span><div><h4>' + esc(p.n) + '</h4><small>' + esc([csWork(p), p.a, CS_LEAD[p.l] ? '連絡は' + CS_LEAD[p.l] : ''].filter(Boolean).join('・')) + '</small><div class="cs-s">' + CS_ST.map(function (s, i) { return '<button data-s="' + i + '"' + (c.s === i ? ' class="on"' : '') + ' aria-pressed="' + (c.s === i) + '">' + s + '</button>'; }).join('') + '</div>' +
         '<label class="cs-l" for="why-' + esc(c.p) + '">選んだ理由（クライアントに見えます）</label><textarea id="why-' + esc(c.p) + '" placeholder="なぜこの人が、この案件に合うのか">' + esc(c.why) + '</textarea><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px"><label class="cs-t"><input type="checkbox" data-on' + (c.on ? ' checked' : '') + '>クライアントに見せる</label><button class="act" data-rm style="color:var(--sub);font-size:13px">候補から外す</button></div>' + warn(c, p) + csAskHtml(j, c, p) + csOfferHtml(j, c, p) + csWinHtml(j, c, p) + '</div></div>';
-    }).join('') + '</div>' + (j.end ? '<div class="cs-in">この案件は終わりました。届いた全身の写真は消してあります。決定した人の「これまでの案件」に残っています。この案件を消すと、そこからも消えます。</div>' : j.c.some(function (c) { return c.lk || c.win; }) ? '<button class="pill" id="csend" style="max-width:320px;margin:0 0 14px">案件を終える（全身の写真を消す）</button>' : '') + (D.staff ? '<button class="delc" id="csd">この案件を消す</button>' : '') + '</div>';
+    }).join('') + '</div>' + (j.end ? '<div class="cs-in">この案件は終わりました。決定した人の「これまでの案件」に残っています。この案件を消すと、そこからも消えます。</div>' : j.c.some(function (c) { return c.lk || c.win; }) ? '<button class="pill" id="csend" style="max-width:320px;margin:0 0 14px">案件を終える' + (csOld(j) ? '（全身の写真を消す）' : '') + '</button>' : '') + (D.staff ? '<button class="delc" id="csd">この案件を消す</button>' : '') + '</div>';
   csOpen(h, 'j' + j.id); document.body.classList.remove('dock');
   var again = function () { var y = window.scrollY; castJob(j); window.scrollTo(0, y); };
   $('bk').onclick = function () { castView('jobs'); };
   $('cse').onclick = function () { castJobEdit(j); };
   $('csc').onclick = function () { castClient(j); };
   csStepsBind(j);
-  if ($('csend')) $('csend').onclick = function () { twice($('csend'), 'end' + j.id, (csWaitN(j) ? '結果をまだ知らせていない人が' + csWaitN(j) + '人います。' : '') + 'もう一度押すと、案件を終えて全身の写真を消します', function () { $('csend').disabled = true; $('csend').textContent = '終えています…'; CS_Q.then(function () { return csRun('csJobEnd', j.id); }).then(function (r) { castJob(csPut('jobs', r)); }).catch(function (e) { alertBox(e); again(); }); }); };
+  if ($('csend')) $('csend').onclick = function () { twice($('csend'), 'end' + j.id, (csWaitN(j) ? '結果をまだ知らせていない人が' + csWaitN(j) + '人います。' : '') + 'もう一度押すと、案件を終え' + (csOld(j) ? 'て、保管の同意がない全身の写真を消します' : 'ます'), function () { $('csend').disabled = true; $('csend').textContent = '終えています…'; CS_Q.then(function () { return csRun('csJobEnd', j.id); }).then(function (r) { castJob(csPut('jobs', r)); }).catch(function (e) { alertBox(e); again(); }); }); };
   Array.prototype.forEach.call(document.querySelectorAll('.cs-k'), function (el) {
     var c = j.c.filter(function (y) { return y.p === el.dataset.c; })[0], ta = el.querySelector('textarea');
     el.querySelector('[data-open]').onclick = function () { castPerson(csP(c.p), j.id); };
@@ -1680,14 +1680,14 @@ function castInvite(here) {   // here：「人を招待」の中に出すとき
 }
 /* ---- 案件：本人に送るページと、届いた返事 ---- */
 function csOfferHtml(j, c, p) {
-  if (c.re === 'yes') return '<div class="blk" style="margin-bottom:0"><h3>参加の希望が届きました（' + csDay(c.rt) + '）</h3>' + (c.body ? '<div class="cs-2">' + csPh(p) + csPh({ n: p.n, ph: [c.body] }).replace('class="cs-p"', 'class="cs-p" data-full') + '</div>' : '<p>全身の写真は消してあります。</p>') + (c.oc ? '<p>変わったこと：' + esc(c.oc) + '</p>' : '') + (c.od ? '<p>難しい日や気になること：' + esc(c.od) + '</p>' : '') + '</div>';
+  if (c.re === 'yes') return '<div class="blk" style="margin-bottom:0"><h3>参加の希望が届きました（' + csDay(c.rt) + '）</h3>' + (c.body ? '<div class="cs-2">' + csPh(p) + [c.body, c.body2].filter(Boolean).map(function (f) { return csPh({ n: p.n, ph: [f] }).replace('class="cs-p"', 'class="cs-p" data-full="' + esc(f.f) + '"'); }).join('') + '</div>' : '<p>' + (c.bv ? '届いた写真を見られるのは、Akiさんと担当者だけです。' : '全身の写真は消してあります。') + '</p>') + (c.oc ? '<p>変わったこと：' + esc(c.oc) + '</p>' : '') + (c.od ? '<p>難しい日や気になること：' + esc(c.od) + '</p>' : '') + '</div>';
   if (c.re === 'no') return '<div class="cs-in" style="margin:10px 0 0">今回は見送るとお返事がありました（' + csDay(c.rt) + '）' + (c.od ? '：' + esc(c.od) : '') + '</div>';
   if (j.end || c.s === 3 || !p.appr || !csCan(p)) return '';
   if (p.j === 1) return '<div class="cs-w" style="margin:10px 0 0">事務所に入っている人です。ご依頼は、本人ではなく事務所に連絡してください。\n事務所のメール：' + esc(p.agm || '未記入') + '\n事務所の電話：' + esc(p.agt || '未記入') + (c.ml ? '\n' + csDay(c.ml) + 'に、事務所へメールで聞きました。お返事が来たら「OK」か「見送り」を押してください。' : '') + '</div>';
   return '<button class="pill" data-of style="margin-top:10px">' + SV.link + (c.lk ? '案件のリンクをもう一度コピー' : '案件のリンクを作ってコピー') + '</button>' + (c.lk ? '<div class="cs-in" style="margin:6px 0 0">' + (c.ml ? '' : csDay(c.lk) + 'にリンクを作りました。') + 'お返事を待っています。</div>' : '');
 }
 function csOfferBind(el, j, c) {
-  var f = el.querySelector('[data-full]'); if (f) f.onclick = function () { var L = [CS_IMG[c.body.f]].filter(Boolean); if (L.length) return lightbox(L, 0); csRun('csPhotos', [c.body.f]).then(function (r) { Object.keys(r).forEach(function (k) { CS_IMG[k] = r[k]; }); if (CS_IMG[c.body.f]) lightbox([CS_IMG[c.body.f]], 0); }).catch(alertBox); };
+  csFull(el);
   var b = el.querySelector('[data-of]'); if (!b) return;
   b.onclick = function () {
     if (!(j.of && j.of.t)) { castJobEdit(j); $('msg').textContent = '先に「モデルに伝えること」を確かめて、保存してください'; return; }
@@ -1736,6 +1736,16 @@ function castPdf(j) {
     }).catch(csPdfNg);
   };
 }
+/* 案件で撮った全身の写真。案件に残っている分と、案件を消したあとに残した分（p.kp） */
+function csFullPh(p, f) { return csPh({ n: p.n, ph: [f] }).replace('class="cs-p"', 'class="cs-p" data-full="' + esc(f.f) + '"'); }
+function csFull(el) { Array.prototype.forEach.call(el.querySelectorAll('[data-full]'), function (f) { var id = f.dataset.full; f.onclick = function () { if (CS_IMG[id]) return lightbox([CS_IMG[id]], 0); csRun('csPhotos', [id]).then(function (r) { if (r[id]) { CS_IMG[id] = r[id]; lightbox([r[id]], 0); } }).catch(alertBox); }; }); }
+function csShots(p) {
+  var L = [];
+  CS.jobs.forEach(function (j) { j.c.forEach(function (c) { if (c.p === p.id && c.body) L.push([c.rt, j.t, [c.body, c.body2].filter(Boolean)]); }); });
+  (p.kp || []).forEach(function (k) { L.push([k.at, '消した案件', k.p]); });
+  return L.sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return '<p class="mp-n" style="margin:0">' + csDay(x[0]) + '　' + esc(x[1]) + '</p><div class="cs-2">' + x[2].map(function (f) { return csFullPh(p, f); }).join('') + '</div>'; }).join('');
+}
+function csOld(j) { return j.c.some(function (c) { return c.body && !c.ag; }); }   // 残すことに同意のない、全身の写真があるか
 function csCliNew(j, c, p) { return c.re === 'yes' && c.body && p.fc && p.fc.j === j.id; }
 function csPdf(j, L) {
   var S = 11.8, W = Math.round(297 * S), H = Math.round(210 * S), F = getComputedStyle(document.body).fontFamily, pages = [];   // 300dpi
@@ -1744,7 +1754,7 @@ function csPdf(j, L) {
     return new Promise(function (ok, ng) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ng(new Error('写真を読み込めませんでした。')); }; i.src = CS_IMG[id]; }); }); };
   var logo = csLogo();
   var one = function (c) {
-    var p = csP(c.p), own = p.ph || [], now = csCliNew(j, c, p), main = now ? [p.fc, c.body] : own.slice(0, 2), sub = now ? own.slice(0, 3) : own.slice(2, 3);
+    var p = csP(c.p), own = p.ph || [], now = csCliNew(j, c, p), main = now ? [p.fc, c.body] : own.slice(0, 2), sub = now ? (c.body2 ? [c.body2] : []).concat(own).slice(0, 3) : own.slice(2, 3);
     return Promise.all([logo].concat(main.concat(sub).map(function (f) { return pic(f.f); }))).then(function (I) {
       var cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = W; cv.height = H; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.scale(S, S); x.imageSmoothingQuality = 'high';
       // 写真は切らない。撮ったままの縦横比で、全部見えるように並べる：左に大きい写真、右の列に本人が選んだ写真
