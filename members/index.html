@@ -395,16 +395,26 @@ body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b
 .pk-a svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pk-a:hover:not(:disabled){background:var(--ink);color:var(--bg)}.pk-a:disabled{cursor:default;color:var(--accent)}.pk-a.wait{opacity:.35}
 .art .cap .pk-a{position:static;flex:none;width:28px;height:28px;margin-left:-2px;align-self:center}.art .cap .pk-a svg{width:13px;height:13px}.art .cap span{flex:1}
+/* Case Book：事例とアートの切り替え */
+.cbk{display:inline-flex;gap:2px;background:var(--card);border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}#cbk{margin:12px 0 0}.tagrow[hidden]{display:block;height:16px;margin:0;padding:0;overflow:hidden;visibility:hidden}
+.cbk button{border:0;background:none;color:var(--sub);font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:7px;cursor:pointer}.cbk button.on{background:var(--ink);color:var(--bg)}.cbk i{font-style:normal;opacity:.6;margin-left:5px;font-size:11px}
+/* 絵：1枚ずつ縦に送る。1枚の高さは、枠の高さと同じ */
+.arts{overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;position:relative;margin:0 -20px;padding:0 20px;height:clamp(262px,calc(100svh - 238px - env(safe-area-inset-bottom)),702px)}.arts::-webkit-scrollbar{display:none}
+.arts .art{display:flex;flex-direction:column;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+html.homev .arts .art .fr{height:auto;flex:1;min-height:0}.arts .art .cap{flex:none;margin-bottom:6px}
 @media (min-width:1024px){
-  body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,39vw,640px);gap:clamp(32px,4vw,72px);align-items:center;height:100vh;max-width:none;padding-top:0;padding-bottom:0}
-  body.side .hw>.art:not(:has(~.pcx)){grid-column:1/-1}
+  body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,330px);gap:clamp(28px,3vw,56px);align-items:center;height:100vh;max-width:none;padding-top:0;padding-bottom:0}
+  body.side .hw>.arts:not(:has(~.pcx)){grid-column:1/-1}
+  body.side .hw .arts{height:100vh;margin:0 -28px 0 -48px;padding:0 28px 0 48px}
+  html.homev body.side .hw .art .fr{height:auto;flex:1;min-height:0}
+  body.side .hw .art{padding:36px 0 30px;box-sizing:border-box}
   body.side .pcx{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(28px,5vh,52px);align-self:stretch;height:100vh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:32px 0;min-width:0;scrollbar-width:none}
   body.side .pcx::-webkit-scrollbar{display:none}
   .pcx>div{flex:none}
   .pcx h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:600;color:var(--ink);margin:0 0 12px}
   .pcx h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px}
   .pcx .sk{aspect-ratio:16/9;border-radius:8px;background:var(--soft);margin-bottom:54px}
-  .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+  .pk{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
   .pk h3{grid-column:1/-1;font-size:12px;font-weight:600;margin:14px 0 -12px;padding-top:22px;border-top:1px solid var(--line)}
   .pk-c{position:relative;min-width:0}.pk-c a{display:block;color:inherit;text-decoration:none}
   .pk-c .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:8px;background:var(--soft);overflow:hidden}
@@ -665,7 +675,7 @@ window.cbShot = cbShot;
 var PICK = null;
 function pcxHtml(d) {
   var sk = function (n) { return new Array(n + 1).join('<div class="sk"></div>'); };
-  return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の記事<em id="pkn"></em></h2><div class="pk" id="pk">' + sk(6) + '</div></div></section>';
+  return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の記事<em id="pkn"></em></h2><div class="pk" id="pk">' + sk(4) + '</div></div></section>';
 }
 function pickLoad() {
   if (!$('pk') || !window.matchMedia('(min-width:1024px)').matches) return;
@@ -675,11 +685,46 @@ function pickLoad() {
 }
 function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
-/* 絵の＋：作品のページを、題名と作者のメモを付けて Case Book に入れる。絵の全体がリンクなので、押しても作品のページは開かない */
-function artPlus(a) {
-  var cap = $('art') && $('art').querySelector('.cap'), b = cap && cap.querySelector('.pk-a'); if (b) b.remove();
-  if (!cap || !tmMay('case') || !/^https?:/.test(a.url || '')) return;
-  b = document.createElement('button'); b.type = 'button'; b.id = 'artp'; b.className = 'pk-a'; cap.appendChild(b);
+/* ---------- ホームの絵：縦に送ると、次の絵が出る。どの絵も＋で Case Book の「アート」に入る ---------- */
+var ARTS = [], ARTI = 0, ARTW = 0, ARTX = 0;   // 出した絵、いま見ている番号、読み込み中、続けて重なった回数
+function artGet() { return run('ptArt', tok(), B.as, B.k); }
+function showArt() {
+  var box = $('arts');
+  box.onscroll = function () { ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artMore(); };
+  if (ARTS.length) { box.innerHTML = ''; ARTS.forEach(artPut); box.scrollTop = ARTI * box.clientHeight; artMore(); return; }
+  var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
+  var stash = function () { artGet().then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };   // 次に開いたときの1枚目
+  var first = function (a) { if (!a || !a.img) { if ($('arts')) $('arts').remove(); return; } if ($('arts')) $('arts').innerHTML = ''; artAdd(a); stash(); artMore(); };
+  if (pre) { ls('motif_art', ''); first(pre); return; }
+  artGet().then(first).catch(function () { first(null); });
+}
+function artAdd(a) { ARTS.push(a); if ($('arts')) artPut(a); }
+/* いつも1枚先まで用意する。同じ絵が続けて5回来たら、そこで止める */
+function artMore() {
+  if (ARTW || ARTX >= 5 || ARTS.length >= 60 || ARTI < ARTS.length - 2 || !$('arts')) return;
+  ARTW = 1;
+  artGet().then(function (a) {
+    ARTW = 0;
+    if (!a || !a.img || ARTS.some(function (b) { return b.url === a.url; })) ARTX++; else { ARTX = 0; artAdd(a); }
+    artMore();
+  }).catch(function () { ARTW = 0; ARTX++; });
+}
+function artPut(a) {
+  var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
+  el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>';
+  im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); };
+  im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); } };
+  im.src = a.img; el.querySelector('.fr').appendChild(im); $('arts').appendChild(el);
+  var n = document.createElement('button'); n.type = 'button'; n.className = 'pk-a art-n'; n.title = '次の絵'; n.setAttribute('aria-label', '次の絵'); n.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  n.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var x = el.nextElementSibling; if (x) $('arts').scrollTo({ top: x.offsetTop - $('arts').firstElementChild.offsetTop, behavior: 'smooth' }); else artMore(); };
+  el.querySelector('.cap').appendChild(n);
+  artPlus(a, el);
+}
+/* ＋：作品のページを、題名と作者のメモを付けて入れる。絵の全体がリンクなので、押しても作品のページは開かない */
+function artPlus(a, el) {
+  var cap = el.querySelector('.cap'), b = cap.querySelector('.art-p'); if (b) b.remove();
+  if (!tmMay('case') || !/^https?:/.test(a.url || '')) return;
+  b = document.createElement('button'); b.type = 'button'; b.className = 'pk-a art-p'; cap.appendChild(b);
   var draw = function () { var has = pickHas(a.url); b.disabled = has || !!B.as; b.title = has ? 'Case Bookに入っています' : 'この絵をCase Bookに入れる'; b.setAttribute('aria-label', b.title); b.innerHTML = plusSvg(has); };
   draw();
   b.onclick = function (e) {
@@ -689,13 +734,14 @@ function artPlus(a) {
       .catch(function (x) { b.classList.remove('wait'); draw(); alertBox(x); });
   };
 }
+function artMarks() { if ($('arts')) Array.prototype.forEach.call($('arts').children, function (el, i) { if (ARTS[i] && el.querySelector('.cap .pk-a')) artPlus(ARTS[i], el); }); }   // Case Book を読み終えたら、印を直す
 function pickDraw() {
   var el = $('pk'); if (!el || !PICK) return;
   if (!PICK.L.length) { $('pkw').remove(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
   $('pkn').textContent = PICK.n ? '今日の1件、入れました' : '＋で Case Book に入ります'; $('pkn').className = PICK.n ? 'ok' : '';
   el.innerHTML = PICK.L.map(function (o, i) {
     var has = pickHas(o.u), tip = has ? 'Case Bookに入っています' : 'Case Bookに入れる';
-    return (i && i === PICK.m ? '<h3>これまでの記事</h3>' : '') + '<div class="pk-c"><a href="' + esc(o.u) + '" target="_blank" rel="noopener"><span class="ph"><i>' + esc(o.s) + '</i>' + (o.i ? '<img src="' + esc(o.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span><small>' + esc(o.s) + (o.w ? '・' + esc(o.w) : '') + (o.b ? '・はてブ ' + o.b : '') + '</small><b>' + esc(o.t) + '</b></a>' +
+    return (i && i === PICK.m ? '<h3>これまでの記事</h3>' : '') + '<div class="pk-c"><a href="' + esc(o.u) + '" target="_blank" rel="noopener"' + (o.e ? ' title="' + esc(o.e) + '"' : '') + '><span class="ph"><i>' + esc(o.s) + '</i>' + (o.i ? '<img src="' + esc(o.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span><small>' + esc(o.s) + (o.w ? '・' + esc(o.w) : '') + (o.b ? '・はてブ ' + o.b : '') + '</small><b>' + esc(o.t) + '</b></a>' +
       '<button class="pk-a" data-pk="' + i + '"' + (has || B.as ? ' disabled' : '') + ' title="' + tip + '" aria-label="' + tip + '">' + plusSvg(has) + '</button></div>';
   }).join('');
   /* 写真：読めないときは、参照元を付けてもう一度。それでもだめなら、サイトの名前の枠を出す。極端に横長、縦長の写真は、切らずに全体を見せる */
@@ -752,7 +798,7 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   NAV = client ? '' : 'home';
   h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + (pmBoss(d) ? '' : dqDot(d)) + '</span></div>';
   var A = dockItems(d, client);
-  if (!client) h += '<a class="art" id="art" target="_blank" rel="noopener"><div class="fr">' + ML('') + '</div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span><em>&nbsp;</em></div></a>';
+  if (!client) h += '<div class="arts" id="arts"><div class="art"><div class="fr">' + ML('') + '</div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span></div></div></div>';
   if (!client) h += pcxHtml(d);
   h += '<div class="home" style="margin-top:' + (client ? 22 : 0) + 'px;--n:' + A.length + '"' + (A.length ? '' : ' hidden') + '>' + A.join('') + '</div>' + (A.length ? '' : '<p class="empty" style="text-align:center">いま使えるものはありません。招待した人に確認してください。</p>');
   if (client && !d.preview) h += '<div class="pnote" style="margin-top:26px">' + esc(d.email) + ' の Google アカウントで開いてください。</div>';
@@ -761,33 +807,15 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   document.body.classList.toggle('dock', !client);
   document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
-  if ($('art')) showArt();
+  if ($('arts')) showArt();
   bindDock(); setTimeout(prefetchCases, 600); pickLoad();
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, cast: function () { castView(); }, slack: openSlack, mcard: mcardInfo, add: function () { jobs(el); } }[el.dataset.q]; });
   try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
-  if ($('art') && $('pcx')) $('art').onwheel = function (e) { $('pcx').scrollTop += e.deltaY * (e.deltaMode ? 16 : 1); };
   if ($('me')) $('me').onclick = account;
 }
 
 /* ---------- Case Book ---------- */
-var CASES = null, IMGC = {}, ART = null;
-/* ホームのアート：開くたびにランダム（同じ画面の中で戻ったときは同じ絵のまま） */
-function showArt() {
-  var put = function (a) {
-    if (!a || !$('art')) { if ($('art')) $('art').remove(); return; }
-    var fr = $('art').querySelector('.fr'), im = new Image();
-    im.alt = a.title; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); };
-    im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); } };
-    im.src = a.img; fr.innerHTML = ''; fr.appendChild(im);
-    $('art').querySelector('.cap span').innerHTML = '<b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', '));
-    $('art').href = a.url; $('art').querySelector('.cap em').textContent = (a.src || 'Public Domain') + ' ↗'; artPlus(a);
-  };
-  if (ART) return put(ART);
-  var next = function () { run('ptArt', tok(), B.as, B.k).then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };
-  var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
-  if (pre) { ART = pre; put(pre); ls('motif_art', ''); next(); return; }   // 前回の裏で用意した1枚をすぐ出す
-  run('ptArt', tok(), B.as, B.k).then(function (a) { ART = a; put(a); next(); }).catch(function () { put(null); });
-}
+var CASES = null, IMGC = {};
 /* 別ページへ移るとき：すぐに同じ見た目の読み込み画面を出す（待ち時間を感じさせない） */
 function goingTo(name, color) {
   var o = document.createElement('div'); o.className = 'ld';
@@ -800,27 +828,31 @@ function goingTo(name, color) {
 /* Case Book はホームを開いた時点で裏で読んでおく（タップした瞬間に出る） */
 function prefetchCases() {
   if (CASES || !D || D.kind === 'client' || !tmMay('case')) return;
-  run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; l.slice(0, 8).forEach(function (x) { if (x.image) { var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = x.image; } }); if (ART && $('art')) artPlus(ART); pickDraw(); }).catch(function () {});
+  run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; l.slice(0, 8).forEach(function (x) { if (x.image) { var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = x.image; } }); artMarks(); pickDraw(); }).catch(function () {});
 }
 function casesView() {
   OPEN = { cases: 1 }; NAV = 'cases';
-  var TAG = '';
+  var TAG = '', KD = ls('motif_cbkind'), kd = function (x) { return !KD || (KD === 'art') === !!x.art; };
   var VIEW = ls('motif_cbview') || 'grid';
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Case Book</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
-    '<div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
+    '<div class="cbk" id="cbk"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
   $('bk').onclick = function () { home(D); };
   var chips = function () {
-    var cnt = {}; (CASES || []).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    var n = { '': 0, 'case': 0, art: 0 }; (CASES || []).forEach(function (x) { n['']++; n[x.art ? 'art' : 'case']++; });
+    $('cbk').innerHTML = [['', 'すべて'], ['case', '事例'], ['art', 'アート']].map(function (k) { return '<button data-kd="' + k[0] + '" aria-pressed="' + (k[0] === KD) + '"' + (k[0] === KD ? ' class="on"' : '') + '>' + k[1] + '<i>' + n[k[0]] + '</i></button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) { b.onclick = function () { KD = b.dataset.kd; TAG = ''; ls('motif_cbkind', KD); chips(); draw(); }; });
+    var cnt = {}; (CASES || []).filter(kd).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 12);
+    $('chips').hidden = !top.length;
     $('chips').innerHTML = ['すべて'].concat(top).map(function (t, i) { var v = i ? t : ''; return '<button class="chip' + (v === TAG ? ' on' : '') + '" data-tg="' + esc(v) + '">' + esc(t) + '</button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-tg]'), function (b) { b.onclick = function () { TAG = b.dataset.tg; chips(); draw(); }; });
   };
   var draw = function () {
     var q = ($('cq').value || '').trim().toLowerCase();
-    var L = (CASES || []).filter(function (x) { return (!TAG || (x.tags || []).indexOf(TAG) >= 0) && (!q || [x.title, x.genre, x.summary, x.story, x.note, x.url].join(' ').toLowerCase().indexOf(q) >= 0); });
-    $('cn').textContent = (CASES || []).length ? (CASES || []).length + ' cases' : '';
+    var L = (CASES || []).filter(function (x) { return kd(x) && (!TAG || (x.tags || []).indexOf(TAG) >= 0) && (!q || [x.title, x.genre, x.summary, x.story, x.note, x.url].join(' ').toLowerCase().indexOf(q) >= 0); });
+    $('cn').textContent = L.length ? L.length + '件' : '';
     Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('on', b.dataset.v === VIEW); b.onclick = function () { VIEW = b.dataset.v; ls('motif_cbview', VIEW); draw(); }; });
     var gen = function (x) { var g = (x.genre || '').split(/[｜|]/); return (g[1] || g[0] || '').trim(); };
     if (VIEW === 'list' && L.length) {
@@ -835,7 +867,7 @@ function casesView() {
       var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
       return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + '</div>' +
         '<div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
-    }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : 'Add から、リンク・画像・PDFを入れられます。') + '</div>';
+    }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : KD === 'art' ? 'ホームの絵の＋で、ここに入ります。' : 'Add から、リンク・画像・PDFを入れられます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
   };
   $('cq').oninput = draw;
@@ -852,6 +884,7 @@ function caseView(x) {
   h += '<div class="cv-t">' + esc(x.title) + '</div><div class="cv-m">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + (x.tags || []).map(function (t) { return '<span class="chip" style="padding:3px 10px;font-size:11px">' + esc(t) + '</span>'; }).join('') + '</div>';
   h += '<div class="acts">' + (x.file ? '<button class="pill pri" id="fo">' + SV.up + 'ファイルを開く</button>' : links.length ? '<a class="pill pri" href="' + esc(links[0]) + '" target="_blank" rel="noopener">記事を開く' + SV.ext + '</a>' : '') +
     '<button class="pill" id="addshot">' + SV.cam + '<span>スクショを足す</span></button></div>';
+  if (!B.as) h += '<div class="cbk" id="cvk" style="margin-top:14px"><button data-ck="0"' + (x.art ? '' : ' class="on"') + '>事例</button><button data-ck="1"' + (x.art ? ' class="on"' : '') + '>アート</button></div>';
   if (links.length > 1) h += '<div class="cv-m" style="margin-top:8px">' + links.slice(1).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>'; }).join('') + '</div>';
   h += blk('事例概要', x.summary) + blk('提案で使えるストーリー', x.story, true) + blk('補足情報', x.note);
   if (!x.summary) h += '<div class="empty" style="text-align:center">概要とストーリーは、毎朝自動で入ります。</div>';
@@ -876,6 +909,10 @@ function caseView(x) {
     });
   };
   dqAsk($('dqc'), 'case', x.id, x.title);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ck]'), function (b) { b.onclick = function () {
+    var v = +b.dataset.ck, set = function (on) { x.art = on; Array.prototype.forEach.call(document.querySelectorAll('[data-ck]'), function (c) { c.className = +c.dataset.ck === on ? 'on' : ''; }); }, was = x.art ? 1 : 0; if (v === was) return;
+    set(v); run('ptCaseKind', tok(), B.as, B.k, x.id, v).then(function (l) { CASES = l; }).catch(function (e) { set(was); alertBox(e); });
+  }; });
   if ($('delc')) $('delc').onclick = function () { swConfirm(x.title, function () { run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; D.delAsk = (D.delAsk || []).filter(function (y) { return y.k !== 'case' || y.id !== x.id; }); casesView(); }).catch(alertBox); }, function () {}); };
   bindZoom();
   if (x.shots) showShots();
