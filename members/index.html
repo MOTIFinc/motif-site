@@ -246,7 +246,7 @@ html.homev body.dock .wrap{padding-bottom:0}
 html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset-bottom)),640px)}
 
 /* ---------- PC（横幅1024px以上）：左にメニュー、右に中身 ---------- */
-.sd,.pcx{display:none}
+.sd{display:none}
 @media (min-width:1024px){
   body.side #root{flex-direction:row;align-items:stretch}
   body.side .sd{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;width:240px;flex:none;padding:30px 14px 22px;border-right:1px solid var(--line);background:var(--bg);z-index:5}
@@ -279,25 +279,9 @@ html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset
   body.side .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:22px 18px}
   body.side .card:hover .ph img{transform:scale(1.03)}
   /* ホーム：左に大きく絵、右に今日の情報 */
-  body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:56px;align-items:center;height:100vh;padding-top:36px;padding-bottom:36px}
   body.side .hw>.top{display:none}
   body.side .hw .art{margin:0}
   html.homev body.side .hw .art .fr{height:calc(100vh - 210px)}
-  body.side .pcx{display:flex;flex-direction:column;gap:30px;align-self:center}
-  .pcx-hi small{display:block;font-size:12px;color:var(--sub);letter-spacing:.04em}
-  .pcx-hi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-top:4px}
-  .pcx h2{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;color:var(--sub);margin:0 2px 10px}
-  .pcx h2 button{border:0;background:none;color:var(--accent);font-size:12px;cursor:pointer}
-  .pcx,.pcx-c>*,.pcx-q>*{min-width:0}
-  .pcx-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .pcx-c .card .ph{aspect-ratio:4/3;border-radius:12px}
-  .pcx-c .card .tt{font-size:12.5px}
-  .pcx-c .sk{aspect-ratio:4/3;border-radius:12px;background:var(--soft)}
-  .pcx-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .pcx-q>*{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--card);cursor:pointer;font-size:13px;font-weight:600;transition:transform .15s}
-  .pcx-q>*:hover{transform:translateY(-1px)}
-  .pcx-q .ic{width:30px;height:30px;border-radius:8px}.pcx-q .ic svg{width:17px;height:17px}
-  .pcx-q .ic .db{display:none}
 }
 
 /* Name Card（ホーム・Case Book と同じ作り） */
@@ -389,7 +373,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .nbx{background:var(--card);border-radius:16px;padding:12px 16px}.nn{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
 .nb>.act{padding:7px 12px;border-radius:10px;background:var(--soft);font-size:13px}.nb .act .act{padding:0;background:none;font-size:inherit}.nbx .cs-ln{margin:8px 0}
 /* 文字を少し小さく（入力欄は、iPhoneで画面が拡大されないように16pxのまま） */
-body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b,.pcx-hi b{font-size:22px}.sheet h3{font-size:16.5px}.it .tx b{font-size:14px}.primary{font-size:14.5px;padding-top:13px;padding-bottom:13px}.pill{font-size:13px}.act,.back{font-size:13.5px}.cs-n b{font-size:15px}.cs-j b{font-size:15px}.cs-k h4{font-size:14.5px}.cs-wt b{font-size:14.5px}.cs-cd{font-size:26px}.cs-seg button{font-size:13px}.cs-cl h2{font-size:20px}.cs-cl h3{font-size:16px}.blk h3{font-size:12.5px}
+body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b{font-size:22px}.sheet h3{font-size:16.5px}.it .tx b{font-size:14px}.primary{font-size:14.5px;padding-top:13px;padding-bottom:13px}.pill{font-size:13px}.act,.back{font-size:13.5px}.cs-n b{font-size:15px}.cs-j b{font-size:15px}.cs-k h4{font-size:14.5px}.cs-wt b{font-size:14.5px}.cs-cd{font-size:26px}.cs-seg button{font-size:13px}.cs-cl h2{font-size:20px}.cs-cl h3{font-size:16px}.blk h3{font-size:12.5px}
 /* 選ぶもの：選んだものは青くなる */
 .cs-t{border:1px solid transparent}.cs-t:has(input:checked){background:var(--accentSoft);border-color:var(--accent);color:var(--accent);font-weight:600}.cs-tw{display:flex;width:100%;margin-bottom:6px;padding:9px 12px;border-radius:12px;background:var(--card)}.cs-bx .cs-kv{grid-template-columns:5em minmax(0,1fr);padding:0}.cs-tw small{display:block;font-weight:400;color:var(--sub)}
 .sheet .cs-h{margin:26px 4px 2px;padding-top:18px;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:15px}.cs-ft{display:flex;align-items:center;gap:8px}.cs-ft .fld{flex:1;min-width:0}.cs-ft i{font-style:normal;margin-bottom:10px;color:var(--sub)}.sheet input[type=date].fld{min-height:48px;-webkit-appearance:none;appearance:none}
@@ -401,6 +385,35 @@ body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b
 .pm-d .tm{background:var(--bg)}#tms{font-size:12px;font-weight:400}
 .jn{max-width:460px!important;margin:0 auto}.jn h1{font-size:22px;line-height:1.5;margin:34px 0 8px;font-weight:700}.jn>p{color:var(--sub);font-size:14px;margin:0 0 16px}.jn-l{background:var(--card);border-radius:18px;padding:4px 18px;margin-bottom:22px}.jn-l div{padding:13px 0;border-top:1px solid var(--line)}.jn-l div:first-child{border-top:0}.jn-l b{display:block;font-size:15px}.jn-l small,.jn-p small{display:block;font-size:12.5px;color:var(--sub);font-weight:400}.jn-p{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:6px 2px 20px;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}.jn-p .av{width:56px;height:56px;flex:none;background:var(--card)}.jn-p .av svg{width:22px;height:22px;stroke:currentColor;fill:none}
 .jn h1{word-break:keep-all}.jn .fld{width:100%;box-sizing:border-box;border:0;border-radius:12px;background:var(--card);color:inherit;padding:14px 16px;font:inherit;font-size:16px;margin-bottom:12px}#tmp .notice{margin:0 0 10px}
+/* ---------- PCのホーム：左に絵、右に今日の3本と Case Book ---------- */
+.pcx{display:none}
+.dq-i{position:static;display:inline-block;margin-left:auto;flex:none}
+.av-w{position:relative;display:inline-block;cursor:pointer}
+.dq-r{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.dq-r:first-child{border-top:0}.dq-r>span{flex:1;min-width:0}.dq-r b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.dq-r small{font-size:12px;color:var(--sub)}.dq-r .pill{flex:none;padding:0 14px}
+@media (min-width:1024px){
+  body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,31vw,460px);gap:clamp(40px,5vw,84px);align-items:center;height:100vh;max-width:none;padding-top:0;padding-bottom:0}
+  body.side .hw>.art:not(:has(~.pcx)){grid-column:1/-1}
+  body.side .pcx{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(28px,5vh,52px);align-self:stretch;height:100vh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:32px 0;min-width:0;scrollbar-width:none}
+  body.side .pcx::-webkit-scrollbar{display:none}
+  .pcx>div{flex:none}
+  .pcx h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:600;color:var(--ink);margin:0 0 12px}
+  .pcx h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px}
+  .pcx h2 button{border:0;background:none;padding:0;color:var(--sub);font-size:11.5px;cursor:pointer}.pcx h2 button:hover{color:var(--ink)}
+  .pcx-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pcx-c>*{min-width:0}
+  .pcx-c .card{position:relative}.pcx-c .card .ph{aspect-ratio:1;border-radius:6px}.pcx-c .card .gn{display:none}
+  .pcx-c .card .tt{position:absolute;inset:0;margin:0;padding:8px;border-radius:6px;display:flex!important;align-items:flex-end;font-size:11px;line-height:1.4;font-weight:500;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62));white-space:normal;overflow:hidden;opacity:0;transition:opacity .2s}
+  .pcx-c .card:hover .tt,.pcx-c .card:focus-visible .tt{opacity:1}
+  .pcx .sk{aspect-ratio:1;border-radius:6px;background:var(--soft)}.pk .sk{aspect-ratio:auto;height:64px;margin:12px 0}
+  .pk{border-top:1px solid var(--line)}
+  .pk-c{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .pk-c a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+  .pk-c .ph{flex:none;width:84px;height:64px;border-radius:6px;background:var(--soft);overflow:hidden}.pk-c .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .pk-c .tx{min-width:0}.pk-c small{display:block;font-size:10.5px;color:var(--sub);margin-bottom:3px}
+  .pk-c b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.5}.pk-c a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .pk-a{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+  .pk-a svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pk-a:hover:not(:disabled){background:var(--ink);color:var(--bg)}.pk-a:disabled{cursor:default;border-color:transparent;color:var(--accent)}.pk-a.wait{opacity:.35}
+}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -597,7 +610,7 @@ function sideHtml(d, active) {
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
   if (d.slackUrl) h += it('slack', 'Slack', ico.slack, x);
   h += '</nav>' + (tmAdd(d) ? '<button class="sd-add" data-nav="add" aria-haspopup="menu">' + SV.plus + 'Add</button>' : '');
-  h += '<div class="sd-me" data-nav="me" role="button" tabindex="0"><span class="av">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span><span class="tx"><b>' + esc(d.name || '') + '</b><small>' + esc(d.email || '') + '</small></span></div>';
+  h += '<div class="sd-me" data-nav="me" role="button" tabindex="0"><span class="av">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span><span class="tx"><b>' + esc(d.name || '') + '</b><small>' + esc(d.email || '') + '</small></span>' + dqDot(d, ' dq-i') + '</div>';
   return h + '<div class="sd-ft">MOTIF — PARIS / TOKYO</div></aside>';
 }
 function bindSide() {
@@ -625,25 +638,68 @@ window.cbShot = cbShot;
 /* PCホームの右側：最近の Case Book（裏で読んだものを使う） */
 function fillPcx() {
   var el = $('pcxc'); if (!el || !CASES) return;
-  var L = CASES.slice(0, 4);
+  var L = CASES.slice(0, 8);
   el.innerHTML = L.length ? L.map(function (x) {
     var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
     return '<div class="card" data-pc="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + '</div><div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
   }).join('') : '<div class="empty" style="grid-column:1/-1;padding:0">まだありません。</div>';
   Array.prototype.forEach.call(el.querySelectorAll('[data-pc]'), function (c) { c.onclick = function () { caseView(CASES.filter(function (y) { return y.id === c.dataset.pc; })[0]); }; });
 }
+/* ---------- PCのホームの右側：今日の3本（外の記事）と、最近の Case Book ---------- */
+var PICK = null;
 function pcxHtml(d) {
-  var now = new Date(), hr = now.getHours(), W = '日月火水木金土';
-  var hi = hr < 5 ? 'こんばんは' : hr < 11 ? 'おはようございます' : hr < 18 ? 'こんにちは' : 'こんばんは';
-  var q = '';
-  if (d.driveUrl) q += '<a href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener"><span class="ic c" style="background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">' + SV.drive + '</span>Drive</a>';
-  if (d.slackUrl) q += '<div data-q="slack"><span class="ic c" style="background:#4a154b">' + IC.chat + '</span>Slack</div>';
-  (d.tools || []).forEach(function (t) { q += t.url ? '<a href="' + esc(t.url) + '" target="_top">' + cIcon('card') + esc(t.name) + '</a>' : '<div data-q="mcard">' + cIcon('card') + esc(t.name) + '</div>'; });
-  if (d.cast && d.can) q += '<div data-q="cast"><span class="ic c" style="background:#0f8a7e">' + IC.cast + '</span>Casting</div>';
-  if (tmAdd(d)) q += '<div data-q="add"><span class="ic c" style="background:var(--accent)">' + SV.plus.replace('<svg', '<svg style="stroke:#fff"') + '</span>Add</div>';
-  return '<section class="pcx"><div class="pcx-hi"><small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + W[now.getDay()] + '）</small><b>' + hi + (d.name ? '、' + esc(d.name) + 'さん' : '') + '</b></div>' +
-    (!tmMay('case', d) ? '' : '<div><h2>最近の Case Book<button data-q="cases">すべて見る</button></h2><div class="pcx-c" id="pcxc"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>') +
-    '<div><h2>すぐ開く</h2><div class="pcx-q">' + q + '</div></div></section>';
+  var sk = function (n) { return new Array(n + 1).join('<div class="sk"></div>'); };
+  return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の3本<em id="pkn"></em></h2><div class="pk" id="pk">' + sk(3) + '</div></div>' +
+    '<div><h2>最近の Case Book<button data-q="cases">すべて見る</button></h2><div class="pcx-c" id="pcxc">' + sk(8) + '</div></div></section>';
+}
+function pickLoad() {
+  if (!$('pk') || !window.matchMedia('(min-width:1024px)').matches) return;
+  var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  if (PICK && PICK.day === day) return pickDraw();
+  run('ptPick', tok(), B.as, B.k).then(function (r) { PICK = r; PICK.day = day; pickDraw(); }).catch(function () { if ($('pkw')) $('pkw').remove(); });
+}
+function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
+function pickDraw() {
+  var el = $('pk'); if (!el || !PICK) return;
+  if (!PICK.L.length) { $('pkw').remove(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
+  $('pkn').textContent = PICK.n ? '今日の1件、入れました' : '＋で Case Book に入ります'; $('pkn').className = PICK.n ? 'ok' : '';
+  el.innerHTML = PICK.L.map(function (o, i) {
+    var has = pickHas(o.u);
+    return '<div class="pk-c"><a href="' + esc(o.u) + '" target="_blank" rel="noopener"><span class="ph">' + (o.i ? '<img src="' + esc(o.i) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span><span class="tx"><small>' + esc(o.s) + (o.b ? '・はてブ ' + o.b : '') + '</small><b>' + esc(o.t) + '</b></span></a>' +
+      '<button class="pk-a" data-pk="' + i + '"' + (has || B.as ? ' disabled' : '') + ' title="' + (has ? 'Case Bookに入っています' : 'Case Bookに入れる') + '" aria-label="' + (has ? 'Case Bookに入っています' : 'Case Bookに入れる') + '"><svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg></button></div>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('[data-pk]'), function (b) { b.onclick = function () {
+    b.disabled = true; b.classList.add('wait');
+    run('ptLinkAdd', tok(), B.as, B.k, PICK.L[+b.dataset.pk].u, '').then(function (l) { CASES = l; PICK.n++; PICK.L[+b.dataset.pk].in = 1; fillPcx(); pickDraw(); })
+      .catch(function (e) { b.disabled = false; b.classList.remove('wait'); alertBox(e); });
+  }; });
+}
+/* ---------- 消去依頼：代表のほかの人は、消すかわりに依頼を送る ---------- */
+var DQ_K = { 'case': '事例', card: '名刺', person: 'モデル' };
+function dqBtn(id) { return '<button class="delc" id="' + id + '">消去を依頼</button>'; }
+function dqAsk(b, kind, id, title) {
+  if (!b) return;
+  b.onclick = function () { twice(b, 'dq' + id, 'もう一度押すと、Akiさんに送ります', function () {
+    b.disabled = true; b.textContent = '送っています…';
+    run('ptDelAsk', tok(), B.as, B.k, kind, id, title).then(function () { b.textContent = 'Akiさんに送りました'; }).catch(function (e) { b.disabled = false; b.textContent = '消去を依頼'; alertBox(e); });
+  }); };
+}
+function dqN(d) { return ((d || D || {}).delAsk || []).length; }
+function dqDot(d, cls) { var n = dqN(d); return n ? '<i class="cs-dot' + (cls || '') + '" aria-label="消去依頼が' + n + '件">' + n + '</i>' : ''; }
+function dqPaint() {   // 数が変わったとき、いま出ているバッジを直す
+  Array.prototype.forEach.call(document.querySelectorAll('.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.className === 'sd-me' ? ' dq-i' : '')); });
+}
+function dqView() {
+  var L = D.delAsk || [];
+  sheet('<h3>消去依頼</h3>' + (L.length ? '<div>' + L.map(function (x, i) { return '<div class="dq-r"><span><b>' + esc(x.t) + '</b><small>' + DQ_K[x.k] + '・' + esc(x.by) + 'さん・' + csDay(x.at) + '</small></span><button class="pill" data-kp="' + i + '">残す</button><button class="pill" data-dl="' + i + '" style="color:#e5484d">消す</button></div>'; }).join('') + '</div>' : '<div class="empty" style="text-align:center">いまは、ありません。</div>'));
+  var end = function (x) { D.delAsk = (D.delAsk || []).filter(function (y) { return y !== x; }); dqPaint(); dqView(); };
+  var bad = function (e) { alertBox(e); dqView(); };
+  var on = function (k, f) { Array.prototype.forEach.call(document.querySelectorAll('[data-' + k + ']'), function (b) { b.onclick = function () { f(b, L[+b.getAttribute('data-' + k)]); }; }); };
+  on('kp', function (b, x) { b.disabled = true; run('ptDelKeep', tok(), B.as, B.k, x.k, x.id).then(function () { end(x); }).catch(bad); });
+  on('dl', function (b, x) { twice(b, 'dl' + x.id, 'もう一度', function () {
+    b.disabled = true;
+    (x.k === 'case' ? run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; fillPcx(); }) : x.k === 'card' ? ncRun('appDelete', x.id).then(ncSet) : run('csDelPerson', tok(), B.as, B.k, x.id)).then(function () { end(x); }).catch(bad);
+  }); });
 }
 function opReady() { if (window.__opReady) window.__opReady(); }
 /* プレビュー（/members/preview/）で開いているときは、Name Card もプレビュー版へ。本番では何もしない */
@@ -656,7 +712,7 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   var client = CL || d.kind === 'client';
   var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
   NAV = client ? '' : 'home';
-  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span></div>';
+  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + dqDot(d) + '</span></div>';
   var A = dockItems(d, client);
   if (!client) h += '<a class="art" id="art" target="_blank" rel="noopener"><div class="fr">' + ML('') + '</div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span><em>&nbsp;</em></div></a>';
   if (!client) h += pcxHtml(d);
@@ -668,9 +724,10 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
   if ($('art')) showArt();
-  bindDock(); setTimeout(prefetchCases, 600); fillPcx();
+  bindDock(); setTimeout(prefetchCases, 600); fillPcx(); pickLoad();
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, cast: function () { castView(); }, slack: openSlack, mcard: mcardInfo, add: function () { jobs(el); } }[el.dataset.q]; });
   try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
+  if ($('art') && $('pcx')) $('art').onwheel = function (e) { $('pcx').scrollTop += e.deltaY * (e.deltaMode ? 16 : 1); };
   if ($('me')) $('me').onclick = account;
 }
 
@@ -760,7 +817,7 @@ function caseView(x) {
   if (links.length > 1) h += '<div class="cv-m" style="margin-top:8px">' + links.slice(1).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>'; }).join('') + '</div>';
   h += blk('事例概要', x.summary) + blk('提案で使えるストーリー', x.story, true) + blk('補足情報', x.note);
   if (!x.summary) h += '<div class="empty" style="text-align:center">概要とストーリーは、毎朝自動で入ります。</div>';
-  if (D.staff) h += '<button class="delc" id="delc">このケースを削除</button>';
+  h += D.owner ? '<button class="delc" id="delc">このケースを削除</button>' : B.as ? '' : dqBtn('dqc');
   h += '</div>';
   paint(h);
   $('bk').onclick = casesView;
@@ -780,7 +837,8 @@ function caseView(x) {
       run('ptShot', tok(), B.as, B.k, f.f, f.s).then(function (r) { IMGC[f.f] = r; put(r); }).catch(function () { var im = $('sh' + i); if (im) im.remove(); });
     });
   };
-  if ($('delc')) $('delc').onclick = function () { swConfirm(x.title, function () { run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; casesView(); }).catch(alertBox); }, function () {}); };
+  dqAsk($('dqc'), 'case', x.id, x.title);
+  if ($('delc')) $('delc').onclick = function () { swConfirm(x.title, function () { run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; D.delAsk = (D.delAsk || []).filter(function (y) { return y.k !== 'case' || y.id !== x.id; }); casesView(); }).catch(alertBox); }, function () {}); };
   bindZoom();
   if (x.shots) showShots();
   else if ($('pgimg')) $('pgimg').onerror = function () { this.remove(); };
@@ -1335,7 +1393,8 @@ function csLite() {
 function csLiteOne(p) {
   var L = [['性別', CS_SX[p.sx] || '未確認'], ['年齢', csAge(p) || '未確認'], ['拠点', csArea(p) || '未記入'], ['身長', csHt(p) || '未記入'], ['好きな案件', csFav(p) || '未記入'], ['出演でNG', csPick(CS_OKS, p.ng) || '未記入'], ['連絡の期限', CS_LEAD[p.l] || '未確認'], ['お仕事', csWork(p) || '未記入'], ['好きなこと', csPick(CS_LK, p.lk) || '未記入'], ['できること', csPick(CS_CN, p.cn) || '未記入'], ['ひとこと', p.day || '未記入'], ['うれしいお礼', csPick(CS_GIVE, p.g) || '未記入']]; if (p.tel !== undefined) L.push(['電話', p.tel || '未記入'], ['メール', p.mail || '未記入']);
   if (p.agm !== undefined) L.push(['事務所のメール', p.agm || '未記入'], ['事務所の電話', p.agt || '未記入']);
-  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + csIg(p)).classList.add('tall');
+  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + csIg(p) + (B.as ? '' : dqBtn('dqp'))).classList.add('tall');
+  dqAsk($('dqp'), 'person', p.id, p.n);
   csImgs();
 }
 /* ---- 届いた仮登録（代表と、連絡の担当者） ---- */
@@ -1571,13 +1630,14 @@ function cardView(c) {
   h += grp('会ったときのこと', [row('会った日', String(c['会った日'] || '').replace(/-/g, '/')), row('会った人', c['会った人']), row('きっかけ・場所', c['きっかけ・場所']), row('交換方法', c['交換方法']), row('LINE・SNS', c['LINE・SNS']), row('メモ', c['メモ'])]);
   h += grp('連絡先', [row('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), row('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), row('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), row('住所', c['住所']), row('URL', c['URL'], url)]);
   h += grp('登録', [row('登録日', String(c['登録日'] || '').replace(/-/g, '/')), row('受け取った人', c['受け取った人'])]);
-  h += '<button class="delc" id="ndel">この名刺を削除</button></div>';
+  h += (D.owner ? '<button class="delc" id="ndel">この名刺を削除</button>' : B.as ? '' : dqBtn('dqn')) + '</div>';
   paint(h);
   $('bk').onclick = cardsView;
   $('ned').onclick = function () { cardEdit(c); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.onclick = function () {
     b.disabled = true; ncRun('appRoute', c.id, b.dataset.r).then(function (res) { ncSet(res); cardView(ncFind(c.id) || c); }).catch(function (e) { b.disabled = false; alertBox(e); }); }; });
-  $('ndel').onclick = function () { swConfirm(ncName(c), function () { ncRun('appDelete', c.id).then(function (res) { ncSet(res); cardsView(); }).catch(alertBox); }, function () {}); };
+  dqAsk($('dqn'), 'card', c.id, ncName(c));
+  if ($('ndel')) $('ndel').onclick = function () { swConfirm(ncName(c), function () { ncRun('appDelete', c.id).then(function (res) { ncSet(res); cardsView(); }).catch(alertBox); }, function () {}); };
   if (c.hasFile && !NC.thumbs[c.id]) ncRun('appThumb', c.id).then(function (src) {
     var el = $('nimg'); if (!el || !OPEN || OPEN.cardId !== c.id) return;
     if (!src) { el.innerHTML = '<span class="nph">画像を表示できませんでした</span>'; return; }
@@ -2146,9 +2206,11 @@ function account() {
   h += '<div class="list">' +
     '<div class="it" id="a-name"><span class="ic f">' + SV.person + '</span><span class="tx"><b>名前を変える</b><small>' + esc(D.name || '') + '</small></span>' + goMark('in') + '</div>' +
     '<div class="it" id="a-photo"><span class="ic f">' + SV.cam + '</span><span class="tx"><b>写真を変える</b><small>' + (D.photo ? '今の写真を差し替え' : 'Googleの写真が使われます') + '</small></span>' + goMark('in') + '</div>' +
+    (D.model ? '<a class="it" href="/invite/#my"><span class="ic f">' + IC.cast + '</span><span class="tx"><b>自分のモデルページ</b><small>' + (D.model === 2 ? '本登録がまだです' : '写真、プロフィール、届いた案件') + '</small></span>' + goMark('in') + '</a>' : '') +
     '</div>';
   h += '<div class="seg" style="margin-top:12px"><button data-t="light"' + (dark ? '' : ' class="on"') + '>ライト</button><button data-t="dark"' + (dark ? ' class="on"' : '') + '>ダーク</button></div>';
   if (D.owner) {
+    if (dqN()) h += '<div class="list" style="margin-top:12px"><div class="it" id="a-dq"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>';
     h += '<p class="sub2" style="margin-top:16px">表示を切り替える（見るだけ）</p><div class="list">' + (D.viewAs || []).map(function (v) {
       return '<a class="it" href="' + esc(v.url) + '"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>' + esc(v.label) + '</b><small>その人に見えている形</small></span>' + goMark('in') + '</a>'; }).join('') + '<a class="it" id="a-model" href="/invite/?model"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>モデルの画面</b><small>登録の前・本登録・登録のあと・お声がけ</small></span>' + goMark('in') + '</a></div>';
     h += '<p class="sub2" style="margin-top:16px">管理（彬人さんだけ）</p><div class="list">' +
@@ -2163,6 +2225,7 @@ function account() {
   Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (b) { b.onclick = function () {
     var dk = b.dataset.t === 'dark'; document.body.classList.toggle('dark', dk); ls('motif_theme', dk ? 'dark' : 'light');
     Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  if ($('a-dq')) $('a-dq').onclick = dqView;
   $('a-name').onclick = function () {
     var s2 = sheet('<h3>名前を変える</h3><input class="fld" id="nn" value="' + esc(D.name || '') + '" placeholder="名前"><button class="primary" id="go">保存</button><div class="msg" id="msg"></div>');
     $('nn').focus();
@@ -2635,11 +2698,12 @@ function load() {
   if (key) { try { var c = JSON.parse(ls('motif_me') || 'null'); if (c && c.key === key && c.d) { if (c.d.k) B.k = c.d.k; shown = JSON.stringify(c.d); home(c.d); } } catch (e) {} }
   run(FN.me, B.as ? '' : ls(TOK), B.as, B.k).then(function (d) {
     if (d && d.kind === 'model') { ls('motif_me', ''); location.replace('/invite/' + (/^#offer-[\w-]+$/.test(location.hash) ? location.hash : '#my')); return; }   // 登録した本人は、自分のページへ
+    if (d && d.model && !B.as && /^#(my|offer-[\w-]+)$/.test(location.hash)) { location.replace('/invite/' + location.hash); return; }
     if (d && d.k && !B.as) B.k = d.k;
     var s = JSON.stringify(d);
     if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
     // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
-    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait, x.can, x.castCan, x.fresh]); } catch (e) { return ''; } };
+    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait, x.can, x.castCan, x.fresh, dqN(x), x.model]); } catch (e) { return ''; } };
     if (!shown || !OPEN && vis(s) !== vis(shown)) home(d); else { pvFix(d); ncSetup(d); D = d; }
     if (!load.routed) { load.routed = 1; if (D.fresh) return; if (location.hash === '#cases' && tmMay('case')) casesView(); else if (location.hash === '#cast' && D.cast) castView(); else if (location.hash === '#cards' && NC.k) cardsView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
