@@ -446,7 +446,7 @@ html.homev .arts .art .fr{height:auto;flex:1;min-height:0}.arts .art .cap{flex:n
 .pm-dq{margin-bottom:14px}.pm-dq .it{cursor:pointer}
 .sd-it .cs-dot{position:static;margin-left:auto}
 @media (max-width:460px){body.dock .home[style*="--n:7"]{padding-left:4px;padding-right:4px}body.dock .home[style*="--n:7"] .app .ic{width:40px;height:40px;border-radius:11px}body.dock .home[style*="--n:7"] .app .ic svg{width:22px;height:22px}body.dock .home[style*="--n:7"] .app b{font-size:9.5px;letter-spacing:-.05em;white-space:nowrap}}
-</style></head><body>
+.sheet .dn{padding:44px 0 56px}.sheet .dn b{font-size:22px;margin-top:10px}.sheet .dn small{margin-top:6px}</style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
 /* 左にスライド → 赤いゴミ箱 → 「削除しますか？」 */
@@ -1347,7 +1347,7 @@ function castAsk(j) {
     var I = ids(); csBusy(true, '送っています…'); $('cal').style.pointerEvents = 'none';
     CS_Q.then(function () { return csRun('csOffer', j.id, I); }).then(function (r) {
       csPut('jobs', r.j); closeSheet(); if (OPEN && OPEN.cast === 'j' + j.id) castJob(r.j);
-      alertBox(r.sent.length + '人に送りました' + (r.ng.length ? '。送れなかった人：' + r.ng.map(function (x) { return (csP(x.p) || {}).n + '（' + x.why.replace(/。$/, '') + '）'; }).join('、') : ''));
+      if (!r.ng.length) doneBox(r.sent.length + '人にメールを送りました'); else alertBox(r.sent.length + '人に送りました' + (r.ng.length ? '。送れなかった人：' + r.ng.map(function (x) { return (csP(x.p) || {}).n + '（' + x.why.replace(/。$/, '') + '）'; }).join('、') : ''));
     }).catch(function (e) { $('cal').style.pointerEvents = ''; csBusy(false, csErr(e)); });
   };
 }
@@ -1490,7 +1490,7 @@ function castReview(o) {
   var gone = function () { CS.wait = CS.wait.filter(function (y) { return y !== o; }); D.castWait = CS.wait.length; closeSheet(); castView(); };
   $('go').onclick = function () {
     csBusy(true, '承認しています…');
-    csRun('csApprove', o.id, {}).then(function (r) { if (r.p) csPut('people', r.p); gone(); alertBox(r.sent ? o.n + 'さんに招待のメールを送りました' : '承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送れます（代表だけ）'); }).catch(function (e) { csBusy(false, csErr(e)); });
+    csRun('csApprove', o.id, {}).then(function (r) { if (r.p) csPut('people', r.p); gone(); if (r.sent) doneBox(o.n + 'さんに招待のメールを送りました'); else alertBox('承認しましたが、メールを送れませんでした。' + o.n + 'さんのページから、もう一度送れます（代表だけ）'); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
   $('rv-x').onclick = function () { twice($('rv-x'), 'rv' + o.id, 'もう一度押すと、内容と写真が消えます', function () { $('rv-x').textContent = '消しています…'; csRun('csDecline', o.id).then(gone).catch(function (e) { $('rv-x').textContent = '承認しない'; csBusy(false, csErr(e)); }); }); };
 }
@@ -1920,6 +1920,12 @@ function sheet(html) {
   m.onclick = closeSheet;
   return s;
 }
+/* 送れたとき：Done! を1.8秒出して、前のページへ。タップすると、すぐ戻る */
+function doneBox(sub, back) {
+  var s = sheet('<div class="done dn" role="status">' + SV.ok + '<b lang="en">Done!</b><small>' + esc(sub) + '</small></div>'), end = 0, go = function () { if (end) return; end = 1; if (s.isConnected) closeSheet(); if (back) back(); };
+  s.onclick = s.querySelector('.sx').onclick = $('mask').onclick = go;
+  setTimeout(function () { if (s.isConnected) go(); }, 1800);
+}
 function closeSheet() { var m = $('mask'), s = $('sheet'); if (m) m.remove(); if (s) s.remove(); }
 function tok() { return B.as ? '' : ls(TOK); }
 /* 追加（Add）。開いているページに合うものだけを出す。1つだけなら、選ばせずにそのまま開く。el：押したボタン（PCでは、そのそばにメニューを出す） */
@@ -1938,7 +1944,7 @@ function jobs(el) {
     cl: [cb, SV.link, 'リンクを貼る', 'タイトルと画像は自動', '#2f54eb', jobLink],
     cf: [cb, SV.up, '画像・PDFを選ぶ', 'Case Bookに入れる', '#af52de', jobCaseFile],
     pj: [st, IC.folder, '案件を作る', '共有ドライブにフォルダを作る', '#34c759', jobProject],
-    inv: [st, SV.person, '人を招待', pc ? '社内・チーム・クライアント' : (D.owner ? '社員・' : '') + 'チーム・クライアント' + (D.cast ? '・メンバー' : '') + 'に、すぐリンクを渡す', '#ff2d55', function () { if (sec === 'admin') jobInvite('', PM.tab); else jobInvite(OPEN && OPEN.p && OPEN.p.id); }]
+    inv: [st, SV.person, '人を招待', pc ? '社内・チーム・クライアント' : (D.owner ? '社員・' : '') + 'チーム・クライアント' + (D.cast ? '・モデル' : '') + 'に、すぐリンクを渡す', '#ff2d55', function () { if (sec === 'admin') jobInvite('', PM.tab); else jobInvite(OPEN && OPEN.p && OPEN.p.id); }]
   };
   // スマホのホームは、名刺を撮るなどをすぐ始められるように、全部を出す
   var L = { mcard: ['card', 'nc', 'imp'], cases: ['cl', 'cf'], cast: ['cinv', 'cast', 'cjob'], admin: ['inv'], home: pc ? ['pj', 'inv'] : ['card', 'nc', 'imp', 'cinv', 'cast', 'cs', 'pj', 'inv'] }[sec].filter(function (k) { return X[k][0]; });
@@ -2438,10 +2444,11 @@ function connected(name, kind, email) {
   sheet(css + '<div class="cn"><div class="cn-row"><div class="cn-card">' + esc(initial(name)) + '</div><div class="cn-line"><i></i><b></b></div><div class="cn-logo"><img src="' + LOGO + '" alt="MOTIF"></div></div>' +
     '<div class="cn-ok">' + SV.ok + '</div><h4>Connected!</h4><p>' + esc(name) + (kind === 'client' ? ' 様' : ' さん') + 'に招待メールを送りました<br>' + esc(email) + '</p></div>' +
     '<button class="primary" style="margin-top:16px" onclick="closeSheet()">閉じる</button>');
+  var s = $('sheet'); setTimeout(function () { if (s && s.isConnected) closeSheet(); }, 3600);   // 動きが終わって読めるだけ出してから、前のページへ
 }
 function jobInvite(preId, want) {
   var kind = want === 'client' || want === 'member' && tmMay('inv') || want === 'staff' && D.owner ? want : 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
-  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button>' + (tmMay('inv') ? '<button data-k="member">メンバー</button>' : '') + '</div><div id="iv" hidden></div><div id="tmv" hidden></div><div id="ivf">' +
+  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd">' + (D.owner ? '<button data-k="staff">社員</button>' : '') + '<button class="on" data-k="team">チーム</button><button data-k="client">クライアント</button>' + (tmMay('inv') ? '<button data-k="member">モデル</button>' : '') + '</div><div id="iv" hidden></div><div id="tmv" hidden></div><div id="ivf">' +
     '<input class="fld" id="nm" placeholder="名前（例：奥村 太郎）"><input class="fld" id="em2" type="email" placeholder="メールアドレス">' +
     '<div id="pjw"><select class="fld" id="pj">' + pj.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + '<option value="">＋ 新しい案件を作る</option></select>' +
     '<input class="fld" id="np" placeholder="新しい案件名（例：〇〇社 展示会2027）"></div>' +
@@ -2663,6 +2670,7 @@ function tmInvite() {
       $('tmg').disabled = true; $('tmg').textContent = '送っています…'; $('tmm').textContent = '';
       tmRun('ptTeamSave', v).then(function (r) {
         tmPut(r);
+        if (r.sent) return doneBox(r.name + 'さんに招待のメールを送りました', function () { if (OPEN && OPEN.admin) adminView(); });
         sheet('<div class="done">' + SV.ok + '<b>' + esc(r.name) + 'さんを招待しました</b><small>' + (r.sent ? esc(r.email) + ' にメールを送りました' : 'メールを送れませんでした。「Members」から、もう一度送れます') + '</small></div><button class="primary" id="tmx">閉じる</button>');
         $('tmx').onclick = function () { closeSheet(); if (OPEN && OPEN.admin) adminView(); };
       }).catch(function (e) { $('tmg').disabled = false; reset(); $('tmm').textContent = tmErr(e); });
@@ -2685,7 +2693,7 @@ function tmPerson(p, el, redraw) {
     q = q.then(function () { return tmRun('ptTeamSave', { email: p.email, name: (tmOf(p.email) || {}).name || p.name, can: can }); }).then(function (r) { tmPut(r); if (me === n) say('保存しました'); }).catch(function (e) { alertBox(tmErr(e)); if (box.isConnected) redraw(); });
   });
   var go = function (id, key, ask, fn) { if ($(id)) $(id).onclick = function () { var b = $(id), act = function () { b.disabled = true; fn(b).catch(function (e) { alertBox(tmErr(e)); redraw(); }); }; if (ask) twice(b, key + p.email, ask, act); else act(); }; };
-  go('tmre', 're', '', function (b) { return tmRun('ptTeamSend', p.email).then(function (r) { b.textContent = r.sent ? '送りました' : '送れませんでした'; }); });
+  go('tmre', 're', '', function (b) { return tmRun('ptTeamSend', p.email).then(function (r) { if (r.sent) doneBox(((tmOf(p.email) || {}).name || p.name || p.email) + 'さんに招待のメールを送りました', adminView); else { b.disabled = false; b.textContent = '送れませんでした。もう一度送る'; } }); });
   var t = tmOf(p.email) || {};
   go('tmof', 'of', t.off ? '' : 'もう一度押すと止めます', function () { return tmRun('ptTeamOff', p.email, t.off ? 0 : 1).then(function (r) { tmPut(r); if (r.off) p.devices = 0; redraw(); }); });
   go('tmde', 'de', 'もう一度押すと外します', function () { return tmRun('ptTeamDel', p.email).then(function () { TM = TM.filter(function (x) { return x.email !== p.email; }); PM.sel = ''; adminView(); }); });
