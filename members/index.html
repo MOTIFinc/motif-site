@@ -413,6 +413,29 @@ body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b
   .pk-c small{display:block;font-size:9.5px;color:var(--sub);margin:8px 0 2px}
   .pk-c b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:500;line-height:1.5}.pk-c a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 }
+/* ---------- Name Card の絞り込み ---------- */
+.nt-h{font-size:12.5px;font-weight:600;color:var(--sub);margin:20px 2px 8px}
+.nt-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nt-s button{border:0;border-radius:14px;padding:12px 14px;background:var(--card);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;min-height:64px}
+.nt-s b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}.nt-s small{display:block;font-size:12px;color:var(--sub);line-height:1.45;margin-top:2px}
+.nt-s .on{background:var(--ink);color:var(--bg)}.nt-s .on small{color:inherit;opacity:.72}
+.nt-f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.nt-f .chip{font-size:13px;padding:9px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-f .chip:not(.on):after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 8px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.nt-r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin:18px 2px 8px}.nt-r b{font-size:15px;font-weight:600}.nt-r span{display:flex;align-items:center;gap:12px}
+.nt-n{font-size:12.5px;color:var(--sub);line-height:1.6;margin:-2px 2px 10px}
+.row .tx em{display:block;font-style:normal;font-size:12px;color:var(--accent);margin-top:2px;line-height:1.45}body.dark .row .tx em{color:#8ea6ff}
+.nt-o{background:var(--card);border-radius:14px;overflow:hidden}.nt-o label{display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:15px;cursor:pointer}.nt-o label+label{border-top:1px solid var(--line)}.nt-o span{flex:1;min-width:0}.nt-o small{color:var(--sub);font-size:13px}.nt-o input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+.nt-c{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:12px 16px}.nt-c span{display:flex;flex-wrap:wrap;gap:6px}.nt-c i{font-style:normal;font-size:12.5px;background:var(--soft);border-radius:99px;padding:4px 11px}.nt-c .act{flex:none}
+.nt-l{display:block;font-size:12.5px;color:var(--sub)}.nt-l .fld{margin-top:5px}
+.nt-f button:focus-visible,.nt-s button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:1024px){.nt-s{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.nt-s{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:640px){.nt-h{margin-top:14px}.nt-s button{min-height:46px;padding:10px 14px}.nt-s small{display:none}.nt-f{flex-wrap:nowrap;overflow-x:auto;margin:12px -20px 0;padding:1px 20px;scrollbar-width:none}.nt-f::-webkit-scrollbar{display:none}.nt-r{margin-top:12px}}
+/* ---------- Members ---------- */
+.pm-x .sec{margin-top:24px}.pm-ey{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-4px -6px -4px 0;flex:none;border-radius:50%;color:var(--sub)}.pm-ey:hover{background:var(--soft);color:var(--ink)}.pm-ey svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pm-dq{margin-bottom:14px}.pm-dq .it{cursor:pointer}
+.sd-it .cs-dot{position:static;margin-left:auto}
+@media (max-width:460px){body.dock .home[style*="--n:7"]{padding-left:4px;padding-right:4px}body.dock .home[style*="--n:7"] .app .ic{width:40px;height:40px;border-radius:11px}body.dock .home[style*="--n:7"] .app .ic svg{width:22px;height:22px}body.dock .home[style*="--n:7"] .app b{font-size:9.5px;letter-spacing:-.05em;white-space:nowrap}}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -577,6 +600,7 @@ function dockItems(d, client) {
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client && tmMay('case', d)) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
+  if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
 }
@@ -587,6 +611,7 @@ function bindDock() {
   if ($('cases')) $('cases').onclick = casesView;
   if ($('cast')) $('cast').onclick = function () { castView(); };
   if ($('mcard')) $('mcard').onclick = mcardInfo;
+  if ($('ppl')) $('ppl').onclick = adminView;
   if ($('slk')) $('slk').onclick = openSlack;
   if ($('plusapp')) $('plusapp').onclick = function () { jobs(); };
 }
@@ -605,16 +630,17 @@ function sideHtml(d, active) {
   var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
   var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + (tmMay('case', d) ? it('cases', 'Case Book', ico.cases) : '') + (d.cast ? it('cast', 'Casting', IC.cast, csDot(d)) : '');
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
+  if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
   if (d.slackUrl) h += it('slack', 'Slack', ico.slack, x);
   h += '</nav>' + (tmAdd(d) ? '<button class="sd-add" data-nav="add" aria-haspopup="menu">' + SV.plus + 'Add</button>' : '');
-  h += '<div class="sd-me" data-nav="me" role="button" tabindex="0"><span class="av">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span><span class="tx"><b>' + esc(d.name || '') + '</b><small>' + esc(d.email || '') + '</small></span>' + dqDot(d, ' dq-i') + '</div>';
+  h += '<div class="sd-me" data-nav="me" role="button" tabindex="0"><span class="av">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span><span class="tx"><b>' + esc(d.name || '') + '</b><small>' + esc(d.email || '') + '</small></span>' + (pmBoss(d) ? '' : dqDot(d, ' dq-i')) + '</div>';
   return h + '<div class="sd-ft">MOTIF — PARIS / TOKYO</div></aside>';
 }
 function bindSide() {
   var sd = document.querySelector('.sd'); if (!sd) return;
-  var act = { home: function () { home(D); }, cases: function () { casesView(); }, cast: function () { castView(); }, mcard: mcardInfo, slack: openSlack, add: function (el) { jobs(el); }, me: account };
+  var act = { home: function () { home(D); }, cases: function () { casesView(); }, cast: function () { castView(); }, mcard: mcardInfo, ppl: adminView, slack: openSlack, add: function (el) { jobs(el); }, me: account };
   sd.onclick = function (e) { var el = e.target.closest('[data-nav]'); if (el && act[el.dataset.nav]) act[el.dataset.nav](el); };
   sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
 }
@@ -694,10 +720,12 @@ function dqAsk(b, kind, id, title) {
     run('ptDelAsk', tok(), B.as, B.k, kind, id, title).then(function () { b.textContent = 'Akiさんに送りました'; }).catch(function (e) { b.disabled = false; b.textContent = '消去を依頼'; alertBox(e); });
   }); };
 }
+function dqMay(k) { return !B.as && (!!D.owner || (D.mayDel || []).indexOf(k) >= 0); }
 function dqN(d) { return ((d || D || {}).delAsk || []).length; }
 function dqDot(d, cls) { var n = dqN(d); return n ? '<i class="cs-dot' + (cls || '') + '" aria-label="消去依頼が' + n + '件">' + n + '</i>' : ''; }
 function dqPaint() {   // 数が変わったとき、いま出ているバッジを直す
-  Array.prototype.forEach.call(document.querySelectorAll('.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.className === 'sd-me' ? ' dq-i' : '')); });
+  Array.prototype.forEach.call(document.querySelectorAll(pmBoss() ? '.sd [data-nav=ppl],#ppl .ic,#pm-dq' : '.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.id === 'pm-dq' || el.className === 'sd-me' ? ' dq-i' : '')); });
+  if (!dqN() && $('pm-dq')) $('pm-dq').parentNode.remove();
 }
 function dqView() {
   var L = D.delAsk || [];
@@ -722,7 +750,7 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   var client = CL || d.kind === 'client';
   var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
   NAV = client ? '' : 'home';
-  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + dqDot(d) + '</span></div>';
+  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + (pmBoss(d) ? '' : dqDot(d)) + '</span></div>';
   var A = dockItems(d, client);
   if (!client) h += '<a class="art" id="art" target="_blank" rel="noopener"><div class="fr">' + ML('') + '</div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span><em>&nbsp;</em></div></a>';
   if (!client) h += pcxHtml(d);
@@ -827,7 +855,7 @@ function caseView(x) {
   if (links.length > 1) h += '<div class="cv-m" style="margin-top:8px">' + links.slice(1).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>'; }).join('') + '</div>';
   h += blk('事例概要', x.summary) + blk('提案で使えるストーリー', x.story, true) + blk('補足情報', x.note);
   if (!x.summary) h += '<div class="empty" style="text-align:center">概要とストーリーは、毎朝自動で入ります。</div>';
-  h += D.owner ? '<button class="delc" id="delc">このケースを削除</button>' : B.as ? '' : dqBtn('dqc');
+  h += dqMay('case') ? '<button class="delc" id="delc">このケースを削除</button>' : B.as ? '' : dqBtn('dqc');
   h += '</div>';
   paint(h);
   $('bk').onclick = casesView;
@@ -1403,8 +1431,9 @@ function csLite() {
 function csLiteOne(p) {
   var L = [['性別', CS_SX[p.sx] || '未確認'], ['年齢', csAge(p) || '未確認'], ['拠点', csArea(p) || '未記入'], ['身長', csHt(p) || '未記入'], ['好きな案件', csFav(p) || '未記入'], ['出演でNG', csPick(CS_OKS, p.ng) || '未記入'], ['連絡の期限', CS_LEAD[p.l] || '未確認'], ['お仕事', csWork(p) || '未記入'], ['好きなこと', csPick(CS_LK, p.lk) || '未記入'], ['できること', csPick(CS_CN, p.cn) || '未記入'], ['ひとこと', p.day || '未記入'], ['うれしいお礼', csPick(CS_GIVE, p.g) || '未記入']]; if (p.tel !== undefined) L.push(['電話', p.tel || '未記入'], ['メール', p.mail || '未記入']);
   if (p.agm !== undefined) L.push(['事務所のメール', p.agm || '未記入'], ['事務所の電話', p.agt || '未記入']);
-  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + csIg(p) + (B.as ? '' : dqBtn('dqp'))).classList.add('tall');
+  sheet(csTop(p) + '<h3>' + esc(p.n) + '</h3>' + csPh(p, true).replace('class="cs-p"', 'class="cs-p cs-big"') + '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + csIg(p) + (B.as ? '' : dqMay('person') ? '<button class="delc" id="csdl">この人をリストから消す</button>' : dqBtn('dqp'))).classList.add('tall');
   dqAsk($('dqp'), 'person', p.id, p.n);
+  if ($('csdl')) $('csdl').onclick = function () { swConfirm(p.n, function () { run('csDelPerson', tok(), B.as, B.k, p.id).then(function (r) { CS = r; D.delAsk = (D.delAsk || []).filter(function (y) { return y.k !== 'person' || y.id !== p.id; }); closeSheet(); castView(); }).catch(alertBox); }, function () {}); };
   csImgs();
 }
 /* ---- 届いた仮登録（代表と、連絡の担当者） ---- */
@@ -1553,7 +1582,7 @@ function castClient(j) {
 
 /* ---------- ＋ やりたいこと ---------- */
 /* ---------- Name Card（名刺）：ホーム・Case Book と同じ画面の作りで表示する。データは今までどおり名刺のスプレッドシート（app* の関数）を使う ---------- */
-var NC = { k: '', url: '', boot: null, cards: null, dupes: [], owner: false, tab: 'all', q: '', thumbs: {} };
+var NC = { k: '', url: '', boot: null, cards: null, dupes: [], owner: false, tab: 'all', q: '', f: {}, sit: '', tags: {}, me: '', thumbs: {} };
 function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）を取り出す。ボタンは画面内の Name Card を開くようにする
   (d.tools || []).forEach(function (t) {
     if (!t.url || !/\/card\/?(\?|$)/.test(t.url)) return;
@@ -1573,7 +1602,7 @@ function ncRenew() {
 }
 function ncStatus(c) { var R = (NC.boot && NC.boot.route) || {}; return c.box === 'shared' ? 'motif' : (c.route === R.PENDING ? 'pending' : 'private'); }
 function ncFind(id) { return (NC.cards || []).filter(function (c) { return c.id === id; })[0]; }
-function ncSet(res) { if (res && res.cards) { NC.cards = res.cards; NC.dupes = res.dupes || []; } if (res && res.me) NC.owner = !!res.me.owner; }
+function ncSet(res) { if (res && res.cards) { NC.cards = res.cards; NC.dupes = res.dupes || []; } if (res && res.tags) { NC.tags = res.tags; (NC.cards || []).forEach(function (c) { delete c._t; }); } if (res && res.me) { NC.owner = !!res.me.owner; NC.me = res.me.name || NC.me; } }
 function ncName(c) { return c['氏名'] || c['会社名'] || '（氏名なし）'; }
 function ncInit(c) { var s = String(c['会社名'] || c['氏名'] || '?').replace(/^(株式会社|有限会社|合同会社|一般社団法人)\s*/, '').trim(); return (s.charAt(0) || '?').toUpperCase(); }
 function ncLoad() {
@@ -1585,34 +1614,45 @@ function ncLoad() {
 function cardsView() {
   if (!NC.k) return alertBox('Name Card：名刺の一覧が見えて、検索と登録ができます');
   OPEN = { cards: 1 }; NAV = 'mcard';
-  var tabs = [['all', 'すべて'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け'], ['dupes', '重複かも']];
+  var tabs = [['all', 'すべて'], ['mine', '自分が会った人'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け'], ['dupes', '重複かも']];
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Name Card</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small>' + (D.owner && !B.as ? '<button class="act" id="nadm">リンクの管理</button>' : '') + '</span></div>' +
-    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前・会社・メモで探す" autocomplete="off"></label>' +
-    '<div class="nbar"><div class="tagrow" id="ntab"></div><select class="chip" id="nsort" aria-label="並べ替え"><option value="登録日">登録が新しい順</option><option value="会った日">会った日が新しい順</option><option value="会社名">会社名の順</option></select></div><div id="nl">' + ML('読み込み中') + '</div></div>';
+    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off"></label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
+    '<div id="nl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'mcard')); document.body.classList.add('dock'); bindDock(); markDock('mcard');
   $('bk').onclick = function () { home(D); };
-  $('nq').value = NC.q; $('nsort').value = NC.sort || '登録日'; $('nsort').onchange = function () { NC.sort = $('nsort').value; draw(); };
+  $('nq').value = NC.q;
   if ($('nadm')) $('nadm').onclick = ncAdmin;
   var draw = function () {
-    var L0 = NC.cards || [], n = { all: L0.length, motif: 0, private: 0, pending: 0, dupes: ncDupes().length };
-    if (NC.tab !== 'all' && !n[NC.tab]) NC.tab = 'all';
+    var L0 = NC.cards || [], n = { all: L0.length, mine: L0.filter(ntMine).length, motif: 0, private: 0, pending: 0, dupes: ncDupes().length };
     L0.forEach(function (c) { n[ncStatus(c)]++; });
-    $('ntab').innerHTML = tabs.filter(function (t) { return t[0] === 'all' || t[0] === 'motif' || n[t[0]] && (NC.owner || t[0] === 'dupes'); }).map(function (t) {
+    // 選ぶ意味のある切り替えだけを出す（全部が社用なら「MOTIF（社用）」は「すべて」と同じなので出さない）
+    var T = tabs.filter(function (t) { var k = t[0]; return k === 'all' || n[k] && (k === 'dupes' || k === 'mine' && n.mine < n.all || k !== 'mine' && NC.owner && n[k] < n.all); });
+    if (!T.some(function (t) { return t[0] === NC.tab; })) NC.tab = 'all';
+    $('ntab').parentNode.hidden = T.length < 2; $('ntab').innerHTML = T.map(function (t) {
       return '<button class="chip' + (NC.tab === t[0] ? ' on' : '') + '" data-nt="' + t[0] + '">' + esc(t[1]) + ' ' + n[t[0]] + '</button>'; }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-nt]'), function (b) { b.onclick = function () { NC.tab = b.dataset.nt; draw(); }; });
-    if (NC.tab === 'dupes') { $('cn').textContent = L0.length + ' cards'; return ncDupesDraw(draw); }
-    var q = NC.q.trim().toLowerCase();
-    var L = L0.filter(function (c) { return (NC.tab === 'all' || ncStatus(c) === NC.tab) &&
-      (!q || ['氏名', '会社名', '部署・役職', 'メール', '電話', '携帯', '住所', 'URL', '会った人', 'きっかけ・場所', 'メモ', 'LINE・SNS'].some(function (k) { return String(c[k] || '').toLowerCase().indexOf(q) >= 0; })); });
-    var by = NC.sort || '登録日';
-    L.sort(function (a, b) { return by === '会社名' ? String(a[by] || 'ん').localeCompare(String(b[by] || 'ん'), 'ja') : String(b[by] || '').localeCompare(String(a[by] || '')); });
+    var each = function (q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); };
+    each('[data-nt]', function (b) { b.onclick = function () { NC.tab = b.dataset.nt; draw(); }; });
     $('cn').textContent = L0.length ? L0.length + ' cards' : '';
+    if (NC.tab === 'dupes' || !L0.length) $('ntf').innerHTML = '';
+    if (NC.tab === 'dupes') return ncDupesDraw(draw);
+    var S = ntSit(), L = ntList(), by = NC.sort || '登録日', any = S || ntOn() || NC.q.trim();
+    if (L0.length) $('ntf').innerHTML = '<div class="nt-h">だれに連絡しますか？</div><div class="nt-s">' + NS.map(function (x) { return '<button data-ns="' + x.k + '" aria-pressed="' + (S === x) + '"' + (S === x ? ' class="on"' : '') + '><b>' + x.t + '</b><small>' + x.s + '</small></button>'; }).join('') + '</div>' +
+      '<div class="nt-f">' + NF.map(function (g) { var v = NC.f[g[0]] || []; return '<button class="chip' + (v.length ? ' on' : '') + '" data-nf="' + g[0] + '">' + (v.length ? esc(ntName(g[0], v[0]).replace(/（.*/, '')) + (v.length > 1 ? ' ほか' + (v.length - 1) : '') : g[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="nt-r"><b>' + (any ? '候補 ' : '') + L.length + '人</b><span>' + (any ? '<button class="act" id="ntx">条件を消す</button>' : '') + (S ? '' : '<select class="chip" id="nsort" aria-label="並べ替え"><option value="登録日">登録が新しい順</option><option value="会った日">会った日が新しい順</option><option value="会社名">会社名の順</option></select>') + '</span></div>' +
+      (S && S.w && L0.some(function (c) { return ntOf(c).cat === 'fashion'; }) ? '<p class="nt-n">ファッションとモデルの関係の人は、仕事の候補に入れていません。</p>' : '');
+    each('[data-ns]', function (b) { b.onclick = function () { NC.sit = NC.sit === b.dataset.ns ? '' : b.dataset.ns; draw(); }; });
+    each('[data-nf]', function (b) { b.onclick = function () { ntSheet(b.dataset.nf, draw); }; });
+    if ($('ntx')) $('ntx').onclick = function () { NC.f = {}; NC.sit = NC.q = $('nq').value = ''; draw(); };
+    if ($('nsort')) { $('nsort').value = by; $('nsort').onchange = function () { NC.sort = $('nsort').value; draw(); }; }
+    var rec = function (c) { var d = ntOf(c).days; return d < 0 ? 1e9 : d; };
+    L.sort(function (a, b) { return S ? S.f(ntOf(b)) - S.f(ntOf(a)) || rec(a) - rec(b) : by === '会社名' ? String(a[by] || 'ん').localeCompare(String(b[by] || 'ん'), 'ja') : String(b[by] || '').localeCompare(String(a[by] || '')); });
     $('nl').innerHTML = L.length ? '<div class="rows">' + L.map(function (c) {
-      var st = ncStatus(c), meta = [c['会った日'] ? String(c['会った日']).replace(/-/g, '/') : '', c['きっかけ・場所']].filter(Boolean).join('・');
-      return '<div class="row" data-n="' + esc(c.id) + '"><span class="th">' + esc(ncInit(c)) + '</span><span class="tx"><i>' + esc(meta || (st === 'pending' ? '未振り分け' : '')) + '</i><b>' + esc(ncName(c)) +
-        (st === 'pending' && NC.owner ? ' <span class="nbadge">未振り分け</span>' : st === 'private' && NC.owner ? ' <span class="nbadge g">自分だけ</span>' : '') + '</b><small>' + esc([c['会社名'], c['部署・役職']].filter(Boolean).join('・') || ' ') + '</small></span>' + goMark('in') + '</div>';
-    }).join('') + '</div>' : '<div class="empty">' + (q ? '見つかりませんでした' : 'まだ名刺がありません。Add から登録できます。') + '</div>';
+      var st = ncStatus(c), t = ntOf(c), meta = [c['会った日'] ? String(c['会った日']).replace(/-/g, '/') : '', c['きっかけ・場所']].filter(Boolean).join('・');
+      var why = S ? [t.cat === 'etc' ? '' : ntName('cat', t.cat), t.pos === 'top' || t.pos === 'mgr' ? ntName('pos', t.pos).replace(/（.*/, '') : '', t.job === 'none' ? '' : ntName('job', t.job), ntAgo(t.days)].filter(Boolean).join(' / ') : '';
+      return '<div class="row" data-n="' + esc(c.id) + '"><span class="th">' + esc(ncInit(c)) + '</span><span class="tx">' + (S ? '' : '<i>' + esc(meta || (st === 'pending' ? '未振り分け' : '')) + '</i>') + '<b>' + esc(ncName(c)) +
+        (st === 'pending' && NC.owner ? ' <span class="nbadge">未振り分け</span>' : st === 'private' && NC.owner ? ' <span class="nbadge g">自分だけ</span>' : '') + '</b><small>' + esc([c['会社名'], c['部署・役職']].filter(Boolean).join('・') || ' ') + '</small>' + (why ? '<em>' + esc(why) + '</em>' : '') + '</span>' + goMark('in') + '</div>';
+    }).join('') + '</div>' : '<div class="empty">' + (any ? '合う人は、まだ見つかっていません。条件を減らすと見つかるかもしれません。' : 'まだ名刺がありません。Add から登録できます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-n]'), function (el) { el.onclick = function () { cardView(ncFind(el.dataset.n)); }; });
   };
   $('nq').oninput = function () { NC.q = $('nq').value; draw(); };
@@ -1637,13 +1677,15 @@ function cardView(c) {
   A.push('<button class="pill pri" id="ned">編集</button>');
   h += '<div class="acts nc">' + A.join('') + '</div>';
   if (st === 'pending' && NC.owner) h += '<div class="blk key"><h3>どちらに振り分けますか？</h3><div class="acts" style="margin-top:6px"><button class="pill pri" data-r="motif">MOTIF（社用）</button></div></div>';
+  h += ntBlock(c);
   h += grp('会ったときのこと', [row('会った日', String(c['会った日'] || '').replace(/-/g, '/')), row('会った人', c['会った人']), row('きっかけ・場所', c['きっかけ・場所']), row('交換方法', c['交換方法']), row('LINE・SNS', c['LINE・SNS']), row('メモ', c['メモ'])]);
   h += grp('連絡先', [row('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), row('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), row('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), row('住所', c['住所']), row('URL', c['URL'], url)]);
   h += grp('登録', [row('登録日', String(c['登録日'] || '').replace(/-/g, '/')), row('受け取った人', c['受け取った人'])]);
-  h += (D.owner ? '<button class="delc" id="ndel">この名刺を削除</button>' : B.as ? '' : dqBtn('dqn')) + '</div>';
+  h += (dqMay('card') ? '<button class="delc" id="ndel">この名刺を削除</button>' : B.as ? '' : dqBtn('dqn')) + '</div>';
   paint(h);
   $('bk').onclick = cardsView;
   $('ned').onclick = function () { cardEdit(c); };
+  if ($('ntfix')) $('ntfix').onclick = function () { ntFix(c); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.onclick = function () {
     b.disabled = true; ncRun('appRoute', c.id, b.dataset.r).then(function (res) { ncSet(res); cardView(ncFind(c.id) || c); }).catch(function (e) { b.disabled = false; alertBox(e); }); }; });
   dqAsk($('dqn'), 'card', c.id, ncName(c));
@@ -1673,6 +1715,99 @@ function cardEdit(c) {
     $('nsv').disabled = true; $('msg').textContent = '保存しています…';
     ncRun('appSave', c.id, ncRead(s)).then(function (res) { ncSet(res); closeSheet(); cardView(ncFind(c.id) || c); })
       .catch(function (e) { $('nsv').disabled = false; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); });
+  };
+}
+/* Name Card の絞り込み：会社、立場、仕事は、会社名と「部署・役職」の言葉から、この画面の中だけで見分ける（外には送らない）。手で直した分類（NC.tags。サーバーの appTag）があれば、そちらを使う */
+var NT = {
+  cat: [
+    ['fashion', 'ファッション・モデル', /アパレル|ファッション|モデル(エージェンシー|事務所|マネジ)|モデルズ|キャスティング|fashion|apparel|\bmodels\b|casting/i, 1],
+    ['hotel', 'ホテル・宿', /ホテル|旅館|リゾート|温泉|宿泊|の宿|hotel|resort|ryokan|\binn\b|hospitality/i],
+    ['cosme', '化粧品・美容', /化粧品|コスメ|ビューティ|美容|スキンケア|cosme|beauty|skincare/i],
+    ['media', 'メディア', /新聞|出版|編集部|テレビ|放送|マガジン|ラジオ|メディア|magazine|\bpress\b|media/i],
+    ['make', '広告・制作', /広告|デザイン|クリエイティブ|制作|プロダクション|スタジオ|映像|フィルム|写真|フォト|印刷|design|creative|studio|film|photo|production|advertis/i],
+    ['food', '飲食・お酒', /酒造|酒類|醸造|飲料|食品|レストラン|カフェ|珈琲|フード|ワイン|ビール|restaurant|cafe|coffee|food|brew|wine/i],
+    ['place', '不動産・施設', /不動産|建設|建築|設計|ビルディング|デベロップ|ギャラリー|美術館|博物館|百貨店|real estate|gallery|museum|architect/i],
+    ['it', 'IT・通信', /システム|ソフトウェア|テクノロジー|通信|software|technolog|digital|デジタル/i],
+    ['pro', '金融・士業', /銀行|証券|保険|会計|税理士|弁護士|法律|社労士|bank|capital|legal/i],
+    ['pub', '行政・団体・学校', /市役所|区役所|県庁|都庁|観光局|協会|財団|組合|大学|学校|商工会|university|association/i],
+    ['etc', 'まだ分けていない', null]],
+  pos: [
+    ['top', '決める立場（代表、役員、支配人）', /代表|社長(?!室)|会長|取締役|執行役員|役員|支配人|オーナー|創業|理事長|店主|\bC[EOMF]O\b|founder|president|owner|general manager/i],
+    ['mgr', 'まとめる立場（部長、課長、店長）', /部長|課長|室長|局長|編集長|店長|係長|主任|所長|マネー?ジャー|リーダー|チーフ|manager|\bhead\b|chief/i],
+    ['staff', '担当', /./],
+    ['none', '役職の記載なし', null]],
+  job: [
+    ['pr', '広報・PR', /広報|\bPR\b|プレス|public relations|communications?/i],
+    ['mk', '宣伝・マーケティング', /宣伝|マーケ|ブランド|販促|販売促進|marketing|brand|promotion/i],
+    ['plan', '企画・商品', /企画|商品|開発|事業|planning|planner|プランナー|product/i],
+    ['edit', '編集・取材', /編集|記者|ライター|editor|writer|journalist/i],
+    ['cre', '撮影・制作', /ディレクター|デザイナー|カメラマン|フォトグラファー|プロデューサー|映像|制作|スタイリスト|ヘアメイク|コピーライター|(art|creative) director|designer|photographer|producer|copywriter/i],
+    ['sales', '営業', /営業|セールス|sales|account/i],
+    ['none', 'そのほか', null]],
+  met: [['m3', '3か月以内', 0, 92], ['y1', '3か月から1年前', 93, 365], ['old', '1年より前', 366, 1e9], ['none', '日付なし']]
+};
+var NF = [['cat', '会社の種類'], ['pos', '役職'], ['job', '仕事'], ['met', '会った時期'], ['who', '会った人']];
+/* シチュエーション。w：仕事の声かけ（ファッションの人は候補に入れない）。f：候補なら点数、ちがえば0 */
+var NS = [
+  { k: 'pitch', w: 1, t: '仕事を提案する', s: 'ホテルと化粧品を先に', f: function (t) { var c = { hotel: 6, cosme: 6, food: 2, place: 2 }[t.cat] || 0, p = { top: 3, mgr: 2 }[t.pos] || 0, j = { pr: 2, mk: 3, plan: 2 }[t.job] || 0; return c && p + j ? c + p + j : 0; } },
+  { k: 'make', w: 1, t: '撮影や制作を頼む', s: '撮る人、作る人', f: function (t) { return (t.cat === 'make' ? 3 : 0) + (t.job === 'cre' ? 4 : 0); } },
+  { k: 'press', w: 1, t: '取材や掲載の相談', s: 'メディア、編集の人', f: function (t) { return (t.cat === 'media' ? 3 : 0) + (t.job === 'edit' ? 4 : 0); } },
+  { k: 'place', w: 1, t: '場所を借りる', s: 'ホテル、お店、施設', f: function (t) { var c = { hotel: 3, place: 3, food: 2 }[t.cat] || 0; return c ? c + ({ top: 3, mgr: 2 }[t.pos] || 0) + (t.job === 'pr' ? 2 : 0) : 0; } },
+  { k: 'again', t: '久しぶりに連絡', s: '半年以上会っていない', f: function (t) { return t.days >= 183 ? 1 + ({ hotel: 2, cosme: 2 }[t.cat] || 0) + ({ top: 2, mgr: 1 }[t.pos] || 0) : 0; } },
+  { k: 'greet', t: 'あいさつを送る', s: 'この1年に会った人', f: function (t) { return t.days >= 0 && t.days <= 365 ? 1 + ({ top: 2, mgr: 1 }[t.pos] || 0) + ({ hotel: 1, cosme: 1 }[t.cat] || 0) : 0; } }
+];
+function ntName(g, k) { return ((NT[g] || []).filter(function (x) { return x[0] === k; })[0] || ['', k])[1]; }
+function ntNorm(s) { return String(s || '').normalize('NFKC').toLowerCase(); }
+function ntPick(g, txt, set) {
+  if (set && NT[g].some(function (x) { return x[0] === set; })) return set;
+  var hit = txt && NT[g].filter(function (x) { return x[2] && x[2].test(txt); })[0]; return hit ? hit[0] : NT[g][NT[g].length - 1][0];
+}
+function ntOf(c) {
+  if (c._t) return c._t;
+  var g = NC.tags[c.id] || [], co = String(c['会社名'] || '').normalize('NFKC'), ro = String(c['部署・役職'] || '').normalize('NFKC').trim(), m = String(c['会った日'] || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/), n = new Date();
+  var t = { days: m ? Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(+m[1], m[2] - 1, +m[3])) / 864e5) : -1, who: String(c['会った人'] || c['受け取った人'] || '').trim() || '記載なし' };
+  t.cat = ntPick('cat', co, g[0]); if (!g[0] && NT.cat[0][2].test(ro)) t.cat = 'fashion';
+  t.pos = ntPick('pos', ro, g[1]); t.job = ntPick('job', ro, g[2]);
+  t.met = t.days < 0 ? 'none' : NT.met.filter(function (x) { return t.days <= x[3]; })[0][0];
+  t.q = ntNorm(['氏名', '会社名', '部署・役職', 'メール', '電話', '携帯', '住所', 'URL', '会った人', 'きっかけ・場所', 'メモ', 'LINE・SNS'].map(function (k) { return c[k] || ''; }).join('\n') + '\n' + [t.cat === 'etc' ? '' : ntName('cat', t.cat), t.pos === 'top' || t.pos === 'mgr' ? ntName('pos', t.pos) : '', t.job === 'none' ? '' : ntName('job', t.job)].join('\n'));
+  Object.defineProperty(c, '_t', { value: t, configurable: true }); return t;
+}
+function ntMine(c) {   // 名前は、メンバーページの名前と、名刺のほうで使っている名前のどちらでも
+  var z = function (v) { return ntNorm(v).replace(/\s/g, ''); }, me = [z(D && D.name), z(NC.me)].filter(Boolean);
+  return [c['会った人'], c['受け取った人']].some(function (v) { return z(v).split(/[、,・\/]/).some(function (x) { return me.indexOf(x) >= 0; }); });
+}
+function ntAgo(d) { return d < 0 ? '' : d < 1 ? '今日会った' : d < 31 ? d + '日前に会った' : d < 365 ? Math.floor(d / 30.5) + 'か月前に会った' : Math.floor(d / 365) + '年前に会った'; }
+function ntSit() { return NS.filter(function (s) { return s.k === NC.sit; })[0]; }
+function ntPass(c, skip) { var t = ntOf(c); return NF.every(function (g) { var v = NC.f[g[0]]; return g[0] === skip || !v || !v.length || v.indexOf(t[g[0]]) >= 0; }); }
+function ntOn() { return NF.reduce(function (n, g) { return n + (NC.f[g[0]] || []).length; }, 0); }
+/* skip：この項目の絞り込みだけ外して数える（選ぶ画面の人数） */
+function ntList(skip) {
+  var q = ntNorm(NC.q).split(/\s+/).filter(Boolean), s = ntSit();
+  return (NC.cards || []).filter(function (c) {
+    if (NC.tab === 'mine' ? !ntMine(c) : NC.tab !== 'all' && ncStatus(c) !== NC.tab) return false;
+    var t = ntOf(c); return q.every(function (w) { return t.q.indexOf(w) >= 0; }) && ntPass(c, skip) && (!s || !(s.w && t.cat === 'fashion') && s.f(t) > 0);
+  });
+}
+function ntSheet(g, draw) {
+  var name = NF.filter(function (x) { return x[0] === g; })[0][1], n = {}; ntList(g).forEach(function (c) { var k = ntOf(c)[g]; n[k] = (n[k] || 0) + 1; });
+  var sel = NC.f[g] || (NC.f[g] = []), opt = g === 'who' ? Object.keys(n).concat(sel.filter(function (k) { return !n[k]; })).sort(function (a, b) { return (n[b] || 0) - (n[a] || 0); }).map(function (k) { return [k, k]; }) : NT[g].filter(function (x) { return n[x[0]] || sel.indexOf(x[0]) >= 0; });
+  var s = sheet('<h3>' + name + '</h3><div class="nt-o">' + opt.map(function (o) { return '<label><input type="checkbox" value="' + esc(o[0]) + '"' + (sel.indexOf(o[0]) >= 0 ? ' checked' : '') + '><span>' + esc(o[1]) + '</span><small>' + (n[o[0]] || 0) + '</small></label>'; }).join('') + '</div><button class="primary" id="ntgo"></button>');
+  var lab = function () { $('ntgo').textContent = ntList().length + '人を見る'; }; lab();
+  Array.prototype.forEach.call(s.querySelectorAll('input'), function (el) { el.onchange = function () { NC.f[g] = Array.prototype.filter.call(s.querySelectorAll('input'), function (x) { return x.checked; }).map(function (x) { return x.value; }); lab(); draw(); }; });
+  $('ntgo').onclick = closeSheet;
+}
+/* 名刺1枚の画面：見分けた結果と、直すボタン */
+function ntBlock(c) {
+  var t = ntOf(c);
+  return '<div class="blk"><h3>絞り込みの分類</h3><div class="nt-c"><span>' + [ntName('cat', t.cat), ntName('pos', t.pos).replace(/（.*/, ''), t.job === 'none' ? '' : ntName('job', t.job)].filter(Boolean).map(function (x) { return '<i>' + esc(x) + '</i>'; }).join('') + '</span>' + (B.as ? '' : '<button class="act" id="ntfix">直す</button>') + '</div></div>';
+}
+function ntFix(c) {
+  var t = ntOf(c), F = [['cat', '会社の種類'], ['pos', '役職'], ['job', '仕事']];
+  sheet('<h3>分類を直す</h3>' + F.map(function (f) { return '<label class="nt-l">' + f[1] + '<select class="fld" id="nt-' + f[0] + '">' + NT[f[0]].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === t[f[0]] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>'; }).join('') + '<button class="primary" id="ntsv">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
+  $('ntsv').onclick = function () {
+    var g = NC.tags[c.id] || ['', '', ''], v = F.map(function (f, i) { var x = $('nt-' + f[0]).value; return x !== t[f[0]] ? x : g[i]; }); if (v.join() === g.join()) return closeSheet();
+    $('ntsv').disabled = true; $('msg').textContent = '保存しています…';
+    ncRun('appTag', c.id, v).then(function (r) { NC.tags[r.id] = r.tag; var x = ncFind(c.id) || c; delete x._t; delete c._t; closeSheet(); cardView(x); }).catch(function (e) { if ($('ntsv')) { $('ntsv').disabled = false; $('msg').textContent = csErr(e); } });
   };
 }
 /* 重複の整理：同じ人かもしれない名刺を、1枚にまとめるか、別人として残す */
@@ -2219,17 +2354,7 @@ function account() {
     (D.model ? '<a class="it" href="/invite/#my"><span class="ic f">' + IC.cast + '</span><span class="tx"><b>自分のモデルページ</b><small>' + (D.model === 2 ? '本登録がまだです' : '写真、プロフィール、届いた案件') + '</small></span>' + goMark('in') + '</a>' : '') +
     '</div>';
   h += '<div class="seg" style="margin-top:12px"><button data-t="light"' + (dark ? '' : ' class="on"') + '>ライト</button><button data-t="dark"' + (dark ? ' class="on"' : '') + '>ダーク</button></div>';
-  if (D.owner) {
-    if (dqN()) h += '<div class="list" style="margin-top:12px"><div class="it" id="a-dq"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>';
-    h += '<p class="sub2" style="margin-top:16px">表示を切り替える（見るだけ）</p><div class="list">' + (D.viewAs || []).map(function (v) {
-      return '<a class="it" href="' + esc(v.url) + '"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>' + esc(v.label) + '</b><small>その人に見えている形</small></span>' + goMark('in') + '</a>'; }).join('') + '<a class="it" id="a-model" href="/invite/?model"><span class="ic f">' + SV.eye + '</span><span class="tx"><b>モデルの画面</b><small>登録の前・本登録・登録のあと・お声がけ</small></span>' + goMark('in') + '</a></div>';
-    h += '<p class="sub2" style="margin-top:16px">管理（彬人さんだけ）</p><div class="list">' +
-      '<div class="it" id="a-ppl"><span class="ic f">' + SV.person + '</span><span class="tx"><b>人の管理</b><small>誰に何が見えているか・止める</small></span>' + goMark('in') + '</div>' +
-      '<div class="it" id="a-slk"><span class="ic f">' + IC.chat + '</span><span class="tx"><b>Slackの連携</b><small>' + (D.slackOn ? 'つながっています・招待と案件で自動' : 'まだつながっていません') + '</small></span>' + goMark('in') + '</div>' +
-      (D.adminLinks && D.adminLinks.share ? '<a class="it" href="' + esc(D.adminLinks.share) + '" target="_blank" rel="noopener"><span class="ic f">' + IC.share + '</span><span class="tx"><b>共有管理</b><small>案件と共有の細かい設定</small></span>' + goMark('ext') + '</a>' : '') +
-      (D.adminLinks && D.adminLinks.system ? '<a class="it" href="' + esc(D.adminLinks.system) + '" target="_blank" rel="noopener"><span class="ic f">' + IC.gear + '</span><span class="tx"><b>システムのドライブ</b><small>プログラム・名簿・リンクの控え</small></span>' + goMark('ext') + '</a>' : '') +
-      '</div>';
-  }
+  if (!pmBoss() && dqN()) h += '<div class="list" style="margin-top:12px"><div class="it" id="a-dq"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>';
   h += '<div class="list" style="margin-top:14px"><div class="it" id="a-out"><span class="tx"><b style="color:#e5484d;text-align:center">ログアウト</b></span></div></div>';
   var s = sheet(h);
   Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (b) { b.onclick = function () {
@@ -2259,9 +2384,6 @@ function account() {
       r.readAsDataURL(fs[0]);
     });
   };
-  if ($('a-ppl')) $('a-ppl').onclick = function () { closeSheet(); adminView(); };
-  if ($('a-model')) $('a-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); } catch (e) {} };
-  if ($('a-slk')) $('a-slk').onclick = slackSetup;
   if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
 }
 /* 招待メールを送ったあと：名刺 → MOTIF がつながるアニメーション */
@@ -2456,7 +2578,8 @@ var TM = null, TM_L = [   // [印, 名前, 短い説明, オンにすると見�
   ['tell', '仮登録のお知らせを受け取る', '社外の人の紹介で届いたとき、メールで'],
   ['inv', 'モデルを招待する', '24時間使える合言葉を作って渡す'],
   ['case', 'Case Book', '事例を見る、入れる'],
-  ['nc', 'Name Card', '名刺を見る、登録する', 'MOTIFの名刺がすべて見えるようになります。']];
+  ['nc', 'Name Card', '名刺を見る、登録する', 'MOTIFの名刺がすべて見えるようになります。'],
+  ['del', '消去を決める', '見られる事例、名刺、モデルを消す。届いた消去依頼も決める', 'ほかの人が入れたものも、Akiさんに確認せずに消せるようになります。']];
 /* 画面に出すかどうか。D.can は、チームとして招待した人だけにある */
 function tmMay(k, d) {
   d = d || D; if (!d) return false;
@@ -2470,7 +2593,7 @@ function tmOf(mail) { return (TM || []).filter(function (x) { return x.email ===
 function tmPut(x) { TM = (TM || []).filter(function (y) { return y.email !== x.email; }).concat(x); return x; }
 /* できることの一覧。社員は Casting の分だけ */
 function tmRows(can, staff) {
-  return '<div class="tm">' + TM_L.filter(function (x, i) { return !staff || i < 5; }).map(function (x) {
+  return '<div class="tm">' + TM_L.filter(function (x, i) { return !staff || i < 5 || x[0] === 'del'; }).map(function (x) {
     var on = can.indexOf(x[0]) >= 0, sub = ['tel', 'judge', 'tell', 'inv'].indexOf(x[0]) >= 0;
     return '<label class="tm-r' + (sub ? ' in' : '') + '"><span><b>' + x[1] + '</b><small>' + x[2] + '</small>' + (x[3] ? '<em' + (on ? '' : ' hidden') + '>' + x[3] + '</em>' : '') + '</span><input type="checkbox" role="switch" data-tm="' + x[0] + '"' + (on ? ' checked' : '') + '></label>';
   }).join('') + '</div>';
@@ -2491,7 +2614,7 @@ function tmBind(el, done) {
 /* 人を招待 → チーム（代表だけ）。名前、メール、できることを決めて、メールを送る */
 function tmInvite() {
   $('tmv').innerHTML = '<input class="fld" id="tmn" maxlength="40" placeholder="名前（例：奥村 太郎）"><input class="fld" id="tme" type="email" maxlength="200" autocapitalize="none" placeholder="メールアドレス"><span class="cs-l">できること</span>' + tmRows(['cast', 'inv']) +
-    '<p class="cs-in" style="margin:10px 4px 14px">ドライブの権限は付きません。あとから「人の管理」で変えられます。</p><button class="primary" id="tmg">招待を送る</button><div class="msg" id="tmm"></div>';
+    '<p class="cs-in" style="margin:10px 4px 14px">ドライブの権限は付きません。あとから「Members」で変えられます。</p><button class="primary" id="tmg">招待を送る</button><div class="msg" id="tmm"></div>';
   var reset = function () { $('tmg').textContent = '招待を送る'; ARM = null; };
   tmBind($('tmv'), reset); $('tmn').oninput = $('tme').oninput = reset;
   $('tmg').onclick = function () {
@@ -2503,7 +2626,7 @@ function tmInvite() {
       $('tmg').disabled = true; $('tmg').textContent = '送っています…'; $('tmm').textContent = '';
       tmRun('ptTeamSave', v).then(function (r) {
         tmPut(r);
-        sheet('<div class="done">' + SV.ok + '<b>' + esc(r.name) + 'さんを招待しました</b><small>' + (r.sent ? esc(r.email) + ' にメールを送りました' : 'メールを送れませんでした。「人の管理」から、もう一度送れます') + '</small></div><button class="primary" id="tmx">閉じる</button>');
+        sheet('<div class="done">' + SV.ok + '<b>' + esc(r.name) + 'さんを招待しました</b><small>' + (r.sent ? esc(r.email) + ' にメールを送りました' : 'メールを送れませんでした。「Members」から、もう一度送れます') + '</small></div><button class="primary" id="tmx">閉じる</button>');
         $('tmx').onclick = function () { closeSheet(); if (OPEN && OPEN.admin) adminView(); };
       }).catch(function (e) { $('tmg').disabled = false; reset(); $('tmm').textContent = tmErr(e); });
     });
@@ -2515,7 +2638,7 @@ function tmHtml(p) {
   if (p.kind !== 'staff' && p.kind !== 'team' || !p.email) return '';
   if (!TM) return '<div class="sec" id="tmp"><div class="list">' + ML('読み込み中') + '</div></div>';
   var t = tmOf(p.email), st = p.kind === 'staff', can = t ? t.can : st ? [] : ['case'];
-  return '<div class="sec" id="tmp"><h2>' + (st ? 'Castingでできること' : 'できること') + '<em id="tms"></em></h2>' + (t && t.off ? '<div class="notice">' + SV.info + '<span>停止中です。ログインできません。</span></div>' : '') + tmRows(can, st) +
+  return '<div class="sec" id="tmp"><h2>' + 'できること' + '<em id="tms"></em></h2>' + (t && t.off ? '<div class="notice">' + SV.info + '<span>停止中です。ログインできません。</span></div>' : '') + tmRows(can, st) +
     (t && !st && !t.off && !t.j ? '<button class="pill" id="tmre" style="width:100%;margin-top:10px">招待のメールをもう一度送る</button>' : '') + (t && !st ? '<div class="acts" style="margin-top:10px"><button class="pill" id="tmof">' + (t.off ? '使えるように戻す' : '停止する') + '</button><button class="pill" id="tmde" style="color:#e5484d">チームから外す</button></div>' : '') + '</div>';
 }
 function tmPerson(p, el, redraw) {
@@ -2557,8 +2680,18 @@ function joinView(d) {
 }
 
 /* ---------- 管理（彬人さんだけ） ---------- */
+/* Members：右の人の下に出す「見え方」と「設定」（代表だけ） */
+function pmExtra() {
+  var V = (D.viewAs || []).map(function (v) { return [v.label, v.url]; }), r = PEOPLE, it = function (tag, at, ic, t, s, go) { return '<' + tag + ' class="it" ' + at + '><span class="ic f">' + ic + '</span><span class="tx"><b>' + esc(t) + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + goMark(go) + '</' + tag + '>'; };
+  if (r) [['チームの画面の見本', '__sample'], ['クライアントの画面の見本', '__sample_client']].forEach(function (x) { if (!V.some(function (v) { return new RegExp('[?&]as=' + x[1] + '(&|$)').test(v[1]); })) V.push([x[0], r.link + '&k=' + B.k + '&as=' + x[1]]); });
+  var L = D.adminLinks || {}, ext = ' target="_blank" rel="noopener"';
+  return '<div class="sec"><h2>画面の見本</h2><div class="list">' + V.map(function (v) { return it('a', 'href="' + esc(v[1]) + '"' + ext, SV.eye, v[0], '', 'ext'); }).join('') + it('a', 'id="pm-model" href="/invite/?model"', SV.eye, 'モデルの画面', '登録の前から、お声がけまで', 'in') + '</div></div>' +
+    '<div class="sec"><h2>設定</h2><div class="list">' + it('div', 'id="pm-slk" role="button" tabindex="0"', IC.chat, 'Slackの連携', D.slackOn ? 'つながっています' : 'まだつながっていません', 'in') +
+    (L.share ? it('a', 'href="' + esc(L.share) + '"' + ext, IC.share, '共有管理', '案件と共有の細かい設定', 'ext') : '') + (L.system ? it('a', 'href="' + esc(L.system) + '"' + ext, IC.gear, 'システムのドライブ', 'プログラム、名簿、リンクの控え', 'ext') : '') + '</div></div>';
+}
+function pmBoss(d) { d = d || D; return !!(d && d.owner && !d.preview && !B.as); }
 var PEOPLE = null;
-var KIND = { staff: '社員', team: 'チーム', client: 'クライアント', member: 'メンバー' };
+var KIND = { staff: '社員', team: 'チーム', client: 'クライアント', member: 'モデル' };
 var PM = { tab: 'staff', q: '', sel: '' };   // 開いているタブ、探している言葉、選んでいる人
 var PM_WIDE = function () { return window.matchMedia('(min-width:900px)').matches; };
 function pmList() {   // 種類ごとの人。メンバーは、Castingに登録した人
@@ -2572,13 +2705,14 @@ function pmSees(p) {   // その人に見えているものを1行で
   return p.projects.length ? p.projects[0].name + (p.projects.length > 1 ? '、ほか' + (p.projects.length - 1) + '件' : '') : '見えている案件はありません';
 }
 function adminView() {
-  OPEN = { admin: 1 }; NAV = 'me'; var me = OPEN, kinds = ['staff', 'team', 'client'].concat(D.cast === 'all' ? ['member'] : []);
+  OPEN = { admin: 1 }; NAV = 'ppl'; var me = OPEN, kinds = ['staff', 'team', 'client'].concat(D.cast === 'all' ? ['member'] : []);
   if (kinds.indexOf(PM.tab) < 0) PM.tab = 'staff';
-  paint('<div class="wrap wide"><div class="top"><button class="back" id="bk">' + SV.back + 'ホーム</button><img src="' + LOGO + '" alt="MOTIF"></div>' +
-    '<div class="pm-h"><div class="ptitle">人の管理</div><button class="pill pri" id="pmi">' + SV.person + '人を招待</button></div>' +
+  paint('<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
+    '<div class="pm-h cb-h"><b>Members</b><button class="pill pri" id="pmi">' + SV.person + '人を招待</button></div>' + (dqN() ? '<div class="list pm-dq"><div class="it" id="pm-dq" role="button" tabindex="0"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>' : '') +
     '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
-    '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div></div><div class="pm-d" id="pmd"></div></div></div>');
-  $('bk').onclick = function () { home(D); };
+    '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div><div class="pm-x" id="pmx"></div></div><div class="pm-d" id="pmd"></div></div></div>' + dockHtml(D, 'ppl')); document.body.classList.add('dock'); bindDock(); markDock('ppl');
+  $('bk').onclick = function () { home(D); }; if ($('pm-dq')) $('pm-dq').onclick = dqView;
+  var extra = function () { $('pmx').innerHTML = pmExtra(); $('pm-slk').onclick = slackSetup; $('pm-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); } catch (e) {} }; }; extra();
   $('pmi').onclick = function () { jobInvite('', PM.tab); };
   var err = {}, draw = function () {
     if (OPEN !== me || !$('pml')) return;
@@ -2590,19 +2724,19 @@ function adminView() {
     if (!all) { $('pml').innerHTML = e ? '<div class="empty">' + esc(e) + '</div>' : ML('読み込み中'); $('pmd').innerHTML = $('pmf').innerHTML = ''; return; }
     var L = all.filter(function (p) { return !q || (p.name + ' ' + p.email).toLowerCase().indexOf(q) >= 0; }), cur = L.filter(function (p) { return p.email === PM.sel; })[0] || L[0];
     $('pml').innerHTML = L.length ? L.map(function (p, i) {
-      return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + goMark('in') + '</div>';
+      return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + (p.preview ? '<a class="pm-ey" href="' + esc(p.preview) + '" target="_blank" rel="noopener" title="この人の画面を見る" aria-label="' + esc(p.name || p.email) + 'さんの画面を見る">' + SV.eye + '</a>' : '') + goMark('in') + '</div>';
     }).join('') : '<div class="empty">' + (q ? '見つかりませんでした。' : 'まだいません。') + '</div>';
     var r = PEOPLE;
-    $('pmf').innerHTML = PM.tab === 'member' || !r ? '' : '<button data-copy="' + esc(r.link) + '">' + SV.copy + '送るリンクを<span class="act">コピー</span></button>' +
-      (PM.tab === 'staff' ? '' : '<a href="' + esc(r.link + '&k=' + B.k + '&as=' + (PM.tab === 'client' ? '__sample_client' : '__sample')) + '" target="_blank" rel="noopener">' + SV.eye + KIND[PM.tab] + 'の画面をサンプルで見る</a>');
+    $('pmf').innerHTML = PM.tab === 'member' || !r ? '' : '<button data-copy="' + esc(r.link) + '">' + SV.copy + '送るリンクを<span class="act">コピー</span></button>';
     copyBind();
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { var p = L[+el.dataset.p]; PM.sel = p.email; if (PM_WIDE()) draw(); else personView(p); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('.pm-ey'), function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
     $('pmd').innerHTML = cur ? personHtml(cur) : ''; if (cur) personBind(cur, $('pmd'), draw);
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) { b.onclick = function () { PM.tab = b.dataset.kd; PM.sel = ''; PM.q = ''; $('pmq').value = ''; draw(); }; });
   $('pmq').oninput = function () { PM.q = $('pmq').value; draw(); };
   draw();
-  Promise.all([run('ptPeople', B.k), tmRun('ptTeam')]).then(function (r) { TM = r[1]; PEOPLE = tmPeople(r[0]); draw(); }).catch(function (e) { err.pt = String(e.message || e).replace(/^Error:\s*/, ''); draw(); });
+  Promise.all([run('ptPeople', B.k), tmRun('ptTeam')]).then(function (r) { TM = r[1]; PEOPLE = tmPeople(r[0]); if (OPEN === me && $('pmx')) extra(); draw(); }).catch(function (e) { err.pt = String(e.message || e).replace(/^Error:\s*/, ''); draw(); });
   if (D.cast === 'all') CS_Q.then(function () { return csRun('csList'); }).then(function (r) { CS = r; draw(); }).catch(function (e) { err.cs = csErr(e); draw(); });
 }
 var ARM = null;
@@ -2646,7 +2780,7 @@ function personBind(p, el, redraw) {
 }
 function personView(p) {
   OPEN = null;
-  paint('<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + '人の管理</button><img src="' + LOGO + '" alt="MOTIF"></div><div id="pmd">' + personHtml(p) + '</div></div>');
+  paint('<div class="wrap"><div class="top"><button class="back" id="bk">' + SV.back + 'Members</button><img src="' + LOGO + '" alt="MOTIF"></div><div id="pmd">' + personHtml(p) + '</div></div>');
   $('bk').onclick = adminView;
   personBind(p, $('pmd'), function () { personView(p); });
 }
@@ -2713,7 +2847,7 @@ function load() {
     var s = JSON.stringify(d);
     if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
     // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
-    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait, x.can, x.castCan, x.fresh, dqN(x), x.model]); } catch (e) { return ''; } };
+    var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait, x.can, x.castCan, x.fresh, dqN(x), x.mayDel, x.model]); } catch (e) { return ''; } };
     if (!shown || !OPEN && vis(s) !== vis(shown)) home(d); else { pvFix(d); ncSetup(d); D = d; }
     if (!load.routed) { load.routed = 1; if (D.fresh) return; if (location.hash === '#cases' && tmMay('case')) casesView(); else if (location.hash === '#cast' && D.cast) castView(); else if (location.hash === '#cards' && NC.k) cardsView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
