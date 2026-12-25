@@ -315,7 +315,6 @@ body.dark .nbadge{background:rgba(255,159,10,.16);color:#ffb340}
 .cs-w{color:#a14a00;background:#fff1e2;border-radius:10px;padding:8px 12px;font-size:13px;margin-top:8px}body.dark .cs-w{color:#ffb56b;background:#33220f}
 .cs-t{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;cursor:pointer}.cs-t input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 .cs-kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:7px 10px;font-size:14px;background:var(--card);border-radius:16px;padding:16px 18px;overflow-wrap:anywhere}.cs-kv dt{color:var(--sub)}
-.cs-top{display:grid;gap:18px}.cs-top .cs-p{border-radius:20px;max-height:66vh;width:100%;cursor:zoom-in}
 .cs-ths{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.cs-ths .cs-p{width:72px;flex:none;border-radius:10px;font-size:14px}
 .cs-in{color:var(--sub);font-size:14px;margin:0 2px 16px}
 .cs-cl{max-width:1000px;margin:0 auto;padding:24px 20px 60px;width:100%}.cs-cl .cs-g{margin-top:28px}.cs-cl h2{font-size:clamp(24px,4vw,34px);line-height:1.4;margin:26px 0 6px}.cs-cl h3{font-size:19px;margin:12px 0 0}.cs-cl small{color:var(--sub);font-size:13px}.cs-cl p{font-size:14.5px;line-height:1.8;white-space:pre-wrap}
@@ -323,7 +322,7 @@ body.dark .nbadge{background:rgba(255,159,10,.16);color:#ffb340}
 .sheet .cs-ck{background:var(--card);border-radius:12px;padding:4px 14px;margin-bottom:10px}
 @media (hover:hover){.cs-c:hover .cs-p img{transform:scale(1.035)}}
 @media (prefers-reduced-motion:reduce){.cs-p img{transition:none}}
-@media (min-width:640px){.cs-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 18px}.cs-seg{display:inline-flex}.cs-k{grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px}.cs-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:26px}}
+@media (min-width:640px){.cs-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 18px}.cs-seg{display:inline-flex}.cs-k{grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px}}
 body.dock .home[style*="--n:6"],body.dock .home[style*="--n:7"]{gap:2px}
 @media (max-width:460px){body.dock .home[style*="--n:6"] .app .ic{width:46px;height:46px;border-radius:13px}body.dock .home[style*="--n:6"] .app b{font-size:10px;letter-spacing:-.05em}}
 .ml{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:210px;padding:14px;color:#6b6b6b;font-size:12.5px;letter-spacing:.08em;text-align:center}
@@ -374,6 +373,16 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .nb>.act{padding:7px 12px;border-radius:10px;background:var(--soft);font-size:13px}.nb .act .act{padding:0;background:none;font-size:inherit}.nbx .cs-ln{margin:8px 0}
 /* 文字を少し小さく（入力欄は、iPhoneで画面が拡大されないように16pxのまま） */
 body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b{font-size:22px}.sheet h3{font-size:16.5px}.it .tx b{font-size:14px}.primary{font-size:14.5px;padding-top:13px;padding-bottom:13px}.pill{font-size:13px}.act,.back{font-size:13.5px}.cs-n b{font-size:15px}.cs-j b{font-size:15px}.cs-k h4{font-size:14.5px}.cs-wt b{font-size:14.5px}.cs-cd{font-size:26px}.cs-seg button{font-size:13px}.cs-cl h2{font-size:20px}.cs-cl h3{font-size:16px}.blk h3{font-size:12.5px}
+/* モデル1人ずつのページ。スマホは写真を画面の幅いっぱいに、PCは写真を左に残したまま右を読む */
+.mpw{max-width:1060px}.mp-p .mp-b{width:auto;margin:0 -20px;border-radius:0;aspect-ratio:4/5;max-height:68vh;cursor:zoom-in}.mp-b img{object-position:50% 25%}.mp-p .cs-ths{margin-top:8px}.mp-p .cs-ths .cs-p{width:60px;cursor:pointer}.mp-n{font-size:12px;line-height:1.7;color:var(--sub);margin:10px 2px 0}
+.mp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 2px 16px}.mp-h h1{font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}.mp-h p{font-size:14.5px;line-height:1.7;margin-top:6px}.mp-h .cs-mk{position:static;flex:none}
+.mp-f{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 0 18px;border:solid var(--line);border-width:1px 0}.mp-f div{padding:11px 4px 12px 12px;border-left:1px solid var(--line);min-width:0}.mp-f div:first-child{border-left:0;padding-left:2px}.mp-f small{display:block;font-size:11px;color:var(--sub)}.mp-f b{display:block;font-size:15.5px;font-weight:600;line-height:1.4;white-space:nowrap}
+.mp-s{margin-top:30px}.mp-s h3{font-size:14.5px;font-weight:700;margin:0 2px 8px}.mp-s h3 small{font-size:11.5px;font-weight:400;color:var(--sub);margin-left:10px}.mp-s .act{font-size:13px;padding:12px 2px 0}@media (max-width:560px){.mp-s h3 small{display:block;margin:2px 0 0}}
+.mp-l{border-top:1px solid var(--line)}.mp-l>div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:0 14px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line)}.mp-l dt{font-size:12.5px;color:var(--sub)}.mp-l dd{margin:0;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.mp-l dd small{display:block;font-size:12px;color:var(--sub)}.mp-l a{color:inherit;text-decoration:underline;text-underline-offset:3px}.mp-l em{font-style:normal;color:#b54708}body.dark .mp-l em{color:#f5a65b}.mp-l dd .act{padding:0;min-height:0;text-align:left}
+.mp-l i{display:inline-block;font-style:normal;font-size:12.5px;line-height:1.5;background:var(--card);border-radius:8px;padding:3px 9px;margin:1px 5px 4px 0}.mp-l i.ng{background:#fff1e2;color:#a14a00}body.dark .mp-l i.ng{background:#33220f;color:#ffb56b}.mp-q{font-size:15px;line-height:1.8;margin:0 2px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (min-width:860px){.mp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}.mp-p{position:sticky;top:24px}.mp-p .mp-b{margin:0;border-radius:20px;max-height:74vh;width:100%}.mp-h{margin-top:4px}.mp-h h1{font-size:32px}body.side .mpw{max-width:1100px;margin:0}}
+.cs-ml{display:flex;flex-direction:column;border-radius:10px;background:var(--soft);padding:9px 12px;margin-top:10px;font-size:13px;line-height:1.5}.cs-ml small{overflow-wrap:anywhere}.cs-ml.ok{background:rgba(15,138,126,.12);color:#0b6b62}body.dark .cs-ml.ok{color:#5fd3c6}.cs-ml.ok small{color:inherit;opacity:.8}.cs-st .cs-no{font-size:12.5px;line-height:1.6;color:#b54708;width:100%}body.dark .cs-st .cs-no{color:#f5a65b}
+.cs-sr{padding:9px 0;border-top:1px solid var(--line)}.cs-sr:first-child{border-top:0}.cs-sr b{display:block;font-size:14px}.cs-sr small{display:block;font-size:12.5px;color:var(--sub);overflow-wrap:anywhere}
 /* 選ぶもの：選んだものは青くなる */
 .cs-t{border:1px solid transparent}.cs-t:has(input:checked){background:var(--accentSoft);border-color:var(--accent);color:var(--accent);font-weight:600}.cs-tw{display:flex;width:100%;margin-bottom:6px;padding:9px 12px;border-radius:12px;background:var(--card)}.cs-bx .cs-kv{grid-template-columns:5em minmax(0,1fr);padding:0}.cs-tw small{display:block;font-weight:400;color:var(--sub)}
 .sheet .cs-h{margin:26px 4px 2px;padding-top:18px;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:15px}.cs-ft{display:flex;align-items:center;gap:8px}.cs-ft .fld{flex:1;min-width:0}.cs-ft i{font-style:normal;margin-bottom:10px;color:var(--sub)}.sheet input[type=date].fld{min-height:48px;-webkit-appearance:none;appearance:none}
@@ -402,6 +411,30 @@ body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b
 .arts{overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;position:relative;margin:0 -20px;padding:0 20px;height:clamp(262px,calc(100svh - 238px - env(safe-area-inset-bottom)),702px)}.arts::-webkit-scrollbar{display:none}
 .arts .art{display:flex;flex-direction:column;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 html.homev .arts .art .fr{height:auto;flex:1;min-height:0}.arts .art .cap{flex:none;margin-bottom:6px}
+/* スマホ：下のアイコンと、アート／事例の切り替え */
+.dk-x{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}.dk-x[hidden]{display:none}
+body.dock .home,body.dock .home *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}body.dock .home,body.dock .home .app{touch-action:none}
+.home.edit:before{content:'動かして、好きな順に並べられます';grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--sub);padding-bottom:8px}
+.home.edit .app:not(#dkm):not(.drag) .ic{animation:dkj .32s ease-in-out infinite alternate}.home .app.drag{z-index:5;position:relative;pointer-events:none}.home .app.drag .ic{box-shadow:0 10px 24px rgba(0,0,0,.28)}
+@keyframes dkj{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}@media (prefers-reduced-motion:reduce){.home.edit .app .ic{animation:none!important}}
+#dkm .ic svg{fill:#fff;stroke:none}
+body.dock .home[style*="--n:4"] .app .ic{width:58px;height:58px;border-radius:16px}body.dock .home[style*="--n:4"] .app .ic svg{width:29px;height:29px}
+@media (min-width:1024px){.hseg{display:none}}
+@media (max-width:1023.98px){
+  .hw>.top{position:relative}.hseg{position:absolute;right:0;top:46px;z-index:3;padding:2px;border-radius:8px}.hseg button{position:relative;font-size:10.5px;line-height:1;padding:6px 9px;border-radius:6px;letter-spacing:.01em}.hseg button:after{content:'';position:absolute;inset:-10px 0}
+  .arts{height:clamp(262px,calc(100svh - 244px - env(safe-area-inset-bottom)),702px)}
+  .hw:has(.hseg)>.top{margin-bottom:38px}.hw:has(.hseg)>.arts{height:clamp(244px,calc(100svh - 262px - env(safe-area-inset-bottom)),702px)}
+  .hw.hpick .arts{display:none}
+  .hw.hpick .pcx{display:block;height:calc(100svh - 98px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;margin:0 -20px;padding:0 20px calc(150px + env(safe-area-inset-bottom));box-sizing:border-box;scrollbar-width:none}.pcx::-webkit-scrollbar{display:none}
+  .pcx h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:600;margin:0 0 12px}.pcx h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:12px}
+  .pcx .sk{aspect-ratio:16/9;border-radius:12px;background:var(--soft);margin-bottom:60px}
+  .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 18px}.pk h3{grid-column:1/-1;font-size:14px;font-weight:600;margin:6px 0 -10px;padding-top:22px;border-top:1px solid var(--line)}
+  .pk-c{position:relative;min-width:0}.pk-c a{display:block;color:inherit;text-decoration:none}
+  .pk-c .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:12px;background:var(--soft);overflow:hidden}.pk-c .ph i{font-style:normal;font-size:13px;color:var(--sub)}
+  .pk-c .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.pk-c .ph img.on{opacity:1;background:var(--soft)}.pk-c .ph img.fit{object-fit:contain}
+  .pk-c small{display:block;font-size:11px;color:var(--sub);margin:9px 0 3px}.pk-c b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:500;line-height:1.5}
+  .pk-c .pk-a{width:40px;height:40px}.pk-c .pk-a svg{width:18px;height:18px}
+}
 @media (min-width:1024px){
   body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,330px);gap:clamp(28px,3vw,56px);align-items:center;height:100vh;max-width:none;padding-top:0;padding-bottom:0}
   body.side .hw>.arts:not(:has(~.pcx)){grid-column:1/-1}
@@ -598,7 +631,7 @@ function loginView(step, email) {
     $('back').onclick = function () { loginView(1, email); };
     go.onclick = function () {
       go.disabled = true; err.textContent = '';
-      run(FN.verify, email, $('cd').value.replace(/\D/g, '')).then(function (t) { ls(TOK, t); load(); }).catch(fail);
+      run(FN.verify, email, $('cd').value.replace(/\D/g, '')).then(function (t) { var used = !!(D || B.k || B.admin); forget(); ls(TOK, t); if (used) location.replace(location.pathname + (B.admin ? '' : location.search) + location.hash); else load(); }).catch(fail);
     };
   }
 }
@@ -615,9 +648,67 @@ function dockItems(d, client) {
   return A;
 }
 /* 下のアプリの並び（ホーム・Case Book 共通）。active の項目に印をつける */
-function dockHtml(d, active) { var A = dockItems(d, false); return '<div class="home" style="--n:' + A.length + '">' + A.join('') + '</div>'; }
-function markDock(id) { var el = $(id); if (el) el.classList.add('on'); }
+function dockHtml(d, active) { return dockBox(dockItems(d, false), 0); }
+/* 5つ以上あるときは、よく使う3つと「その他」だけを出す。押すと、残りが上の段に出る */
+function dockBox(A, top) {
+  var n = A.length, m = n > 4, my = dkOrd();
+  DKE = null;
+  if (m || my.length) {
+    var rank = my.length ? function (x) { var i = my.indexOf(dkKey(x)); return i < 0 ? 99 : i; } : function (x) { return /id="cases"/.test(x) ? 0 : /id="cast"/.test(x) ? 1 : /id="mcard"|<b>Name Card/.test(x) ? 2 : 3; };
+    A = A.map(function (x, i) { return [rank(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+  }
+  if (m) {
+    var dot = A.slice(3).map(function (x) { return (x.match(/<i class="cs-dot[\s\S]*?<\/i>/) || [''])[0]; }).join('');
+    A = ['<div class="dk-x" id="dkx" hidden>' + A.slice(3).join('') + '</div>'].concat(A.slice(0, 3), '<div class="app" id="dkm" role="button" tabindex="0" aria-expanded="false" aria-controls="dkx"><span class="ic c" style="background:#8e8e93">' + '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/></svg>' + dot + '</span><b>その他</b></div>');
+  }
+  return '<div class="home" style="margin-top:' + top + 'px;--n:' + (m ? 4 : n) + '"' + (n ? '' : ' hidden') + '>' + A.join('') + '</div>';
+}
+function dockDot() { var m = $('dkm'), o = m && m.querySelector('.cs-dot'), x = m && $('dkx').querySelector('.cs-dot'); if (o) o.remove(); if (x) m.querySelector('.ic').appendChild(x.cloneNode(true)); }   // 数が変わったとき、「その他」の印も直す
+function dockMore(on) { var x = $('dkx'), m = $('dkm'); if (!x || !m || x.hidden === !on) return; x.hidden = !on; m.setAttribute('aria-expanded', String(!!on)); m.querySelector('b').textContent = on ? '閉じる' : 'その他'; }
+document.addEventListener('click', function (e) { if ($('dkx') && !$('dkx').hidden && !(e.target.closest && e.target.closest('#dkm'))) dockMore(false); });
+/* 長押しで並べ替え。順番は、この端末で覚えておく */
+var DKE = null, DKP = null, DKT = 0, DKS = 0;   // 並べ替え中、押し始めた場所、長押しの待ち時間、長押しを離したときのクリックを捨てる印
+function dkKey(x) { return (x.match(/<b>([^<]*)<\/b>/) || ['', ''])[1]; }
+function dkOrd() { try { var a = JSON.parse(ls('motif_dockord') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function dkApps() { var h = document.querySelector('.dock .home'); return h ? Array.prototype.filter.call(h.querySelectorAll('.app'), function (e) { return e.id !== 'dkm'; }) : []; }
+function dkList() { var a = dkApps(), x = $('dkx'); return x ? a.filter(function (e) { return !x.contains(e); }).concat(a.filter(function (e) { return x.contains(e); })) : a; }
+function dkPut(L) { var h = document.querySelector('.dock .home'), x = $('dkx'), m = $('dkm'); L.forEach(function (e, i) { if (x && i >= 3) x.appendChild(e); else h.insertBefore(e, m); }); }
+function dkStart() { DKE = {}; DKS = 1; dockMore(true); document.querySelector('.dock .home').classList.add('edit'); if ($('dkm')) $('dkm').querySelector('b').textContent = '完了'; }
+function dkEnd() { var h = document.querySelector('.dock .home'); DKE = null; if (h) h.classList.remove('edit'); dockMore(false); if ($('dkm')) { $('dkm').classList.toggle('on', !!$('dkx').querySelector('.on')); dockDot(); } }
+function dkGrab(el, e) { DKE.el = el; el.classList.add('drag'); dkMove(e); }
+function dkMove(e) {
+  var el = DKE.el, L = dkList(), mid = function (o) { var q = o.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
+  el.style.transform = ''; var to = -1, best = 1e9;
+  L.forEach(function (o, i) { var c = mid(o), d = Math.hypot(c[0] - e.clientX, c[1] - e.clientY); if (d < best) { best = d; to = i; } });
+  var at = L.indexOf(el); if (to >= 0 && to !== at) { L.splice(at, 1); L.splice(to, 0, el); dkPut(L); }
+  var c = mid(el); el.style.transform = 'translate(' + (e.clientX - c[0]) + 'px,' + (e.clientY - c[1]) + 'px) scale(1.12)';
+}
+document.addEventListener('pointerdown', function (e) {
+  DKS = 0; if (e.button || !e.isPrimary) return;
+  var a = e.target.closest && e.target.closest('.dock .home .app'); if (!a) return;
+  if (a.hasPointerCapture && a.hasPointerCapture(e.pointerId)) a.releasePointerCapture(e.pointerId);
+  if (DKE) { if (a.id !== 'dkm') dkGrab(a, e); return; }
+  if (dkApps().length < 2) return;
+  DKP = { a: a, x: e.clientX, y: e.clientY, e: e }; clearTimeout(DKT);
+  DKT = setTimeout(function () { var p = DKP; DKP = null; if (!p || !p.a.isConnected) return; dkStart(); if (p.a.id !== 'dkm') dkGrab(p.a, p.e); }, 450);
+});
+document.addEventListener('pointermove', function (e) {
+  if (DKP) { if (Math.hypot(e.clientX - DKP.x, e.clientY - DKP.y) > 9) { clearTimeout(DKT); DKP = null; } else DKP.e = e; }
+  if (DKE && DKE.el) dkMove(e);
+});
+['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function () {
+  clearTimeout(DKT); DKP = null; if (!DKE || !DKE.el) return;
+  DKE.el.style.transform = ''; DKE.el.classList.remove('drag'); DKE.el = null;
+  ls('motif_dockord', JSON.stringify(dkList().map(function (x) { return x.querySelector('b').textContent; })));
+}); });
+document.addEventListener('click', function (e) {   // 並べ替え中は、アプリを開かない。「完了」か、外を押すと終わる
+  if (!DKE) return; e.preventDefault(); e.stopPropagation(); if (DKS) { DKS = 0; return; }
+  if (e.target.closest('#dkm') || !e.target.closest('.dock .home')) dkEnd();
+}, true);
+['contextmenu', 'dragstart'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('.dock .home')) e.preventDefault(); }); });
+function markDock(id) { var el = $(id); if (el) el.classList.add('on'); if (el && $('dkx') && $('dkx').contains(el)) $('dkm').classList.add('on'); }
 function bindDock() {
+  if ($('dkm')) { $('dkm').onclick = function () { dockMore($('dkx').hidden); }; $('dkm').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dockMore($('dkx').hidden); } }; }
   if ($('cases')) $('cases').onclick = casesView;
   if ($('cast')) $('cast').onclick = function () { castView(); };
   if ($('mcard')) $('mcard').onclick = mcardInfo;
@@ -677,11 +768,22 @@ function pcxHtml(d) {
   var sk = function (n) { return new Array(n + 1).join('<div class="sk"></div>'); };
   return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の記事<em id="pkn"></em></h2><div class="pk" id="pk">' + sk(4) + '</div></div></section>';
 }
+/* スマホのホーム：アートと事例を切り替える。選んだほうを、この端末で覚えておく */
+function pickOn() { return ls('motif_home') === 'pick'; }
+function pickWide() { return window.matchMedia('(min-width:1024px)').matches; }
+function homeSeg(d) { return !tmMay('case', d) ? '' : '<div class="cbk hseg" role="group" aria-label="ホームに出すもの"><button data-hm="art" lang="en">Art</button><button data-hm="pick" lang="en">Commerce</button></div>'; }
+function homeTab() {
+  var w = document.querySelector('.hw'), on = pickOn() && !!$('pcx'); if (!w) return;
+  w.classList.toggle('hpick', on);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hm]'), function (b) { var o = (b.dataset.hm === 'pick') === on; b.classList.toggle('on', o); b.setAttribute('aria-pressed', String(o)); b.onclick = function () { ls('motif_home', b.dataset.hm); homeTab(); pickLoad(); }; });
+  if (!on && $('arts') && $('arts').clientHeight) $('arts').scrollTop = ARTI * $('arts').clientHeight;
+}
+function pickNone() { if (!$('pkw')) return; if (pickWide()) $('pkw').remove(); else { $('pkn').textContent = ''; $('pk').innerHTML = '<p class="empty">いまは記事を読めませんでした。少し待ってから、もう一度「Commerce」を押してください。</p>'; } }
 function pickLoad() {
-  if (!$('pk') || !window.matchMedia('(min-width:1024px)').matches) return;
+  if (!$('pk') || !pickWide() && !pickOn()) return;
   var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (PICK && PICK.day === day) return pickDraw();
-  run('ptPick', tok(), B.as, B.k).then(function (r) { PICK = r; PICK.day = day; pickDraw(); }).catch(function () { if ($('pkw')) $('pkw').remove(); });
+  run('ptPick', tok(), B.as, B.k).then(function (r) { PICK = r; PICK.day = day; pickDraw(); }).catch(pickNone);
 }
 function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
@@ -690,7 +792,7 @@ var ARTS = [], ARTI = 0, ARTW = 0, ARTX = 0;   // 出した絵、いま見てい
 function artGet() { return run('ptArt', tok(), B.as, B.k); }
 function showArt() {
   var box = $('arts');
-  box.onscroll = function () { ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artMore(); };
+  box.onscroll = function () { if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artMore(); };
   if (ARTS.length) { box.innerHTML = ''; ARTS.forEach(artPut); box.scrollTop = ARTI * box.clientHeight; artMore(); return; }
   var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
   var stash = function () { artGet().then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };   // 次に開いたときの1枚目
@@ -737,7 +839,7 @@ function artPlus(a, el) {
 function artMarks() { if ($('arts')) Array.prototype.forEach.call($('arts').children, function (el, i) { if (ARTS[i] && el.querySelector('.cap .pk-a')) artPlus(ARTS[i], el); }); }   // Case Book を読み終えたら、印を直す
 function pickDraw() {
   var el = $('pk'); if (!el || !PICK) return;
-  if (!PICK.L.length) { $('pkw').remove(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
+  if (!PICK.L.length) { PICK.day = ''; pickNone(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
   $('pkn').textContent = PICK.n ? '今日の1件、入れました' : '＋で Case Book に入ります'; $('pkn').className = PICK.n ? 'ok' : '';
   el.innerHTML = PICK.L.map(function (o, i) {
     var has = pickHas(o.u), tip = has ? 'Case Bookに入っています' : 'Case Bookに入れる';
@@ -771,7 +873,7 @@ function dqN(d) { return ((d || D || {}).delAsk || []).length; }
 function dqDot(d, cls) { var n = dqN(d); return n ? '<i class="cs-dot' + (cls || '') + '" aria-label="消去依頼が' + n + '件">' + n + '</i>' : ''; }
 function dqPaint() {   // 数が変わったとき、いま出ているバッジを直す
   Array.prototype.forEach.call(document.querySelectorAll(pmBoss() ? '.sd [data-nav=ppl],#ppl .ic,#pm-dq' : '.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.id === 'pm-dq' || el.className === 'sd-me' ? ' dq-i' : '')); });
-  if (!dqN() && $('pm-dq')) $('pm-dq').parentNode.remove();
+  dockDot(); if (!dqN() && $('pm-dq')) $('pm-dq').parentNode.remove();
 }
 function dqView() {
   var L = D.delAsk || [];
@@ -796,18 +898,18 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   var client = CL || d.kind === 'client';
   var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
   NAV = client ? '' : 'home';
-  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF"><span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + (pmBoss(d) ? '' : dqDot(d)) + '</span></div>';
+  h += '<div class="wrap' + (client ? '' : ' hw') + '"><div class="top"><img src="' + LOGO + '" alt="MOTIF">' + (client ? '' : homeSeg(d)) + '<span class="av-w"><span class="av" id="me" role="button" title="アカウント">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(d.name || d.email))) + '</span>' + (pmBoss(d) ? '' : dqDot(d)) + '</span></div>';
   var A = dockItems(d, client);
   if (!client) h += '<div class="arts" id="arts"><div class="art"><div class="fr">' + ML('') + '</div><div class="cap"><span><b>&nbsp;</b>&nbsp;</span></div></div></div>';
   if (!client) h += pcxHtml(d);
-  h += '<div class="home" style="margin-top:' + (client ? 22 : 0) + 'px;--n:' + A.length + '"' + (A.length ? '' : ' hidden') + '>' + A.join('') + '</div>' + (A.length ? '' : '<p class="empty" style="text-align:center">いま使えるものはありません。招待した人に確認してください。</p>');
+  h += (client ? '<div class="home" style="margin-top:22px;--n:' + A.length + '"' + (A.length ? '' : ' hidden') + '>' + A.join('') + '</div>' : dockBox(A, 0)) + (A.length ? '' : '<p class="empty" style="text-align:center">いま使えるものはありません。招待した人に確認してください。</p>');
   if (client && !d.preview) h += '<div class="pnote" style="margin-top:26px">' + esc(d.email) + ' の Google アカウントで開いてください。</div>';
   h += '</div><div class="foot"><span>MOTIF — Paris / Tokyo</span></div>';
   paint(h);
   document.body.classList.toggle('dock', !client);
   document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
-  if ($('arts')) showArt();
+  homeTab(); if ($('arts')) showArt();
   bindDock(); setTimeout(prefetchCases, 600); pickLoad();
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, cast: function () { castView(); }, slack: openSlack, mcard: mcardInfo, add: function () { jobs(el); } }[el.dataset.q]; });
   try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
@@ -1136,31 +1238,40 @@ function csPeople() {
 }
 function castPerson(p, from) {
   if (!p) return castView();
-  var blk = function (t, v) { return v ? '<div class="blk"><h3>' + t + '</h3><p>' + esc(v) + '</p></div>' : ''; };
-  var kv = function (L) { return '<dl class="cs-kv">' + L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>'; };
-  var inn = CS.jobs.filter(function (j) { return j.c.some(function (c) { return c.p === p.id; }); }), ph = csPics(p);
-  var h = '<div class="wrap mid"><div class="top"><button class="back" id="bk">' + SV.back + (from ? '案件に戻る' : 'Casting') + '</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="cs-top"><div>' + csPh(p, true) +
-    (ph.length > 1 ? '<div class="cs-ths">' + ph.map(function (f, i) { return '<span class="cs-p" data-i="' + i + '" data-ph="' + esc(f.s) + '" style="cursor:pointer"></span>'; }).join('') + '</div>' : '') + '</div><div>' +
-    csTop(p) + '<div class="cv-t" style="margin-top:0">' + esc(p.n) + '</div>' + csMk(p) + (p.fc ? '<div class="cv-m">顔の写真は、' + csDay(p.fc.at) + 'に案件で撮ったものです</div>' : '') + '<div class="cv-m">' + esc([csWork(p), p.a].filter(Boolean).join('・')) + '</div>' + (p.one ? '<p style="font-size:16px;margin:0 2px 16px">' + esc(p.one) + '</p>' : '') +
-    (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 10px">' + SV.plus + '案件の候補に入れる</button>') +
+  var miss = [], inn = CS.jobs.filter(function (j) { return j.c.some(function (c) { return c.p === p.id; }); }), ph = csPics(p);
+  /* 空の項目は並べずに、最後に「まだ聞いていないこと」としてまとめる */
+  var row = function (t, v, raw) { if (!v) { miss.push(t); return ''; } return '<div><dt>' + t + '</dt><dd>' + (raw ? v : esc(v)) + '</dd></div>'; };
+  var tags = function (L, v, c) { return (v || []).map(function (i) { return L[i]; }).filter(Boolean).map(function (t) { return '<i' + (c ? ' class="' + c + '"' : '') + '>' + esc(t) + '</i>'; }).join(''); };
+  var sec = function (t, b, note) { return b ? '<section class="mp-s"><h3>' + t + (note ? '<small>' + note + '</small>' : '') + '</h3>' + b + '</section>' : ''; }, dl = function (b) { return b ? '<dl class="mp-l">' + b + '</dl>' : ''; };
+  var fact = function (t, v) { return v ? '<div><small>' + t + '</small><b>' + esc(v) + '</b></div>' : ''; }, ig = String(p.sns || '').match(/instagram\.com\/@?([A-Za-z0-9._]+)/i) || String(p.sns || '').trim().match(/^@?([A-Za-z0-9._]{1,30})$/), fd = new Date(p.foAt || 0);
+  var tel = String(p.tel || '').replace(/[^\d+]/g, ''), work = [csPick(CS_WK, p.ws), p.w].filter(Boolean).join('・');
+  if (p.self && !p.b) miss.push('生まれた年と月'); if (p.self && !p.ht) miss.push('身長');
+  var facts = fact('年齢', csAge(p)) + fact('身長', csHt(p)) + fact('性別', CS_SX[p.sx]) + fact('拠点', csArea(p));
+  var about = (p.day ? '<p class="mp-q">' + esc(p.day) + '</p>' : '') + dl(row('お仕事', work) + (p.self ? row('できること', tags(CS_CN, p.cn), 1) + row('好きなこと', tags(CS_LK, p.lk), 1) + (p.b ? row('生まれた年と月', p.b + '年' + (p.bm ? p.bm + '月' : '（月は未記入）')) : '') : row('どんな人か', CS_KIND[p.k])) +
+    row('Instagram', p.sns && (ig && p.sns !== 'なし' ? '<a href="https://www.instagram.com/' + ig[1] + '/" target="_blank" rel="noopener noreferrer">@' + ig[1] + '</a>' : esc(p.sns)) + (typeof p.fo === 'number' ? '<small>フォロワー ' + p.fo.toLocaleString('ja-JP') + '人（' + fd.getFullYear() + '年' + (fd.getMonth() + 1) + '月' + fd.getDate() + '日時点・本人の記入）</small>' : ''), 1)) +
+    (p.self && !p.pr ? '<button class="act" id="csfx">身長と、生まれた年と月を直す</button>' : '');
+  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + row('連絡の期限', CS_LEAD[p.l]) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
+  var log = dl((p.h || []).length ? p.h.map(function (x) { return '<div><dt>' + esc(x.d) + '</dt><dd>' + esc(x.t) + '<small>' + esc(x.r + (x.m ? '\n' + x.m : '')) + '</small></dd></div>'; }).join('') : '<div><dt>起用の記録</dt><dd>まだ起用していません</dd></div>') ;
+  var memo = dl(row('社内メモ', p.memo) + row('出会ったきっかけ', p.from) + (inn.length ? row('候補の案件', inn.map(function (j) { return '<button class="act" data-jb="' + esc(j.id) + '">' + esc(j.t) + '</button>'; }).join('<br>'), 1) : ''));
+  var h = '<div class="wrap mpw"><div class="top"><button class="back" id="bk">' + SV.back + (from ? '案件に戻る' : 'Casting') + '</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="mp"><div class="mp-p">' + csPh(p, true).replace('class="cs-p"', 'class="cs-p mp-b"') +
+    (ph.length > 1 ? '<div class="cs-ths">' + ph.map(function (f, i) { return '<span class="cs-p" data-i="' + i + '" data-ph="' + esc(f.s) + '" role="button" tabindex="0" aria-label="' + (i + 1) + '枚目の写真"></span>'; }).join('') + '</div>' : '') + (p.fc ? '<p class="mp-n">1枚目は、' + csDay(p.fc.at) + 'に案件で撮ったものです</p>' : '') + '</div><div class="mp-d">' +
+    '<div class="mp-h"><div>' + csTop(p) + '<h1>' + esc(p.n) + '</h1>' + (p.one ? '<p>' + esc(p.one) + '</p>' : '') + '</div>' + csMk(p) + '</div>' + (facts ? '<div class="mp-f">' + facts + '</div>' : '') +
+    (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 8px">' + SV.plus + '案件の候補に入れる</button>') +
     '<div class="acts"><button class="pill" id="cse">編集する</button><button class="pill" id="csr">記録を足す</button></div>' +
-    (inn.length ? '<div class="cs-in" style="margin-top:12px">候補に入っている案件：' + inn.map(function (j) { return esc(j.t); }).join('、') + '</div>' : '') + '</div></div>' +
-    csMood(p) + blk(p.self ? 'ひとこと' : '普段の仕事と発信', p.day) + csIg(p) +
-    (p.self ? '<div class="blk"><h3>本人が登録した内容</h3>' + kv([['性別', CS_SX[p.sx] || '未確認'], ['生まれた年と月', csBorn(p) || '未確認'], ['身長', p.ht ? p.ht + 'cm' : '未記入'], ['お仕事', [csPick(CS_WK, p.ws), p.w].filter(Boolean).join('・') || '未記入'], ['好きなこと', csPick(CS_LK, p.lk) || '未記入'], ['できること', csPick(CS_CN, p.cn) || '未記入'], ['事務所', p.j === 1 ? '入っている（事務所を通す）' : p.j === 0 ? '入っていない' : '未確認']].concat(p.j === 1 ? [['事務所のメール', p.agm || '未記入'], ['事務所の電話', p.agt || '未記入']] : [], [['出演でNG', (p.ng || []).map(function (i) { return CS_OKS[i]; }).join('、') || '未記入']])) + '</div>' : '') +
-    csInv(p) +
-    '<div class="blk"><h3>お願いするときの条件</h3>' + kv([['好きな案件', csFav(p) || '未記入'], ['どんな人か', CS_KIND[p.k] || '未記入'], ['受けてもらえるお礼', (p.g || []).map(function (g) { return CS_GIVE[g]; }).join('、') || '未確認'], ['連絡の期限', CS_LEAD[p.l] || '未確認'], ['気をつけること', p.no || '未記入'], ['出会ったきっかけ', p.from || '未記入']]) + '</div>' +
-    '<div class="blk"><h3>起用の記録と相性</h3>' + ((p.h || []).length ? p.h.map(function (x) { return '<p style="margin-bottom:8px">' + esc(x.t + '（' + x.d + '・' + x.r + '）' + (x.m ? '\n' + x.m : '')) + '</p>'; }).join('') : '<p>まだ起用していません</p>') + '</div>' + blk('社内メモ', p.memo) +
-    '<div class="blk"><h3>連絡先と同意（電話とメールが見えるのは、Akiさんとカンナさんだけです）</h3>' + kv([['電話', p.tel || '未記入'], ['メール', p.mail || '未記入'], ['クライアントに見せる同意', p.ok ? 'もらった' : 'まだ']]) + '</div>' +
-    (D.staff ? '<button class="delc" id="csd">この人をリストから消す</button>' : '') + '</div>';
+    sec('連絡先', dl(row('電話', p.tel && '<a href="tel:' + esc(tel) + '">' + esc(p.tel) + '</a>', 1) + row('メール', p.mail && '<a href="mailto:' + esc(p.mail) + '">' + esc(p.mail) + '</a>', 1) + '<div><dt>見せる同意</dt><dd>' + (p.ok ? 'クライアントに見せてよい' : '<em>まだもらっていません</em>') + '</dd></div>'), '電話とメールが見えるのは、Akiさんとカンナさんだけです') +
+    sec('この人のこと', about) + sec('お願いするとき', cond) + csMood(p).replace('class="blk"', 'class="mp-s"').replace('（本人には見えません）', '<small>本人には見えません</small>') + sec('起用の記録', log) + sec('社内のこと', memo) + csInv(p).replace('class="blk"', 'class="mp-s"') +
+    (miss.length ? '<p class="mp-n">まだ聞いていないこと：' + miss.join('、') + '</p>' : '') + (D.staff ? '<button class="delc" id="csd">この人をリストから消す</button>' : '') + '</div></div></div>';
   csOpen(h, 'p' + p.id); document.body.classList.remove('dock');
   $('bk').onclick = function () { if (from && csJ(from)) castJob(csJ(from)); else castView(); };
   csMkBind(function (x) { if (OPEN && OPEN.cast === 'p' + x.id) castPerson(x, from); });
   csMoodBind(p); $('cse').onclick = function () { castEdit(p, from); };
   csInvBind(p, function (q) { castPerson(q, from); });
   $('csr').onclick = function () { castRecord(p, from); };
+  if ($('csfx')) $('csfx').onclick = function () { castFix(p, from); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-jb]'), function (b) { b.onclick = function () { castJob(csJ(b.dataset.jb)); }; });
   if ($('csj')) $('csj').onclick = function () { castPick(p); };
   if ($('csre')) $('csre').onclick = function () { var b = $('csre'); b.disabled = true; b.textContent = '送っています…'; csRun('csResend', p.id).then(function (r) { b.textContent = r.sent ? '送りました' : '送れませんでした。時間をおいてお試しください'; }).catch(function (e) { b.disabled = false; b.textContent = '招待のメールをもう一度送る'; alertBox(e); }); };
-  var big = document.querySelector('.cs-top .cs-p');
+  var big = document.querySelector('.mp-b');
   big.onclick = function () { var L = ph.map(function (f) { return CS_IMG[f.f] || CS_IMG[f.s]; }).filter(Boolean); if (L.length) lightbox(L, 0); };
   Array.prototype.forEach.call(document.querySelectorAll('.cs-ths [data-i]'), function (el) { el.onclick = function () { var f = ph[+el.dataset.i]; Array.prototype.forEach.call(big.querySelectorAll('img'), function (x) { x.remove(); }); big.setAttribute('data-ph', f.f); csImgs(); }; });
   if ($('csd')) $('csd').onclick = function () { twice($('csd'), 'csd' + p.id, 'もう一度押すと、写真と記録も消えます', function () {
@@ -1199,6 +1310,15 @@ function castEdit(p, from) {
     csBusy(true, '保存しています…');
     var up = ph.reduce(function (pr, f, i) { return pr.then(function () { if (!f.up) return; $('msg').textContent = '写真を保存しています（' + (i + 1) + '/' + ph.length + '）'; return csRun('csSavePhoto', { f: b64(f.up.f), s: b64(f.up.s) }).then(function (r) { CS_IMG[r.f] = f.up.f; CS_IMG[r.s] = f.up.s; ph[i] = { f: r.f, s: r.s }; }); }); }, Promise.resolve());
     up.then(function () { y.ph = ph; return csRun('csSavePerson', y); }).then(function (r) { closeSheet(); if (!CS) CS = { people: [], jobs: [], wait: [] }; castPerson(csPut('people', r), from); }).catch(function (e) { if ($('go')) csBusy(false, csErr(e)); else alertBox(e); });
+  };
+}
+/* 身長と、生まれた年と月は、本人には変えられない。ここで代表が直す */
+function castFix(p, from) {
+  var y = new Date().getFullYear();
+  sheet('<h3>身長と、生まれた年と月</h3><div class="cs-in">本人の画面からは変えられません。本人から連絡があったときに、ここで直します。</div><label class="cs-l" for="cf-ht">身長（cm）</label><input class="fld" id="cf-ht" inputmode="decimal" maxlength="6" value="' + esc(p.ht || '') + '">' + '<label class="cs-l" for="cf-b">生まれた年</label>' + csSel('b', '生まれた年', csSeq(y - 100, y - 18).reverse(), +p.b || '') + '<label class="cs-l" for="cf-bm">生まれた月</label>' + csSel('bm', '生まれた月', csSeq(1, 12), p.bm) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
+  $('go').onclick = function () {
+    csBusy(true, '保存しています…');
+    CS_Q.then(function () { return csRun('csSavePerson', { id: p.id, fix: { ht: parseFloat(csV('ht').normalize('NFKC')), b: csV('b'), bm: +csV('bm') } }); }).then(function (r) { closeSheet(); castPerson(csPut('people', r), from); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
 }
 function castRecord(p, from) {
@@ -1259,7 +1379,7 @@ function csSel(k, name, L, v) { return '<select class="fld" id="cf-' + k + '" ar
 function csTwo(label, a, b) { return '<span class="cs-l">' + label + '</span><div class="cs-ft">' + a + '<i>〜</i>' + b + '</div>'; }
 function csDate(k, name, v) { return '<input class="fld" type="date" id="cf-' + k + '" aria-label="' + name + '" value="' + esc(v || '') + '">'; }
 function csSeq(a, b, s) { var L = []; for (; a <= b; a += s || 1) L.push(a); return L; }
-function castJobEdit(j, pid) {
+function castJobEdit(j, pid, ask) {   // ask：メールを送ろうとして開いたとき。保存したら、そのまま送る画面に進む
   var x = j || { c: [] }, q = x.q || {}, of = x.of || {}, many = '（いくつでも）';
   var s = sheet('<h3>' + (j ? '案件を編集' : '案件をつくる') + '</h3><div class="cs-in" style="margin-bottom:4px">決まっているところだけ選べば、企画（仮）のPDFができます。空いているところは、クライアントに確認する項目として出ます。</div>' +
     csF('t', '案件の名前（必須・クライアントに見えます）', x.t, '例：海辺のホテル｜朝の撮影') +
@@ -1269,7 +1389,7 @@ function castJobEdit(j, pid) {
     '<h3 class="cs-h">条件</h3><span class="cs-l">写真が載る場所' + many + '</span>' + csChips('use', CS_OKS, q.use, 1) + '<label class="cs-l" for="cf-b">予算（1人あたり・クライアントに見えます）</label>' + csSel('b', '予算', CS_FEE, x.b) +
     '<h3 class="cs-h">モデルに伝えること</h3><div class="cs-in" style="margin-bottom:4px">案件の名前、クライアントの予算、社内用のメモは、モデルには見えません。</div><label class="cs-l" for="cf-pay">出演料（1人あたり）</label>' + csSel('pay', '出演料', CS_FEE, q.pay) + '<span class="cs-l">出演料のほかのお礼' + many + '</span>' + csChips('give', CS_GIVE, q.give, 1) + '<label class="cs-l" for="cf-due">お返事の締め切り</label>' + csDate('due', 'お返事の締め切り', q.due) +
     csF('ot', 'どんな撮影か（空なら、上で選んだ内容から作ります）', of.t && of.t !== csAutoT(q) ? of.t : '', '例：カフェで過ごす時間の撮影') +
-    '<h3 class="cs-h">社内用</h3>' + csF('look', '選ぶときに見ること（社内だけ）', x.look, '', true) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
+    '<h3 class="cs-h">社内用</h3>' + csF('look', '選ぶときに見ること（社内だけ）', x.look, '', true) + '<button class="primary" id="go">' + SV.ok + (ask ? '保存して、送る画面へ' : '保存する') + '</button><div class="msg" id="msg"></div>');
   s.classList.add('tall');
   $('cf-d1').onchange = function () { if (!$('cf-d2').value || $('cf-d2').value < $('cf-d1').value) $('cf-d2').value = $('cf-d1').value; };
   $('go').onclick = function () {
@@ -1285,7 +1405,7 @@ function castJobEdit(j, pid) {
     ['t', 'want', 'look', 'when', 'b'].forEach(function (k) { y[k] = csV(k); });
     y.of = { t: csV('ot') || csAutoT(z), w: z.pf || (j && !j.q ? of.w : '') || '', d: csWhen(y), g: [z.pay && '出演料 ' + z.pay, csPick(CS_GIVE, z.give)].filter(Boolean).join('、') || (j && !j.q ? of.g : '') || '' };
     csBusy(true, '保存しています…');
-    CS_Q.then(function () { if (j) { y.at = j.at; y.c = j.c; } return csRun('csSaveJob', y); }).then(function (r) { closeSheet(); castJob(csPut('jobs', r)); }).catch(function (e) { csBusy(false, csErr(e)); });
+    CS_Q.then(function () { if (j) { y.at = j.at; y.c = j.c; } return csRun('csSaveJob', y); }).then(function (r) { closeSheet(); var n = csPut('jobs', r); castJob(n); if (ask) castAsk(n); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
 }
 /* 条件に合うか。out：条件の外、no：まだわからないこと、near：好きな案件や拠点が近いほど大きい */
@@ -1320,6 +1440,14 @@ function castAdd(j) {
 }
 /* 案件の進め方：企画の確認 → 候補を選ぶ → 参加できるか聞く → 候補のPDF */
 function csAskable(c) { var p = csP(c.p); return !!p && csCan(p) && !!p.appr && !c.re && c.s < 2 && !!(p.j === 1 ? p.agm : p.mail); }
+/* メールで聞けない理由。聞けるときは空 */
+function csAskNo(c) { var p = csP(c.p); return !p ? '' : c.re ? 'お返事ずみ' : c.s === 3 ? '見送り' : c.s === 2 ? 'もう「OK」になっています' : p.mute ? '×をつけた人' : !p.appr ? 'メンバーページに未登録' : p.pr ? '本登録がまだ' : !(p.j === 1 ? p.agm : p.mail) ? (p.j === 1 ? '事務所のメールが未記入' : 'メールが未記入') : ''; }
+/* 候補の1人ずつに出す、メールを送ったかどうか */
+function csAskHtml(j, c, p) {
+  if (j.end || c.re) return '';
+  if (c.ml) return '<div class="cs-ml ok">メールを送りました：' + csTime(c.ml) + '<small>' + esc(p.j === 1 ? '事務所 ' + p.agm : p.mail) + '</small></div>';
+  var no = csAskNo(c); return no ? '' : '<div class="cs-ml">まだメールは送っていません' + (c.s === 1 || c.lk ? '<small>「声かけ中」の印や、リンクのコピーだけでは、メールは送られません</small>' : '') + '</div>';
+}
 function csGo(c) { return c.re === 'yes' && c.s !== 3 || c.s === 2; }
 function csSteps(j) {
   var L = j.c.filter(function (c) { return csP(c.p); }), yes = L.filter(csGo).length, no = L.filter(function (c) { return c.re === 'no' || c.s === 3; }).length, ask = L.filter(csAskable), wait = ask.filter(function (c) { return c.ml; }).length, fresh = ask.length - wait;
@@ -1327,7 +1455,7 @@ function csSteps(j) {
   var S = [
     ['企画（仮）をクライアントに確認する', j.pok ? csDay(j.pok) + 'にOKをもらいました' : 'PDFを送って、OKをもらいます', '<button class="pill" id="s-plan">企画（仮）のPDFを作る</button>' + (j.pok ? '<button class="act" id="s-ok">OKを取り消す</button>' : '<button class="pill" id="s-ok">OKをもらった</button>')],
     ['合うモデルを選ぶ', L.length ? '候補 ' + L.length + '人' : '条件に合う人から順に出ます', '<button class="pill" id="csm">' + (L.length ? '候補を足す' : '候補を選ぶ') + '</button>'],
-    ['参加できるか、まとめて聞く', L.length ? '参加 ' + yes + '人・見送り ' + no + '人・返事待ち ' + wait + '人' + (fresh ? '・まだ聞いていない ' + fresh + '人' : '') : '参加できる人は、今の顔と全身を撮って返事します', '<button class="pill" id="s-ask"' + (ask.length ? '' : ' disabled') + '>' + (fresh || !wait ? 'メールで聞く' : 'もう一度メールを送る') + '</button>'],
+    ['参加できるか、まとめて聞く', L.length ? '参加 ' + yes + '人・見送り ' + no + '人・返事待ち ' + wait + '人' + (fresh ? '・まだ聞いていない ' + fresh + '人' : '') : '参加できる人は、今の顔と全身を撮って返事します', '<button class="pill" id="s-ask"' + (ask.length ? '' : ' disabled') + '>' + (fresh || !wait ? 'メールで聞く' : 'もう一度メールを送る') + '</button>' + (L.length && !ask.length ? '<span class="cs-no">送れる人がいません：' + L.map(function (c) { return esc(csP(c.p).n) + '（' + csAskNo(c) + '）'; }).join('、') + '</span>' : '')],
     ['候補のPDFをクライアントに送る', yes ? '参加できる人 ' + yes + '人' : '参加できる人がそろったら作ります', '<button class="pill" id="cpdf"' + (L.length ? '' : ' disabled') + '>候補のPDFを作る</button>']];
   return '<ol class="cs-st">' + S.map(function (x, i) { var ok = [j.pok, L.length, yes && !fresh && !wait, 0][i]; return '<li class="' + (i === at && !j.end ? 'now' : '') + (ok ? ' ok' : '') + '"><i>' + (ok ? '✓' : i + 1) + '</i><div><b>' + x[0] + '</b><small>' + x[1] + '</small>' + (j.end ? '' : '<p>' + x[2] + '</p>') + '</div></li>'; }).join('') + '</ol>';
 }
@@ -1338,7 +1466,7 @@ function csStepsBind(j) {
 }
 /* 参加できるかを、選んだ人にまとめてメールで聞く。送る前に、相手と内容を確かめる */
 function castAsk(j) {
-  if (!(j.of && j.of.t)) { castJobEdit(j); $('msg').textContent = '先に「モデルに伝えること」を確かめて、保存してください'; return; }
+  if (!(j.of && j.of.t)) { castJobEdit(j, null, true); $('msg').textContent = 'メールはまだ送っていません。「モデルに伝えること」を確かめて保存すると、送る画面に進みます'; return; }
   var L = j.c.filter(csAskable), fresh = L.filter(function (c) { return !c.ml; }), of = j.of, due = csD((j.q || {}).due);
   sheet('<h3>参加できるか、メールで聞く</h3><span class="cs-l">送る相手</span><div id="cal">' + L.map(function (c) { var p = csP(c.p); return '<label class="cs-t cs-tw"><input type="checkbox" value="' + esc(c.p) + '"' + (!c.ml || !fresh.length ? ' checked' : '') + '><span>' + esc(p.n) + '<small>' + esc((p.j === 1 ? '事務所：' + p.agm : p.mail) + (c.ml ? '・' + csDay(c.ml) + 'に送りました' : '')) + '</small></span></label>'; }).join('') + '</div><span class="cs-l">伝える内容</span><div class="cs-bx"><dl class="cs-kv" style="margin:0">' + [['内容', of.t], ['場所', of.w], ['日程', of.d], ['お礼', of.g], ['お返事', due && due + 'までに']].map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1] || '書きません') + '</dd>'; }).join('') + '</dl></div><div class="cs-in">メールには、返事をするページのリンクが入ります。参加できる人は、そこで今の顔と全身を撮って返事します。事務所に入っている人は、事務所にメールで聞きます。</div><button class="primary" id="go" style="margin-top:12px"></button><div class="msg" id="msg"></div>').classList.add('tall');
   var ids = function () { return Array.prototype.map.call(document.querySelectorAll('#cal input:checked'), function (x) { return x.value; }); }, upd = function () { var n = ids().length; $('go').textContent = n ? n + '人に送る' : '送る相手を選んでください'; $('go').disabled = !n; $('go').style.opacity = n ? 1 : .5; };
@@ -1347,9 +1475,17 @@ function castAsk(j) {
     var I = ids(); csBusy(true, '送っています…'); $('cal').style.pointerEvents = 'none';
     CS_Q.then(function () { return csRun('csOffer', j.id, I); }).then(function (r) {
       csPut('jobs', r.j); closeSheet(); if (OPEN && OPEN.cast === 'j' + j.id) castJob(r.j);
-      if (!r.ng.length) doneBox(r.sent.length + '人にメールを送りました'); else alertBox(r.sent.length + '人に送りました' + (r.ng.length ? '。送れなかった人：' + r.ng.map(function (x) { return (csP(x.p) || {}).n + '（' + x.why.replace(/。$/, '') + '）'; }).join('、') : ''));
+      castSent(r);
     }).catch(function (e) { $('cal').style.pointerEvents = ''; csBusy(false, csErr(e)); });
   };
+}
+/* 送った結果。だれの、どのアドレスに送ったかを出す */
+function castSent(r) {
+  var row = function (id, t) { var p = csP(id) || {}; return '<div class="cs-sr"><b>' + esc(p.n) + '</b><small>' + esc(t || (p.j === 1 ? '事務所 ' + p.agm : p.mail)) + '</small></div>'; };
+  sheet('<h3>' + (r.sent.length ? r.sent.length + '人にメールを送りました' : 'メールは送れませんでした') + '</h3>' + (r.sent.length ? '<div class="cs-bx">' + r.sent.map(function (id) { return row(id); }).join('') + '</div>' : '') +
+    (r.ng.length ? '<span class="cs-l">送れなかった人</span><div class="cs-bx">' + r.ng.map(function (x) { return row(x.p, x.why); }).join('') + '</div>' : '') +
+    (r.sent.length ? '<div class="cs-in">件名は「【MOTIF】」から始まり、差出人は contact@motif-tokyo.com です。届いていないと言われたら、Gmailの「プロモーション」タブと迷惑メールを見てもらってください。</div>' : '') + '<button class="primary" id="go">閉じる</button>');
+  $('go').onclick = closeSheet;
 }
 /* ---- PDFの部品（1ページ＝A4横の画像1枚） ---- */
 var CS_A4 = { S: 11.8, W: Math.round(297 * 11.8), H: Math.round(210 * 11.8) };   // 300dpi
@@ -1424,7 +1560,7 @@ function castJob(j) {
     '<div class="blk"><h3>候補 ' + L.length + '人</h3>' + L.map(function (c) {
       var p = csP(c.p);
       return '<div class="cs-k" data-c="' + esc(c.p) + '"><span data-open style="display:block" role="button" tabindex="0" aria-label="' + esc(p.n) + 'さんの詳細">' + csPh(p) + '</span><div><h4>' + esc(p.n) + '</h4><small>' + esc([csWork(p), p.a, CS_LEAD[p.l] ? '連絡は' + CS_LEAD[p.l] : ''].filter(Boolean).join('・')) + '</small><div class="cs-s">' + CS_ST.map(function (s, i) { return '<button data-s="' + i + '"' + (c.s === i ? ' class="on"' : '') + ' aria-pressed="' + (c.s === i) + '">' + s + '</button>'; }).join('') + '</div>' +
-        '<label class="cs-l" for="why-' + esc(c.p) + '">選んだ理由（クライアントに見えます）</label><textarea id="why-' + esc(c.p) + '" placeholder="なぜこの人が、この案件に合うのか">' + esc(c.why) + '</textarea><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px"><label class="cs-t"><input type="checkbox" data-on' + (c.on ? ' checked' : '') + '>クライアントに見せる</label><button class="act" data-rm style="color:var(--sub);font-size:13px">候補から外す</button></div>' + warn(c, p) + csOfferHtml(j, c, p) + '</div></div>';
+        '<label class="cs-l" for="why-' + esc(c.p) + '">選んだ理由（クライアントに見えます）</label><textarea id="why-' + esc(c.p) + '" placeholder="なぜこの人が、この案件に合うのか">' + esc(c.why) + '</textarea><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px"><label class="cs-t"><input type="checkbox" data-on' + (c.on ? ' checked' : '') + '>クライアントに見せる</label><button class="act" data-rm style="color:var(--sub);font-size:13px">候補から外す</button></div>' + warn(c, p) + csAskHtml(j, c, p) + csOfferHtml(j, c, p) + '</div></div>';
     }).join('') + '</div>' + (j.end ? '<div class="cs-in">この案件は終わりました。届いた全身の写真は消してあります。</div>' : j.c.some(function (c) { return c.lk; }) ? '<button class="pill" id="csend" style="max-width:320px;margin:0 0 14px">案件を終える（全身の写真を消す）</button>' : '') + (D.staff ? '<button class="delc" id="csd">この案件を消す</button>' : '') + '</div>';
   csOpen(h, 'j' + j.id); document.body.classList.remove('dock');
   var again = function () { var y = window.scrollY; castJob(j); window.scrollTo(0, y); };
@@ -1520,7 +1656,7 @@ function csOfferHtml(j, c, p) {
   if (c.re === 'no') return '<div class="cs-in" style="margin:10px 0 0">今回は見送るとお返事がありました（' + csDay(c.rt) + '）' + (c.od ? '：' + esc(c.od) : '') + '</div>';
   if (j.end || c.s === 3 || !p.appr || !csCan(p)) return '';
   if (p.j === 1) return '<div class="cs-w" style="margin:10px 0 0">事務所に入っている人です。ご依頼は、本人ではなく事務所に連絡してください。\n事務所のメール：' + esc(p.agm || '未記入') + '\n事務所の電話：' + esc(p.agt || '未記入') + (c.ml ? '\n' + csDay(c.ml) + 'に、事務所へメールで聞きました。お返事が来たら「OK」か「見送り」を押してください。' : '') + '</div>';
-  return '<button class="pill" data-of style="margin-top:10px">' + SV.link + (c.lk ? '案件のリンクをもう一度コピー' : '案件のリンクを作ってコピー') + '</button>' + (c.lk ? '<div class="cs-in" style="margin:6px 0 0">' + csDay(c.lk) + 'に' + (c.ml ? 'メールで聞きました' : 'リンクを作りました') + '。お返事を待っています。</div>' : '');
+  return '<button class="pill" data-of style="margin-top:10px">' + SV.link + (c.lk ? '案件のリンクをもう一度コピー' : '案件のリンクを作ってコピー') + '</button>' + (c.lk ? '<div class="cs-in" style="margin:6px 0 0">' + (c.ml ? '' : csDay(c.lk) + 'にリンクを作りました。') + 'お返事を待っています。</div>' : '');
 }
 function csOfferBind(el, j, c) {
   var f = el.querySelector('[data-full]'); if (f) f.onclick = function () { var L = [CS_IMG[c.body.f]].filter(Boolean); if (L.length) return lightbox(L, 0); csRun('csPhotos', [c.body.f]).then(function (r) { Object.keys(r).forEach(function (k) { CS_IMG[k] = r[k]; }); if (CS_IMG[c.body.f]) lightbox([CS_IMG[c.body.f]], 0); }).catch(alertBox); };
@@ -1531,7 +1667,7 @@ function csOfferBind(el, j, c) {
     CS_Q.then(function () { return csRun('csOffer', j.id, c.p); }).then(function (r) {
       var y = window.scrollY; csPut('jobs', r.j); if (!OPEN || OPEN.cast !== 'j' + j.id) return; castJob(r.j); window.scrollTo(0, y);
       var p = csP(c.p), t = p.n + 'さん、MOTIFの' + (D.name || '') + 'です。\n案件のお声がけです。ログインして、内容を見てください。\n' + r.url;
-      sheet('<h3>案件のリンクができました</h3><div class="cs-bx"><p style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(t) + '</p></div><button class="primary" id="ofc">文面をコピー</button><div class="cs-in" style="margin-top:12px">' + esc(p.n) + 'さん本人がログインしたときだけ開きます。連絡先：' + esc(p.mail || '') + '</div>');
+      sheet('<h3>案件のリンクができました</h3><div class="cs-w" style="margin:0 0 10px">メールは送っていません。文面をコピーして、自分で送ってください。</div><div class="cs-bx"><p style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(t) + '</p></div><button class="primary" id="ofc">文面をコピー</button><div class="cs-in" style="margin-top:12px">' + esc(p.n) + 'さん本人がログインしたときだけ開きます。連絡先：' + esc(p.mail || '') + '</div>');
       $('ofc').onclick = function () { csCopy(t, $('ofc')); };
     }).catch(function (e) { alertBox(e); castJob(j); });
   };
@@ -2427,7 +2563,7 @@ function account() {
       r.readAsDataURL(fs[0]);
     });
   };
-  if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
+  if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); signOut(); };
 }
 /* 招待メールを送ったあと：名刺 → MOTIF がつながるアニメーション */
 function connected(name, kind, email) {
@@ -2877,27 +3013,33 @@ function paint(h) {
   $('root').innerHTML = side ? sideHtml(D, NAV) + '<main class="mn">' + h + '</main>' : h; bindSide(); opReady();
   window.scrollTo(0, 0);
   copyBind();
-  if ($('lo')) $('lo').onclick = function () { run(FN.logout, ls(TOK)).catch(function () {}); ls(TOK, ''); ls('motif_me', ''); loginView(1); };
+  if ($('lo')) $('lo').onclick = function () { signOut(); };
 }
 
 /* 速く開く：前回の画面をすぐ出して、裏で最新に入れ替える（変わっていなければ何もしない） */
+/* 人が変わるとき：前の人の鍵、名刺、Casting の中身がメモリに残らないように、ページごと開き直す */
+function forget() { ls(TOK, ''); ls('motif_me', ''); ls('motif_dock', ''); try { sessionStorage.removeItem('mx_k'); } catch (e) {} B.k = ''; }
+function signOut() {
+  var t = ls(TOK), end = 0, go = function () { if (end) return; end = 1; location.replace(location.pathname); };
+  forget(); $('root').innerHTML = ''; run(FN.logout, t).then(go, go); setTimeout(go, 4000);
+}
 function meKey() { return B.as ? '' : (B.admin ? 'owner' : ls(TOK)); }
 function load() {
   var key = meKey(), shown = '';
-  if (key) { try { var c = JSON.parse(ls('motif_me') || 'null'); if (c && c.key === key && c.d) { if (c.d.k) B.k = c.d.k; shown = JSON.stringify(c.d); home(c.d); } } catch (e) {} }
-  run(FN.me, B.as ? '' : ls(TOK), B.as, B.k).then(function (d) {
+  if (key) { try { var c = JSON.parse(ls('motif_me') || 'null'); if (c && c.v === 2 && c.key === key && c.d) { if (c.d.k) B.k = c.d.k; shown = JSON.stringify(c.d); home(c.d); } } catch (e) {} }
+  run(FN.me, B.as ? '' : ls(TOK), B.as, B.as || B.admin ? B.k : '').then(function (d) {
     if (d && d.kind === 'model') { ls('motif_me', ''); location.replace('/invite/' + (/^#offer-[\w-]+$/.test(location.hash) ? location.hash : '#my')); return; }   // 登録した本人は、自分のページへ
     if (d && d.model && !B.as && /^#(my|offer-[\w-]+)$/.test(location.hash)) { location.replace('/invite/' + location.hash); return; }
-    if (d && d.k && !B.as) B.k = d.k;
+    if (!B.as && !B.admin) B.k = d && d.k || ''; else if (d && d.k && !B.as) B.k = d.k;
     var s = JSON.stringify(d);
-    if (key) ls('motif_me', JSON.stringify({ key: key, d: d }));
+    if (key) ls('motif_me', JSON.stringify({ v: 2, key: key, d: d }));
     // 見た目に関わるところが同じなら描き直さない（ホームがガタつかないように）。中身だけ最新にする
     var vis = function (x) { try { x = typeof x === 'string' ? JSON.parse(x) : x; return JSON.stringify([x.kind, x.name, !!x.photo, x.driveUrl, x.slackUrl, (x.tools || []).map(function (t) { return t.name + t.url; }), x.owner, x.preview, x.cast, x.castWait, x.can, x.castCan, x.fresh, dqN(x), x.mayDel, x.model]); } catch (e) { return ''; } };
     if (!shown || !OPEN && vis(s) !== vis(shown)) home(d); else { pvFix(d); ncSetup(d); D = d; }
     if (!load.routed) { load.routed = 1; if (D.fresh) return; if (location.hash === '#cases' && tmMay('case')) casesView(); else if (location.hash === '#cast' && D.cast) castView(); else if (location.hash === '#cards' && NC.k) cardsView(); else if (location.hash === '#add') jobs(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
   }).catch(function (e) {
     if (B.as || B.admin) { $('root').innerHTML = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><p>' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</p></div>'; return; }
-    ls(TOK, ''); ls('motif_me', ''); loginView(1);
+    forget(); loginView(1);
   });
 }
 if (B.as || B.admin || ls(TOK)) load(); else loginView(1);
