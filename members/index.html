@@ -216,7 +216,7 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .art .fr img.on{opacity:1}
 .art .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:12px 2px 0;font-size:11px;color:var(--sub);opacity:.85;line-height:1.5}
 .art .cap b{display:block;color:var(--sub);font-weight:500;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.art .cap span{min-width:0}.art .cap em{font-style:normal;flex:none;font-size:10.5px;white-space:nowrap}
+.art-m{align-self:flex-start;margin:2px 2px 8px;padding:6px 0;min-height:32px;border:0;background:none;font:inherit;font-size:11px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ph,.th{position:relative}.fr-b{position:absolute;left:8px;bottom:8px;z-index:2;padding:3px 8px;border-radius:99px;background:#1f7a45;color:#fff;font-size:10.5px;font-weight:600;line-height:1.4;white-space:nowrap}.fr-n{margin:8px 2px 0;font-size:12px;line-height:1.6;color:var(--sub)}#cbk,#cvk{margin-right:8px}.fr-o{margin:8px 0 0}.art .cap span{min-width:0}.art .cap em{font-style:normal;flex:none;font-size:10.5px;white-space:nowrap}
 body.dock .wrap{padding-bottom:150px}
 body.dock .foot{display:none}
 body.dock .home{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;margin:0!important;padding:12px 6px 10px;gap:4px;grid-template-columns:repeat(var(--n,5),1fr);align-items:end;border-radius:30px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.12)}
@@ -789,7 +789,10 @@ function pickHas(u) { return (CASES || []).some(function (x) { return (x.links |
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
 /* ---------- ホームの絵：縦に送ると、次の絵が出る。どの絵も＋で Case Book の「アート」に入る ---------- */
 var ARTS = [], ARTI = 0, ARTW = 0, ARTX = 0;   // 出した絵、いま見ている番号、読み込み中、続けて重なった回数
-function artGet() { return run('ptArt', tok(), B.as, B.k); }
+/* この端末で見た絵を600点まで覚えて、サーバーに伝える（同じ絵を出さないため）。artHash は art.gs の arHash_ と同じ計算 */
+function artHash(u) { u = String(u || ''); for (var h = 5381, i = 0; i < u.length; i++) h = (h * 33 ^ u.charCodeAt(i)) >>> 0; return h.toString(36); }
+function artSeen() { try { var a = JSON.parse(ls('motif_seen') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function artGet() { return run('ptArt', tok(), B.as, B.k, artSeen()).then(function (a) { if (a && a.url) { var h = artHash(a.url); ls('motif_seen', JSON.stringify(artSeen().filter(function (x) { return x !== h; }).concat(h).slice(-600))); } return a; }); }
 function showArt() {
   var box = $('arts');
   box.onscroll = function () { if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artMore(); };
@@ -813,9 +816,10 @@ function artMore() {
 }
 function artPut(a) {
   var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
-  el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>';
+  el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + (a.ed ? '<button type="button" class="art-m">models.com のエディトリアル一覧 ↗</button>' : '');
+  if (a.ed) el.querySelector('.art-m').onclick = function (e) { e.preventDefault(); e.stopPropagation(); window.open('https://models.com/db/editorial/', '_blank', 'noopener'); };
   im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); };
-  im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); } };
+  im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); return; } var i = ARTS.indexOf(a); if (i > ARTI && el.parentNode) { ARTS.splice(i, 1); el.remove(); artMore(); } };   // 写真を読めない絵は、見る前に外す
   im.src = a.img; el.querySelector('.fr').appendChild(im); $('arts').appendChild(el);
   var n = document.createElement('button'); n.type = 'button'; n.className = 'pk-a art-n'; n.title = '次の絵'; n.setAttribute('aria-label', '次の絵'); n.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
   n.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var x = el.nextElementSibling; if (x) $('arts').scrollTo({ top: x.offsetTop - $('arts').firstElementChild.offsetTop, behavior: 'smooth' }); else artMore(); };
@@ -934,17 +938,19 @@ function prefetchCases() {
 }
 function casesView() {
   OPEN = { cases: 1 }; NAV = 'cases';
-  var TAG = '', KD = ls('motif_cbkind'), kd = function (x) { return !KD || (KD === 'art') === !!x.art; };
+  var TAG = '', KD = ls('motif_cbkind'), FR = '', kd = function (x) { return (!KD || (KD === 'art') === !!x.art) && (!FR || (FR === '1') === !!x.free); };
   var VIEW = ls('motif_cbview') || 'grid';
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Case Book</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
-    '<div class="cbk" id="cbk"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
+    '<div class="cbk" id="cbk"></div><div class="cbk fr-o" id="cbf"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
   $('bk').onclick = function () { home(D); };
   var chips = function () {
     var n = { '': 0, 'case': 0, art: 0 }; (CASES || []).forEach(function (x) { n['']++; n[x.art ? 'art' : 'case']++; });
     $('cbk').innerHTML = [['', 'すべて'], ['case', '事例'], ['art', 'アート']].map(function (k) { return '<button data-kd="' + k[0] + '" aria-pressed="' + (k[0] === KD) + '"' + (k[0] === KD ? ' class="on"' : '') + '>' + k[1] + '<i>' + n[k[0]] + '</i></button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) { b.onclick = function () { KD = b.dataset.kd; TAG = ''; ls('motif_cbkind', KD); chips(); draw(); }; });
+    $('cbf').innerHTML = [['', '写真すべて'], ['1', '著作権切れ'], ['0', '参考用']].map(function (k) { return '<button data-fr="' + k[0] + '" aria-pressed="' + (k[0] === FR) + '"' + (k[0] === FR ? ' class="on"' : '') + '>' + k[1] + '</button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fr]'), function (b) { b.onclick = function () { FR = b.dataset.fr; TAG = ''; chips(); draw(); }; });
     var cnt = {}; (CASES || []).filter(kd).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 12);
     $('chips').hidden = !top.length;
@@ -960,14 +966,14 @@ function casesView() {
     if (VIEW === 'list' && L.length) {
       $('cl').innerHTML = '<div class="rows">' + L.map(function (x) {
         return '<div class="row" data-c="' + esc(x.id) + '"><span class="th">' + cbImg(x) + '</span>' +
-          '<span class="tx"><i>' + esc([gen(x), x.date].filter(Boolean).join('・')) + '</i><b>' + esc(x.title) + '</b><small>' + esc(x.summary || '概要は毎朝自動で入ります') + '</small></span>' + goMark('in') + '</div>';
+          '<span class="tx"><i>' + esc([gen(x), x.date, x.free ? '著作権切れ' : '参考用'].filter(Boolean).join('・')) + '</i><b>' + esc(x.title) + '</b><small>' + esc(x.summary || '概要は毎朝自動で入ります') + '</small></span>' + goMark('in') + '</div>';
       }).join('') + '</div>';
       Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
       return;
     }
     $('cl').innerHTML = L.length ? '<div class="grid">' + L.map(function (x) {
       var g = (x.genre || '').split(/[｜|]/); g = (g[1] || g[0] || '').trim();
-      return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + '</div>' +
+      return '<div class="card" data-c="' + esc(x.id) + '"><div class="ph">' + cbImg(x) + (x.free ? '<span class="fr-b">著作権切れ</span>' : '') + '</div>' +
         '<div class="gn">' + esc(g || x.date || '') + '</div><div class="tt">' + esc(x.title) + '</div></div>';
     }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : KD === 'art' ? 'ホームの絵の＋で、ここに入ります。' : 'Add から、リンク・画像・PDFを入れられます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
@@ -976,6 +982,7 @@ function casesView() {
   if (CASES) { chips(); draw(); }
   run('ptCases', tok(), B.as, B.k).then(function (l) { CASES = l; if (OPEN && OPEN.cases) { chips(); draw(); } }).catch(function (e) { $('cl').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
 }
+function frNote(x) { return x.free ? '著作権が切れた作品です。公開するものや納品物に使う前に、作品のページでもう一度確かめてください。' : '著作権があるか、まだ確かめられていない写真です。公開するものや納品物には使わないでください。人に見せるときは出典を付け、できるだけ元のページのリンクを送ってください。'; }
 function caseView(x) {
   if (!x) return; document.body.classList.remove('dock');
   OPEN = { caseId: x.id }; NAV = 'cases';
@@ -987,6 +994,7 @@ function caseView(x) {
   h += '<div class="acts">' + (x.file ? '<button class="pill pri" id="fo">' + SV.up + 'ファイルを開く</button>' : links.length ? '<a class="pill pri" href="' + esc(links[0]) + '" target="_blank" rel="noopener">記事を開く' + SV.ext + '</a>' : '') +
     '<button class="pill" id="addshot">' + SV.cam + '<span>スクショを足す</span></button></div>';
   if (!B.as) h += '<div class="cbk" id="cvk" style="margin-top:14px"><button data-ck="0"' + (x.art ? '' : ' class="on"') + '>事例</button><button data-ck="1"' + (x.art ? ' class="on"' : '') + '>アート</button></div>';
+  h += '<div class="cbk" id="cvf" style="margin-top:10px">' + [[1, '著作権切れ'], [0, '参考用']].map(function (k) { return '<button data-cf="' + k[0] + '"' + (!!x.free === !!k[0] ? ' class="on"' : '') + (D.staff && !B.as ? '' : ' disabled') + '>' + k[1] + '</button>'; }).join('') + '</div><p class="fr-n" id="cvn">' + frNote(x) + '</p>';
   if (links.length > 1) h += '<div class="cv-m" style="margin-top:8px">' + links.slice(1).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>'; }).join('') + '</div>';
   h += blk('事例概要', x.summary) + blk('提案で使えるストーリー', x.story, true) + blk('補足情報', x.note);
   if (!x.summary) h += '<div class="empty" style="text-align:center">概要とストーリーは、毎朝自動で入ります。</div>';
@@ -1014,6 +1022,11 @@ function caseView(x) {
   Array.prototype.forEach.call(document.querySelectorAll('[data-ck]'), function (b) { b.onclick = function () {
     var v = +b.dataset.ck, set = function (on) { x.art = on; Array.prototype.forEach.call(document.querySelectorAll('[data-ck]'), function (c) { c.className = +c.dataset.ck === on ? 'on' : ''; }); }, was = x.art ? 1 : 0; if (v === was) return;
     set(v); run('ptCaseKind', tok(), B.as, B.k, x.id, v).then(function (l) { CASES = l; }).catch(function (e) { set(was); alertBox(e); });
+  }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cf]'), function (b) { b.onclick = function () {
+    var v = +b.dataset.cf, was = x.free ? 1 : 0, set = function (on) { x.free = on; $('cvn') && ($('cvn').textContent = frNote(x)); Array.prototype.forEach.call(document.querySelectorAll('[data-cf]'), function (c) { c.className = +c.dataset.cf === on ? 'on' : ''; c.textContent = +c.dataset.cf ? '著作権切れ' : '参考用'; }); }; if (v === was) return;
+    var go = function () { set(v); run('ptCaseFree', tok(), B.as, B.k, x.id, v).then(function (l) { CASES = l; }).catch(function (e) { set(was); alertBox(e); }); };
+    if (v) twice(b, 'cf' + x.id, 'もう一度押すと「著作権切れ」に', go); else go();
   }; });
   if ($('delc')) $('delc').onclick = function () { swConfirm(x.title, function () { run('ptLinkDel', tok(), B.as, B.k, x.id).then(function (l) { CASES = l; D.delAsk = (D.delAsk || []).filter(function (y) { return y.k !== 'case' || y.id !== x.id; }); casesView(); }).catch(alertBox); }, function () {}); };
   bindZoom();
