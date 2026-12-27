@@ -479,7 +479,24 @@ body.dock .home[style*="--n:4"] .app .ic{width:58px;height:58px;border-radius:16
 .pm-dq{margin-bottom:14px}.pm-dq .it{cursor:pointer}
 .sd-it .cs-dot{position:static;margin-left:auto}
 @media (max-width:460px){body.dock .home[style*="--n:7"]{padding-left:4px;padding-right:4px}body.dock .home[style*="--n:7"] .app .ic{width:40px;height:40px;border-radius:11px}body.dock .home[style*="--n:7"] .app .ic svg{width:22px;height:22px}body.dock .home[style*="--n:7"] .app b{font-size:9.5px;letter-spacing:-.05em;white-space:nowrap}}
-.sheet .dn{padding:44px 0 56px}.sheet .dn b{font-size:22px;margin-top:10px}.sheet .dn small{margin-top:6px}</style></head><body>
+.sheet .dn{padding:44px 0 56px}.sheet .dn b{font-size:22px;margin-top:10px}.sheet .dn small{margin-top:6px}/* 右下の O。下の帯はやめて、押したときだけ面を出す */
+.ofab{display:none}
+body.dock .ofab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;padding:0;background:#2f54eb;box-shadow:0 10px 26px rgba(47,84,235,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9;touch-action:manipulation}
+body.dock .ofab>i:first-child{width:33px;height:33px;background:url(data:image/png;base64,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) center/contain no-repeat}
+body.dock .ofab .cs-dot{position:absolute;right:-3px;top:-3px}
+body.dock .home#opan{display:none;left:auto;right:14px;transform:none;width:min(320px,calc(100% - 28px));bottom:calc(90px + env(safe-area-inset-bottom));max-height:calc(100vh - 130px);max-height:calc(100svh - 130px);overflow-y:auto;overscroll-behavior:contain;grid-template-columns:repeat(3,1fr);gap:14px 4px;padding:14px 10px;border-radius:24px;background:rgba(255,255,255,.97);box-shadow:0 14px 40px rgba(0,0,0,.22);z-index:9;align-content:start}
+body.dark.dock .home#opan{background:rgba(30,30,32,.97)}
+body.dock .home#opan.open{display:grid}
+body.dock .home#opan,body.dock .home#opan .app{touch-action:pan-y}body.dock .home#opan.edit,body.dock .home#opan.edit .app{touch-action:none}
+.oadd{grid-column:1/-1;display:grid;gap:6px}.oadd:empty{display:none}
+.oh{margin:0 6px;font-size:11.5px;color:var(--sub)}
+.oit{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:7px 12px;border:0;border-radius:13px;background:rgba(127,127,127,.09);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.oit span{flex:none;width:26px;height:26px;border-radius:50%;background:#2f54eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:400;line-height:1}
+body.dock .wrap{padding-bottom:104px}
+html.homev body.dock .wrap{padding-bottom:0}
+@media (max-width:1023px){body.dock .arts{height:clamp(262px,calc(100svh - 196px - env(safe-area-inset-bottom)),702px)}}
+@media (min-width:1024px){body.side.dock .ofab,body.side.dock .home#opan{display:none!important}}
+</style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
 /* 左にスライド → 赤いゴミ箱 → 「削除しますか？」 */
@@ -652,22 +669,39 @@ function dockItems(d, client) {
 function dockHtml(d, active) { return dockBox(dockItems(d, false), 0, active === 'cast'); }
 /* 5つ以上あるときは、よく使う3つと「その他」だけを出す。押すと、残りが上の段に出る */
 function dockBox(A, top, plus) {
-  var n = A.length, m = n > 4, my = dkOrd();
+  var my = dkOrd();
   DKE = null;
-  if (m || my.length) {
-    var rank = my.length ? function (x) { var i = my.indexOf(dkKey(x)); return i < 0 ? 99 : i; } : function (x) { return /id="cases"/.test(x) ? 0 : /id="cast"/.test(x) ? 1 : /id="plusapp"/.test(x) ? 2 : /id="mcard"|<b>Name Card/.test(x) ? 3 : 4; };
-    A = A.map(function (x, i) { return [rank(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
-  }
-  if (m && plus) { var pi = -1; A.forEach(function (x, i) { if (/id="plusapp"/.test(x)) pi = i; }); if (pi > 3) A.splice(2, 0, A.splice(pi, 1)[0]); }
-  if (m) {
-    var dot = A.slice(4).map(function (x) { return (x.match(/<i class="cs-dot[\s\S]*?<\/i>/) || [''])[0]; }).join('');
-    A = ['<div class="dk-h" id="dkm" role="button" tabindex="0" aria-expanded="false" aria-controls="dkx" aria-label="ほかのアプリを出す"><span class="ic">' + dot + '</span><b>完了</b></div>', '<div class="dk-x" id="dkx" hidden>' + A.slice(4).join('') + '</div>'].concat(A.slice(0, 4));
-  }
-  return '<div class="home" style="margin-top:' + top + 'px;--n:' + (m ? 4 : n) + '"' + (n ? '' : ' hidden') + '>' + A.join('') + '</div>';
+  A = A.filter(function (x) { return !/id="plusapp"/.test(x); });   // 追加は、面の上の段に出す
+  var rank = my.length ? function (x) { var i = my.indexOf(dkKey(x)); return i < 0 ? 99 : i; } : function (x) { return /id="cases"/.test(x) ? 0 : /id="cast"/.test(x) ? 1 : /id="mcard"|<b>Name Card/.test(x) ? 2 : 3; };
+  A = A.map(function (x, i) { return [rank(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+  var dot = (A.join('').match(/<i class="cs-dot[\s\S]*?<\/i>/) || [''])[0], add = !B.as && tmAdd(D);
+  if (!A.length && !add) return '<div class="home" hidden></div>';
+  setTimeout(dockDot, 0);
+  return '<button class="ofab" id="ofab" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="opan"><i></i>' + dot + '</button><div class="home" id="opan" style="margin-top:' + top + 'px"><div class="oadd" id="oadd"></div>' + A.join('') + '</div>';
 }
-function dockDot() { var m = $('dkm'), o = m && m.querySelector('.cs-dot'), x = m && $('dkx').querySelector('.cs-dot'); if (o) o.remove(); if (x) m.querySelector('.ic').appendChild(x.cloneNode(true)); }   // 数が変わったとき、「その他」の印も直す
-function dockMore(on) { var x = $('dkx'), m = $('dkm'); if (!x || !m || x.hidden === !on) return; x.hidden = !on; m.setAttribute('aria-expanded', String(!!on)); m.setAttribute('aria-label', on ? 'ほかのアプリを閉じる' : 'ほかのアプリを出す'); }
-document.addEventListener('click', function (e) { if ($('dkx') && !$('dkx').hidden && !(e.target.closest && e.target.closest('#dkm'))) dockMore(false); });
+function dockDot() { var f = $('ofab'), h = $('opan'); if (!f || !h) return; var o = f.querySelector('.cs-dot'), x = h.querySelector('.app .cs-dot'); if (o) o.remove(); if (x) f.appendChild(x.cloneNode(true)); }   // 件数の印は、O にも出す
+function dockMore() {}
+/* 右下の O：押すと、このページで追加できるものと、アプリが出る */
+function oOpen(on) {
+  var f = $('ofab'), h = $('opan'); if (!f || !h) return;
+  if (!on && DKE) dkEnd();
+  if (on) {
+    var J = jobList(), box = $('oadd');
+    box.innerHTML = !B.as && tmAdd(D) && J.L.length ? '<p class="oh">このページで追加</p>' + J.L.map(function (k) { return '<button type="button" class="oit" data-oj="' + k + '"><span>＋</span>' + esc(J.X[k][2]) + '</button>'; }).join('') + '<p class="oh">アプリ</p>' : '';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-oj]'), function (b) { b.onclick = function () { oOpen(false); J.X[b.dataset.oj][5](); }; });
+  }
+  h.classList.toggle('open', !!on); f.setAttribute('aria-expanded', String(!!on)); f.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニュー');
+  if (on) h.scrollTop = 0;
+}
+document.addEventListener('click', function (e) {
+  var h = $('opan'); if (!h || !e.target.closest) return;
+  var open = h.classList.contains('open');
+  if (e.target.closest('#ofab')) { oOpen(!open); return; }
+  if (!open) return;
+  if (!e.target.closest('#opan')) { e.preventDefault(); e.stopPropagation(); oOpen(false); }   // 外を押したら閉じるだけ
+  else if (!DKE && e.target.closest('.app')) setTimeout(function () { oOpen(false); }, 0);
+}, true);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') oOpen(false); });
 /* 下の帯を上へなぞると残りが出て、下へなぞるとしまう。なぞったあとのクリックではアプリを開かない */
 var DKW = null, DKWT = 0;
 document.addEventListener('pointerdown', function (e) { DKWT = 0; DKW = !DKE && $('dkx') && e.isPrimary && e.target.closest && e.target.closest('.dock .home') ? { x: e.clientX, y: e.clientY } : null; });
@@ -889,7 +923,7 @@ function dqMay(k) { return !B.as && (!!D.owner || (D.mayDel || []).indexOf(k) >=
 function dqN(d) { return ((d || D || {}).delAsk || []).length; }
 function dqDot(d, cls) { var n = dqN(d); return n ? '<i class="cs-dot' + (cls || '') + '" aria-label="消去依頼が' + n + '件">' + n + '</i>' : ''; }
 function dqPaint() {   // 数が変わったとき、いま出ているバッジを直す
-  Array.prototype.forEach.call(document.querySelectorAll(pmBoss() ? '.sd [data-nav=ppl],#ppl .ic,#pm-dq' : '.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.id === 'pm-dq' || el.className === 'sd-me' ? ' dq-i' : '')); });
+  Array.prototype.forEach.call(document.querySelectorAll(pmBoss() ? '.sd [data-nav=ppl],#ppl .ic,#pm-dq' : '.sd-me,.av-w'), function (el) { var o = el.querySelector('.cs-dot'); if (o) o.remove(); el.insertAdjacentHTML('beforeend', dqDot(D, el.id === 'pm-dq' || el.className === 'sd-me' ? ' dq-i' : '')); }); dockDot();
   dockDot(); if (!dqN() && $('pm-dq')) $('pm-dq').parentNode.remove();
 }
 function dqView() {
@@ -2306,7 +2340,7 @@ function doneBox(sub, back, head) {
 function closeSheet() { var m = $('mask'), s = $('sheet'); if (m) m.remove(); if (s) s.remove(); }
 function tok() { return B.as ? '' : ls(TOK); }
 /* 追加（Add）。開いているページに合うものだけを出す。1つだけなら、選ばせずにそのまま開く。el：押したボタン（PCでは、そのそばにメニューを出す） */
-function jobs(el) {
+function jobList() {
   var pc = document.body.classList.contains('side') && window.matchMedia('(min-width:1024px)').matches;
   var sec = !OPEN ? 'home' : (OPEN.cards || OPEN.cardId || OPEN.cardAdm) ? 'mcard' : (OPEN.cases || OPEN.caseId) ? 'cases' : OPEN.cast ? 'cast' : OPEN.admin ? 'admin' : 'home';
   var st = D.staff, nc = NC.k && tmMay('nc'), cb = tmMay('case'), all = D.cast === 'all';
@@ -2325,6 +2359,10 @@ function jobs(el) {
   // スマホのホームは、名刺を撮るなどをすぐ始められるように、全部を出す
   var L = { mcard: ['card', 'nc', 'imp'], cases: ['cl', 'cf'], cast: ['cinv', 'cjob'], admin: ['inv'], home: pc ? ['pj', 'inv'] : ['card', 'nc', 'imp', 'cinv', 'cs', 'pj', 'inv'] }[sec].filter(function (k) { return X[k][0]; });
   if (!L.length) L = ['card', 'nc', 'cinv', 'cs'].filter(function (k) { return X[k][0]; });
+  return { L: L, X: X, pc: pc };
+}
+function jobs(el) {
+  var J = jobList(), L = J.L, X = J.X, pc = J.pc;
   if (!L.length) return;
   if (L.length === 1) return X[L[0]][5]();
   if (pc && el) return addMenu(el, L.map(function (k) { return X[k]; }));
@@ -3112,6 +3150,8 @@ function joinView(d) {
 function pmExtra() {
   var V = (D.viewAs || []).map(function (v) { return [v.label, v.url]; }), r = PEOPLE, it = function (tag, at, ic, t, s, go) { return '<' + tag + ' class="it" ' + at + '><span class="ic f">' + ic + '</span><span class="tx"><b>' + esc(t) + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + goMark(go) + '</' + tag + '>'; };
   if (r) [['チームの画面の見本', '__sample'], ['クライアントの画面の見本', '__sample_client']].forEach(function (x) { if (!V.some(function (v) { return new RegExp('[?&]as=' + x[1] + '(&|$)').test(v[1]); })) V.push([x[0], r.link + '&k=' + B.k + '&as=' + x[1]]); });
+  var mv = V.filter(function (v) { return /^(社員|チーム)の画面/.test(v[0]); });   // 社員とチームは分けない。実在の社員の画面があれば、それを出す
+  if (mv.length) V = [['メンバーの画面', (mv.filter(function (v) { return /^社員/.test(v[0]); })[0] || mv[0])[1]]].concat(V.filter(function (v) { return mv.indexOf(v) < 0; }));
   var L = D.adminLinks || {}, ext = ' target="_blank" rel="noopener"';
   return '<div class="sec"><h2>画面の見本</h2><div class="list">' + V.map(function (v) { return it('a', 'href="' + esc(v[1]) + '"' + ext, SV.eye, v[0], '', 'ext'); }).join('') + it('a', 'id="pm-model" href="/invite/?model"', SV.eye, 'モデルの画面', '登録の前から、お声がけまで', 'in') + '</div></div>' +
     '<div class="sec"><h2>設定</h2><div class="list">' + it('div', 'id="pm-slk" role="button" tabindex="0"', IC.chat, 'Slackの連携', D.slackOn ? 'つながっています' : 'まだつながっていません', 'in') +
