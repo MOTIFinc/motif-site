@@ -643,7 +643,7 @@ function dockItems(d, client) {
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client && tmMay('case', d)) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
-  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener"><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
+  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="alertBox(&#39;本人がログインすると、ここから本人のページが開きます。&#39;);return false"' : '') + '><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
   if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
@@ -732,7 +732,7 @@ function sideHtml(d, active) {
   var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
   var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + (tmMay('case', d) ? it('cases', 'Case Book', ico.cases) : '') + (d.cast ? it('cast', 'Casting', IC.cast, csDot(d)) : '');
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
-  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener">' + IC.cast + '<span>Model Account</span></a>';
+  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="alertBox(&#39;本人がログインすると、ここから本人のページが開きます。&#39;);return false"' : '') + '>' + IC.cast + '<span>Model Account</span></a>';
   if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
@@ -1220,10 +1220,108 @@ function castView(tab) {
   csOpen(h + dockHtml(D, 'cast'), tab); document.body.classList.add('dock'); bindDock(); markDock('cast');
   $('bk').onclick = function () { home(D); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { castView(b.dataset.tab); }; });
-  var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); };
+  var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) { (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); if (tab === 'people' && mk) { csTalent(); csAgLink(); csHow(); } } };
   if (CS) draw();
   CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; if (boss || D.cast === 'call') D.castWait = r.wait.length; if (!same) draw(); })
     .catch(function (e) { if (!CS && OPEN && OPEN.cast === tab && $('csb')) $('csb').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; });
+}
+/* モデル事務所リスト：モデル一覧の最後の入り口から開く */
+var AG = null;
+function csAgLink() {
+  if (!$('csb') || $('agopen')) return;
+  $('csb').insertAdjacentHTML('beforeend', '<button class="pill" id="agopen" style="display:block;width:100%;max-width:560px;margin:28px 0 0;text-align:left;padding:0 18px">モデル事務所リスト　›</button>');
+  $('agopen').onclick = function () { csAgOpen(); };
+}
+function csAgOpen(edit) {
+  var show = function () {
+    sheet('<h3>モデル事務所リスト</h3>' + (AG.length ? AG.slice().sort(function (a, b) { return a.n.localeCompare(b.n, 'ja'); }).map(function (x) {
+      return '<div style="display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.2)"><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0;color:inherit"><b>' + esc(x.n) + ' ↗</b>' + (x.memo ? '<div style="color:var(--sub);font-size:12.5px">' + esc(x.memo) + '</div>' : '') + '</a><button class="act" data-age="' + esc(x.id) + '" style="flex:0 0 auto">直す</button></div>';
+    }).join('') : '<p style="color:var(--sub)">まだ入っていません。</p>') + '<button class="pill" id="agadd" style="display:block;width:100%;margin-top:18px">事務所を足す</button><div id="msg" role="alert"></div>');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-age]'), function (b) { b.onclick = function () { form(AG.filter(function (x) { return x.id === b.dataset.age; })[0]); }; });
+    $('agadd').onclick = function () { form(); };
+  };
+  var form = function (p) {
+    var x = p || {};
+    sheet('<h3>' + (p ? '事務所を直す' : '事務所を足す') + '</h3>' + csF('n', '事務所の名前', x.n) + csF('url', 'リンク', x.url, 'https://') + csF('memo', 'メモ（任意）', x.memo, '例：12月に声をかけた') +
+      '<button class="primary" id="go">保存する</button><div id="msg" role="alert"></div>' + (p && D.cast === 'all' ? '<button class="act" id="agdel" style="color:#e5484d;display:block;margin:12px auto 0">一覧から消す</button>' : ''));
+    $('go').onclick = function () {
+      csBusy(true, '保存しています');
+      csRun('apAgSave', { id: x.id || '', n: csV('n'), url: csV('url'), memo: csV('memo') }).then(function (r) { AG = r; show(); }).catch(function (e) { csBusy(false, csErr(e)); });
+    };
+    if ($('agdel')) $('agdel').onclick = function () {
+      if (this.dataset.sure !== '1') { this.dataset.sure = '1'; this.textContent = 'もう一度押すと消します'; return; }
+      csRun('apAgDel', x.id).then(function (r) { AG = r; show(); }).catch(function (e) { $('msg').textContent = csErr(e); });
+    };
+  };
+  csRun('apAgList').then(function (r) { AG = r; show(); }).catch(alertBox);
+}
+/* 事務所に所属している人：一般の登録者の下に、枠と「事務所」の札で分けて並べる */
+var TL = null;
+function csTalent() {
+  if (!$('csb') || $('tlbox')) return;
+  $('csb').insertAdjacentHTML('beforeend', '<section id="tlbox" style="margin-top:36px;border:2px solid var(--ink);border-radius:18px;padding:16px"><b>事務所に所属している人</b><div style="color:var(--sub);font-size:12.5px;margin:4px 0 14px">ご依頼は事務所にします。社内だけで見る一覧です。</div><div id="tlg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"></div><button class="pill pri" id="tladd" style="display:block;width:100%;max-width:320px;margin-top:14px">事務所の人を追加</button></section>');
+  $('tladd').onclick = function () { csTlForm(); };
+  if (TL) csTlDraw();
+  csRun('apTlList').then(function (r) { TL = r; csTlDraw(); }).catch(function (e) { if ($('tlg')) $('tlg').textContent = csErr(e); });
+}
+function csTlDraw() {
+  var g = $('tlg'); if (!g) return;
+  g.innerHTML = TL.map(function (x) {
+    return '<button data-tl="' + esc(x.id) + '" style="text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit"><span style="display:block;position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:rgba(128,128,128,.18)">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '') + '<span style="position:absolute;left:8px;top:8px;background:#000;color:#fff;font-size:11px;padding:3px 8px;border-radius:99px">事務所</span></span><b style="display:block;margin-top:6px">' + esc(x.n) + '</b><small style="color:var(--sub)">' + esc([x.ag, x.ht ? x.ht + 'cm' : ''].filter(Boolean).join('・')) + '</small></button>';
+  }).join('');
+  Array.prototype.forEach.call(g.querySelectorAll('[data-tl]'), function (b) { b.onclick = function () { csTlForm(TL.filter(function (x) { return x.id === b.dataset.tl; })[0]); }; });
+}
+/* 写真は小さくしてから持つ（幅360まで） */
+function csTlShrink(src) {
+  return new Promise(function (ok) {
+    var i = new Image(); i.onload = function () {
+      var w = Math.min(360, i.width), c = document.createElement('canvas'), q = .8, d; c.width = w; c.height = Math.round(i.height * w / i.width);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+      do { d = c.toDataURL('image/jpeg', q); q -= .15; } while (d.length >= 45000 && q > .2);
+      ok(d.length < 45000 ? d : '');
+    }; i.onerror = function () { ok(''); }; i.src = src;
+  });
+}
+function csTlForm(p) {
+  var x = p || {}, img = x.img || '';
+  sheet('<h3>' + (p ? esc(p.n) : '事務所の人を追加') + '</h3>' + csF('url', 'プロフィールのリンク', x.url, 'https://') + '<button class="pill" id="tlread" style="display:block;width:100%;margin:8px 0">リンクから読み取る</button>' +
+    (p && p.url ? '<p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">事務所のページを開く ↗</a></p>' : '') +
+    '<img id="tlimg" alt="" style="width:140px;border-radius:12px;display:none"><label class="cs-l" for="tlfile">写真（読み取れないときは選ぶ）</label><input type="file" accept="image/*" id="tlfile">' +
+    csF('n', '名前', x.n) + csF('ag', '事務所', x.ag) + csF('ht', '身長（cm）', x.ht) + csF('mail', '事務所のメール', x.mail) + csF('tel', '事務所の電話', x.tel) + (x.by ? '<p style="color:var(--sub);font-size:12.5px">本人が仮登録で入れました（紹介：' + esc(x.by) + '）</p>' : '') + csF('memo', 'メモ', x.memo) +
+    '<button class="primary" id="go">保存する</button><div id="msg" role="alert"></div>' + (p && D.cast === 'all' ? '<button class="act" id="tldel" style="color:#e5484d;display:block;margin:12px auto 0">一覧から消す</button>' : ''));
+  var pic = function () { $('tlimg').style.display = img ? 'block' : 'none'; if (img) $('tlimg').src = img; }; pic();
+  $('tlread').onclick = function () {
+    var b = this; b.disabled = true; b.textContent = '読み取っています';
+    var end = function (t) { b.disabled = false; b.textContent = 'リンクから読み取る'; $('msg').textContent = t; };
+    csRun('apTlRead', csV('url')).then(function (r) {
+      if (r.n) $('cf-n').value = r.n; if (r.ag) $('cf-ag').value = r.ag; if (r.ht) $('cf-ht').value = r.ht;
+      return (r.img ? csTlShrink(r.img) : Promise.resolve('')).then(function (d) { if (d) { img = d; pic(); } end(r.read ? '読み取れた分を入れました。違うところは直してください。' : 'このページは読み取れませんでした。手で入れてください。'); });
+    }).catch(function (e) { end(csErr(e)); });
+  };
+  $('tlfile').onchange = function () { var f = this.files[0]; if (!f) return; var u = URL.createObjectURL(f); csTlShrink(u).then(function (d) { URL.revokeObjectURL(u); if (d) { img = d; pic(); } else $('msg').textContent = 'この写真は使えません。'; }); };
+  $('go').onclick = function () {
+    csBusy(true, '保存しています');
+    csRun('apTlSave', { id: x.id || '', url: csV('url'), n: csV('n'), ag: csV('ag'), ht: parseFloat(csV('ht')) || null, memo: csV('memo'), mail: csV('mail'), tel: csV('tel'), img: img }).then(function (r) { TL = r; closeSheet(); csTlDraw(); }).catch(function (e) { csBusy(false, csErr(e)); });
+  };
+  if ($('tldel')) $('tldel').onclick = function () {
+    if (this.dataset.sure !== '1') { this.dataset.sure = '1'; this.textContent = 'もう一度押すと消します'; return; }
+    csRun('apTlDel', x.id).then(function (r) { TL = r; closeSheet(); csTlDraw(); }).catch(function (e) { $('msg').textContent = csErr(e); });
+  };
+}
+/* 登録の方法（2つ）。Casting を開いたときに最初の1回出す。一覧の上の「登録の方法」からも開ける */
+var HOW = false;
+function csHow() {
+  if (!$('csb')) return;
+  if (!$('howopen')) { $('csb').insertAdjacentHTML('beforebegin', '<button class="act" id="howopen" style="display:block;margin:0 0 10px auto">登録の方法</button>'); $('howopen').onclick = csHowOpen; }
+  if (!HOW) { HOW = true; csHowOpen(); }
+}
+function csHowOpen() {
+  var box = function (n, t, p, id, b) { return '<div class="cs-bx"><b>' + n + '　' + t + '</b><p>' + p + '</p><button class="pill pri" id="' + id + '" style="display:block;width:100%">' + b + '</button></div>'; };
+  sheet('<h3>登録の方法は2つです</h3>' +
+    box(1, '事務所に所属していない方', '招待のリンクと合言葉を送ると、本人が仮登録と本登録をします。合言葉は作ってから24時間使えます。', 'how1', '招待のリンクを作る') +
+    box(2, '事務所に所属している方', '同じ招待を送ると、本人は事務所のページのリンクと事務所の連絡先を入れて完了します。こちらでリンクを貼って追加することもできます。ご依頼は事務所にします。', 'how2', 'こちらで追加する'));
+  $('how1').onclick = function () { castInvite(); };
+  $('how2').onclick = function () { csTlForm(); };
 }
 var CS_F = { q: '', sx: -1, cn: -1, mo: -1, v: -1, k: -1, a: '', free: false, again: false, quick: false, star: false };
 function csPeople() {
@@ -1277,7 +1375,7 @@ function castPerson(p, from) {
   var about = (p.day ? '<p class="mp-q">' + esc(p.day) + '</p>' : '') + dl(row('お仕事', work) + (p.self ? row('できること', tags(CS_CN, p.cn), 1) + row('好きなこと', tags(CS_LK, p.lk), 1) + (p.b ? row('生まれた年と月', p.b + '年' + (p.bm ? p.bm + '月' : '（月は未記入）')) : '') : row('どんな人か', CS_KIND[p.k])) +
     row('Instagram', p.sns && (ig && p.sns !== 'なし' ? '<a href="https://www.instagram.com/' + ig[1] + '/" target="_blank" rel="noopener noreferrer">@' + ig[1] + '</a>' : esc(p.sns)) + (typeof p.fo === 'number' ? '<small>フォロワー ' + p.fo.toLocaleString('ja-JP') + '人（' + fd.getFullYear() + '年' + (fd.getMonth() + 1) + '月' + fd.getDate() + '日時点・本人の記入）</small>' : ''), 1)) +
     (p.self && !p.pr ? '<button class="act" id="csfx">身長と、生まれた年と月を直す</button>' : '');
-  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + row('連絡の期限', CS_LEAD[p.l]) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
+  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
   var log = dl((p.h || []).length ? p.h.map(function (x) { return '<div><dt>' + esc(x.d) + '</dt><dd>' + esc(x.t) + '<small>' + esc(x.r + (x.m ? '\n' + x.m : '')) + '</small></dd></div>'; }).join('') : '<div><dt>起用の記録</dt><dd>まだ起用していません</dd></div>') ;
   var memo = dl(row('社内メモ', p.memo) + row('出会ったきっかけ', p.from) + (inn.length ? row('候補の案件', inn.map(function (j) { return '<button class="act" data-jb="' + esc(j.id) + '">' + esc(j.t) + '</button>'; }).join('<br>'), 1) : ''));
   var h = '<div class="wrap mpw"><div class="top"><button class="back" id="bk">' + SV.back + (from ? '案件に戻る' : 'Casting') + '</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="mp"><div class="mp-p">' + csPh(p, true).replace('class="cs-p"', 'class="cs-p mp-b"') +
@@ -1317,7 +1415,7 @@ function castEdit(p, from) {
   var s = sheet('<h3>' + (p ? esc(p.n) + 'さんを編集' : 'モデルを追加') + '</h3><span class="cs-l">写真（最初の1枚が一覧に出ます。8枚まで）</span><div class="cs-pic" id="cpic"></div>' +
     csF('n', '名前（必須・英語で）', x.n, '例：Haru Tanaka') + '<div id="cf-ne" role="alert" style="color:#e5484d;font-size:12.5px;margin:-4px 4px 8px"></div>' + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
     csF('one', 'この人のいいところを一言で', x.one, '例：立っているだけで画が持つ') + csF('day', '普段の仕事と発信', x.day, '何をよく投稿しているか', true) + csF('sns', 'Instagramのアカウント', x.sns, '@') +
-    csS('l', 'いつまでに連絡があれば対応できるか', CS_LEAD.map(function (t, i) { return [i, t]; }).filter(function (y) { return y[0] || x.l === 0; }), x.l) + (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
+    (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
     csF('tel', '電話', x.tel) + csF('mail', 'メール', x.mail) + csF('no', '気をつけること', x.no, '例：平日の昼は難しい') + csF('from', '出会ったきっかけ', x.from) + csF('memo', '社内メモ', x.memo, '', true) +
     '<div class="cs-ck"><label class="cs-t"><input type="checkbox" id="cf-ok"' + (x.ok ? ' checked' : '') + '>クライアントに見せてOK（本人に確認済み）</label></div>' +
     '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
@@ -1333,7 +1431,7 @@ function castEdit(p, from) {
   $('go').onclick = function () {
     if (!csV('n') || csV('n') !== x.n && !csNameOk(csV('n'))) { $('msg').textContent = '名前を、英語（ローマ字）で入れてください。例：Haru Tanaka'; $('msg').style.color = '#e5484d'; $('cf-n').focus(); return; }
     var num = function (k) { var v = csV(k); return v === '' ? null : +v; };
-    var y = { id: x.id || '', at: x.at || 0, n: csV('n'), w: csV('w'), a: csV('a'), k: num('k'), one: csV('one'), day: csV('day'), sns: csV('sns'), l: num('l'), g: [], v: [], tel: csV('tel'), mail: csV('mail'), no: csV('no'), from: csV('from'), memo: csV('memo'), ok: $('cf-ok').checked ? 1 : 0, mute: x.mute ? 1 : 0, st: x.st ? 1 : 0, h: x.h || [] };
+    var y = { id: x.id || '', at: x.at || 0, n: csV('n'), w: csV('w'), a: csV('a'), k: num('k'), one: csV('one'), day: csV('day'), sns: csV('sns'), l: x.l === undefined ? null : x.l, g: [], v: [], tel: csV('tel'), mail: csV('mail'), no: csV('no'), from: csV('from'), memo: csV('memo'), ok: $('cf-ok').checked ? 1 : 0, mute: x.mute ? 1 : 0, st: x.st ? 1 : 0, h: x.h || [] };
     Array.prototype.forEach.call(s.querySelectorAll('[data-g]'), function (c) { if (c.checked) y.g.push(+c.dataset.g); });
     Array.prototype.forEach.call(s.querySelectorAll('[data-v]'), function (c) { if (c.checked) y.v.push(+c.dataset.v); });
     csBusy(true, '保存しています…');
@@ -1450,7 +1548,7 @@ function csFit(j, p) {
   if ((q.sx || []).length && q.sx.indexOf(p.sx) < 0) (p.sx === 0 || p.sx === 1 ? r.out : r.no).push(p.sx === 0 || p.sx === 1 ? '性別' : '性別が未確認');
   if (q.h1 || q.h2) { if (!p.ht) r.no.push('身長が未確認'); else if (q.h1 && p.ht < q.h1 || q.h2 && p.ht > q.h2) r.out.push('身長'); }
   (q.use || []).forEach(function (i) { if ((p.ng || []).indexOf(i) >= 0) r.out.push(CS_OKS[i] + 'のはNG'); });
-  var need = [1, 3, 7, 14, 30][p.l]; if (q.d1 && need && (new Date(q.d1 + 'T00:00:00') - t) / 864e5 < need - 1) r.out.push('連絡は' + CS_LEAD[p.l]);
+
   if (q.pf && csArea(p) === q.pf) r.near += 2;
   (q.k || []).forEach(function (i) { if ((p.v || []).indexOf(i) >= 0) r.near++; });
   (q.md || []).forEach(function (i) { if ((p.mo || []).indexOf(i) >= 0) r.near += 2; });
