@@ -2909,6 +2909,7 @@ function tmHtml(p) {
   if (!TM) return '<div class="sec" id="tmp"><div class="list">' + ML('読み込み中') + '</div></div>';
   var t = tmOf(p.email), st = p.kind === 'staff', can = t ? t.can : st ? [] : ['case'];
   return '<div class="sec" id="tmp"><h2>' + 'できること' + '<em id="tms"></em></h2>' + (t && t.off ? '<div class="notice">' + SV.info + '<span>停止中です。ログインできません。</span></div>' : '') + tmRows(can, st) +
+    '<div class="tm" style="margin-top:10px"><label class="tm-r"><span><b>モデルページを表示</b><small>ホームに「モデルページ」を出します。まだない人には、空のページを作ります</small></span><input type="checkbox" role="switch" data-mp' + (t && t.mp ? ' checked' : '') + '></label></div>' +
     (t && !st && !t.off && !t.j ? '<button class="pill" id="tmre" style="width:100%;margin-top:10px">招待のメールをもう一度送る</button>' : '') + (t && !st ? '<div class="acts" style="margin-top:10px"><button class="pill" id="tmof">' + (t.off ? '使えるように戻す' : '停止する') + '</button><button class="pill" id="tmde" style="color:#e5484d">チームから外す</button></div>' : '') + '</div>';
 }
 function tmPerson(p, el, redraw) {
@@ -2919,6 +2920,10 @@ function tmPerson(p, el, redraw) {
   });
   var go = function (id, key, ask, fn) { if ($(id)) $(id).onclick = function () { var b = $(id), act = function () { b.disabled = true; fn(b).catch(function (e) { alertBox(tmErr(e)); redraw(); }); }; if (ask) twice(b, key + p.email, ask, act); else act(); }; };
   go('tmre', 're', '', function (b) { return tmRun('ptTeamSend', p.email).then(function (r) { if (r.sent) doneBox(((tmOf(p.email) || {}).name || p.name || p.email) + 'さんに招待のメールを送りました', adminView); else { b.disabled = false; b.textContent = '送れませんでした。もう一度送る'; } }); });
+  var mp = box.querySelector('[data-mp]'); if (mp) mp.onchange = function () {
+    var on = mp.checked; mp.disabled = true; say('保存しています…');
+    tmRun('ptTeamSave', { email: p.email, name: p.name, model: on ? 1 : 0 }).then(function () { var x = tmOf(p.email); if (x) x.mp = on ? 1 : 0; mp.disabled = false; say('保存しました'); }).catch(function (e) { alertBox(tmErr(e)); if (box.isConnected) redraw(); });
+  };
   var t = tmOf(p.email) || {};
   go('tmof', 'of', t.off ? '' : 'もう一度押すと止めます', function () { return tmRun('ptTeamOff', p.email, t.off ? 0 : 1).then(function (r) { tmPut(r); if (r.off) p.devices = 0; redraw(); }); });
   go('tmde', 'de', 'もう一度押すと外します', function () { return tmRun('ptTeamDel', p.email).then(function () { TM = TM.filter(function (x) { return x.email !== p.email; }); PM.sel = ''; adminView(); }); });
