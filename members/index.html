@@ -643,7 +643,7 @@ function dockItems(d, client) {
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client && tmMay('case', d)) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
-  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener"><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b>モデルページ</b></a>');
+  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener"><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
   if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
@@ -732,7 +732,7 @@ function sideHtml(d, active) {
   var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
   var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + (tmMay('case', d) ? it('cases', 'Case Book', ico.cases) : '') + (d.cast ? it('cast', 'Casting', IC.cast, csDot(d)) : '');
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
-  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener">' + IC.cast + '<span>モデルページ</span></a>';
+  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener">' + IC.cast + '<span>Model Account</span></a>';
   if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
@@ -2617,7 +2617,7 @@ function account() {
   h += '<div class="list">' +
     '<div class="it" id="a-name"><span class="ic f">' + SV.person + '</span><span class="tx"><b>名前を変える</b><small>' + esc(D.name || '') + '</small></span>' + goMark('in') + '</div>' +
     '<div class="it" id="a-photo"><span class="ic f">' + SV.cam + '</span><span class="tx"><b>写真を変える</b><small>' + (D.photo ? '今の写真を差し替え' : 'Googleの写真が使われます') + '</small></span>' + goMark('in') + '</div>' +
-    (D.model ? '<a class="it" href="/invite/#my"><span class="ic f">' + IC.cast + '</span><span class="tx"><b>自分のモデルページ</b><small>' + (D.model === 2 ? '本登録がまだです' : '写真、プロフィール、届いた案件') + '</small></span>' + goMark('in') + '</a>' : '') +
+    (D.model ? '<a class="it" href="/invite/#my"><span class="ic f">' + IC.cast + '</span><span class="tx"><b>Model Account</b><small>' + (D.model === 2 ? '本登録がまだです' : '写真、プロフィール、届いた案件') + '</small></span>' + goMark('in') + '</a>' : '') +
     '</div>';
   h += '<div class="seg" style="margin-top:12px"><button data-t="light"' + (dark ? '' : ' class="on"') + '>ライト</button><button data-t="dark"' + (dark ? ' class="on"' : '') + '>ダーク</button></div>';
   if (!pmBoss() && dqN()) h += '<div class="list" style="margin-top:12px"><div class="it" id="a-dq"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>';
@@ -2909,7 +2909,7 @@ function tmHtml(p) {
   if (!TM) return '<div class="sec" id="tmp"><div class="list">' + ML('読み込み中') + '</div></div>';
   var t = tmOf(p.email), st = p.kind === 'staff', can = t ? t.can : st ? ['case', 'nc'] : ['case'];
   return '<div class="sec" id="tmp"><h2>' + 'できること' + '<em id="tms"></em></h2>' + (t && t.off ? '<div class="notice">' + SV.info + '<span>停止中です。ログインできません。</span></div>' : '') + tmRows(can) +
-    '<div class="tm" style="margin-top:10px"><label class="tm-r"><span><b>モデルページを表示</b><small>ホームに「モデルページ」を出します。まだない人には、空のページを作ります</small></span><input type="checkbox" role="switch" data-mp' + (t && t.mp ? ' checked' : '') + '></label></div>' +
+    '<div class="tm" style="margin-top:10px"><label class="tm-r"><span><b>Model Accountを表示</b><small>ホームに「Model Account」を出します。まだない人には、空のページを作ります</small></span><input type="checkbox" role="switch" data-mp' + (t && t.mp ? ' checked' : '') + '></label></div>' +
     (t && !st && !t.off && !t.j ? '<button class="pill" id="tmre" style="width:100%;margin-top:10px">招待のメールをもう一度送る</button>' : '') + (t && !st ? '<div class="acts" style="margin-top:10px"><button class="pill" id="tmof">' + (t.off ? '使えるように戻す' : '停止する') + '</button><button class="pill" id="tmde" style="color:#e5484d">チームから外す</button></div>' : '') + '</div>';
 }
 function tmPerson(p, el, redraw) {
