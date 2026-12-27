@@ -340,7 +340,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .cs-w1 .cs-b{left:8px;top:54px}
 .iv-s{display:flex;max-width:420px}.iv-s button:disabled{opacity:.6}
 .pm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.pm-h .ptitle{margin-top:0}.pm-h .pill{flex:none;padding:0 18px}.pm-h .pill svg{width:18px;height:18px}.pm-t em{font-style:normal;opacity:.6;margin-left:5px;font-weight:400}.pm-t{max-width:560px}.pm .srch{margin:0 0 10px}.pm-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 4px 0}.pm-f>*{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:none;cursor:pointer}.pm-f svg{width:15px;height:15px;stroke:currentColor;fill:none}.pm-f .act{padding:0;background:none;color:inherit;font-size:inherit;margin-left:-6px}.pm-d{display:none}@media(max-width:560px){.pm-t button{font-size:12.5px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}}.sheet .seg button{white-space:nowrap}@media(max-width:560px){.pm-t button{flex:1 1 auto}.sheet .seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}}@media(min-width:900px){.pm{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.pm-d{display:block;position:sticky;top:20px;background:var(--card);border-radius:22px;padding:26px 24px;min-height:320px}.pm-d:empty{visibility:hidden}.pm-d .list,.pm-d .notice{background:var(--bg)}.pm .it.sel{background:var(--accentSoft)}}
-.cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.2em;font-weight:500}.sheet .cs-tp{margin:0 2px 2px}
+.cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.12em;font-weight:500}.sheet .cs-tp{margin:0 2px 2px}
 .cs-dot{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:600 12px/20px sans-serif;text-align:center;padding:0 5px;font-style:normal}.sd-it .cs-dot{position:static;margin-left:auto}
 .cs-wt{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:0;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;text-align:left;color:inherit;font-family:inherit}.cs-wt .cs-p{width:52px;flex:none;border-radius:12px;font-size:18px}.cs-wt b{display:block;font-size:16px}.cs-wt small{color:var(--sub);font-size:13px}
 .cs-cd{font-size:32px;font-weight:700;letter-spacing:.16em;margin:2px 0}.sheet .cs-bx{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px}.sheet .cs-bx p{margin:0 0 8px}.cs-ln{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:14px}.cs-ln small{display:block;color:var(--sub)}
@@ -1762,7 +1762,7 @@ function csInvBind(p, done) {
   }; });
 }
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
-var CS_TOP = 'PREMIER';
+var CS_TOP = 'プレミアム';
 function csTop(p) { return p.j === 1 ? '<span class="cs-tp">' + esc(CS_TOP) + '</span>' : ''; }
 /* 年齢。誕生月が過ぎたか、まだかで1つに決まる。誕生月の間と、月を聞いていない人だけ「26-27歳」のように幅で出す */
 function csAge(p) {
