@@ -528,6 +528,13 @@ html:not(.homev) body.dock .wrap{padding-left:14px;padding-right:14px}
 .oacts{left:12px;justify-content:space-around}
 .oacts button{flex:1;width:auto;max-width:120px}
 }
+@media (max-width:1023px){
+.arts .art{position:relative}
+.hw .art .fr{box-sizing:border-box;padding:18px 34px}
+.hw .art .fr img{width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.hw .art .art-n{display:none}
+.hw .art>.art-p{position:absolute;right:auto;width:40px;height:40px;z-index:2}.hw .art>.art-p svg{width:18px;height:18px}
+}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -720,7 +727,7 @@ function oOpen(on) {
   if (!on && DKE) dkEnd();
   if (on) Array.prototype.forEach.call(h.querySelectorAll('.app'), function (a, i, all) {
     var ic = a.querySelector('.ic'), c = ic ? ic.style.background : ''; a.style.setProperty('--c', c || '#2f54eb'); a.classList.toggle('lt', /255, 255, 255|#fff/.test(c)); a.style.setProperty('--d', (all.length - 1 - i) * 28 + 'ms'); });
-  var hb = $('ohome'); if (hb) hb.querySelector('b').textContent = document.querySelector('.hw') ? 'Home' : 'ホームに戻る';   // アプリの画面では、言葉で出す
+  var hb = $('ohome'); if (hb) { hb.querySelector('b').textContent = 'ホームに戻る'; hb.style.display = document.querySelector('.hw') ? 'none' : ''; }   // アプリの画面では、言葉で出す
   h.classList.toggle('open', !!on); f.setAttribute('aria-expanded', String(!!on)); f.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニュー');
   if (on) h.scrollTop = 0;
 }
@@ -921,7 +928,7 @@ function artPut(a) {
   var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
   el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + (a.ed ? '<button type="button" class="art-m">models.com のエディトリアル一覧 ↗</button>' : '');
   if (a.ed) el.querySelector('.art-m').onclick = function (e) { e.preventDefault(); e.stopPropagation(); window.open('https://models.com/db/editorial/', '_blank', 'noopener'); };
-  im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); };
+  im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); artPin(el); };
   im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); return; } var i = ARTS.indexOf(a); if (i > ARTI && el.parentNode) { ARTS.splice(i, 1); el.remove(); artMore(); } };   // 写真を読めない絵は、見る前に外す
   im.src = a.img; el.querySelector('.fr').appendChild(im); $('arts').appendChild(el);
   var n = document.createElement('button'); n.type = 'button'; n.className = 'pk-a art-n'; n.title = '次の絵'; n.setAttribute('aria-label', '次の絵'); n.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
@@ -931,10 +938,18 @@ function artPut(a) {
   artTitle();
 }
 /* ＋：作品のページを、題名と作者のメモを付けて入れる。絵の全体がリンクなので、押しても作品のページは開かない */
+/* ＋を、絵の右上の角に合わせる */
+function artPin(el) {
+  var im = el.querySelector('.fr img'), b = el.querySelector('.art-p'); if (!b || b.parentNode !== el) return;
+  var ok = im && im.offsetWidth && im.classList.contains('on'); b.style.visibility = ok ? '' : 'hidden'; if (!ok) return;
+  b.style.top = (im.offsetTop + 10) + 'px'; b.style.left = (im.offsetLeft + im.offsetWidth - 50) + 'px';
+}
+window.addEventListener('resize', function () { if ($('arts')) Array.prototype.forEach.call($('arts').children, artPin); });
 function artPlus(a, el) {
-  var cap = el.querySelector('.cap'), b = cap.querySelector('.art-p'); if (b) b.remove();
+  var cap = el.querySelector('.cap'), b = el.querySelector('.art-p'); if (b) b.remove();
   if (!tmMay('case') || !/^https?:/.test(a.url || '')) return;
-  b = document.createElement('button'); b.type = 'button'; b.className = 'pk-a art-p'; cap.appendChild(b);
+  b = document.createElement('button'); b.type = 'button'; b.className = 'pk-a art-p';
+  if (window.matchMedia('(min-width:1024px)').matches) cap.appendChild(b); else { el.appendChild(b); setTimeout(function () { artPin(el); }, 0); }
   var draw = function () { var has = pickHas(a.url); b.disabled = has || !!B.as; b.title = has ? 'Case Bookに入っています' : 'この絵をCase Bookに入れる'; b.setAttribute('aria-label', b.title); b.innerHTML = plusSvg(has); };
   draw();
   b.onclick = function (e) {
@@ -1046,15 +1061,13 @@ function casesView() {
   var VIEW = ls('motif_cbview') || 'grid';
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Case Book</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
-    '<div class="cbk" id="cbk"></div><div class="cbk fr-o" id="cbf"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
+    '<div class="cbk" id="cbk"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
   $('bk').onclick = function () { home(D); };
   var chips = function () {
     var n = { '': 0, 'case': 0, art: 0 }; (CASES || []).forEach(function (x) { n['']++; n[x.art ? 'art' : 'case']++; });
     $('cbk').innerHTML = [['', 'すべて'], ['case', '事例'], ['art', 'アート']].map(function (k) { return '<button data-kd="' + k[0] + '" aria-pressed="' + (k[0] === KD) + '"' + (k[0] === KD ? ' class="on"' : '') + '>' + k[1] + '<i>' + n[k[0]] + '</i></button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-kd]'), function (b) { b.onclick = function () { KD = b.dataset.kd; TAG = ''; ls('motif_cbkind', KD); chips(); draw(); }; });
-    $('cbf').innerHTML = [['', '写真すべて'], ['1', '著作権切れ'], ['0', '参考用']].map(function (k) { return '<button data-fr="' + k[0] + '" aria-pressed="' + (k[0] === FR) + '"' + (k[0] === FR ? ' class="on"' : '') + '>' + k[1] + '</button>'; }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-fr]'), function (b) { b.onclick = function () { FR = b.dataset.fr; TAG = ''; chips(); draw(); }; });
     var cnt = {}; (CASES || []).filter(kd).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 12);
     $('chips').hidden = !top.length;
