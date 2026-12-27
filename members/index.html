@@ -503,6 +503,26 @@ body.dock .hw.hpick .pcx{padding-bottom:calc(104px + env(safe-area-inset-bottom)
 }
 @media (min-width:1024px){body.side.dock .ofab,body.side.dock .home#opan{display:none!important}}
 html.homev body.dock #root,html.homev body.dock .arts,html.homev body.dock .pcx{touch-action:pan-y pinch-zoom}
+@media (max-width:1023px){
+body.dock:has(#opan.open)::before{content:'';position:fixed;inset:0;z-index:8;background:rgba(20,22,40,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.dock .home#opan,body.dark.dock .home#opan{left:auto;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:210px;max-height:calc(100vh - 116px);max-height:calc(100svh - 116px);padding:6px 0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;flex-direction:column;align-items:flex-end;gap:9px;scrollbar-width:none}
+body.dock .home#opan.open{display:flex}
+body.dock .home#opan .app{flex:none;width:auto;min-width:172px;flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 20px 6px 7px;border-radius:999px;background:var(--c);box-shadow:0 8px 22px rgba(0,0,0,.2);animation:opop .28s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+body.dock .home#opan .app .ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2)!important;box-shadow:none!important}
+body.dock .home#opan .app .ic svg{width:21px;height:21px}
+body.dock .home#opan .app b{font-size:14px;font-weight:700;color:#fff;max-width:none;overflow:visible;letter-spacing:0}
+body.dock .home#opan .app.lt{background:#fff}body.dock .home#opan .app.lt .ic{background:#f2f2f4!important}body.dock .home#opan .app.lt b{color:#111}
+body.dock .home#opan #mpage b{font-size:14px!important}
+body.dock .home#opan .app.on{outline:2.5px solid #fff;outline-offset:2px}
+@keyframes opop{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.dock .home#opan .app{animation:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.acts button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 7px;border:0;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer}
+.acts .ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.acts .ic svg{width:17px;height:17px}
+.acts b{font-size:13px;font-weight:700;white-space:nowrap}.acts small,.acts-m{display:none}
+.pm-h #pmi{display:none}
+}
+@media (min-width:1024px){.acts{display:none}}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -681,10 +701,11 @@ function dockBox(A, top, plus) {
   A = A.filter(function (x) { return !/id="plusapp"/.test(x); });   // 追加は、面の上の段に出す
   var rank = my.length ? function (x) { var i = my.indexOf(dkKey(x)); return i < 0 ? 99 : i; } : function (x) { return /id="cases"/.test(x) ? 0 : /id="cast"/.test(x) ? 1 : /id="mcard"|<b>Name Card/.test(x) ? 2 : 3; };
   A = A.map(function (x, i) { return [rank(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
-  var dot = (A.join('').match(/<i class="cs-dot[\s\S]*?<\/i>/) || [''])[0], add = !B.as && tmAdd(D);
-  if (!A.length && !add) return '<div class="home" hidden></div>';
-  setTimeout(dockDot, 0);
-  return '<button class="ofab" id="ofab" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="opan"><i></i>' + dot + '</button><div class="home" id="opan" style="margin-top:' + top + 'px"><div class="oadd" id="oadd"></div>' + A.join('') + '</div>';
+  var dot = (A.join('').match(/<i class="cs-dot[\s\S]*?<\/i>/) || [''])[0];
+  if (!A.length) return '<div class="home" hidden></div>';
+  setTimeout(function () { dockDot(); pageActs(); }, 0);
+  A.push('<div class="app" id="ohome" role="button"><span class="ic c" style="background:#111"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><b>Home</b></div>');
+  return '<button class="ofab" id="ofab" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="opan"><i></i>' + dot + '</button><div class="home" id="opan" style="margin-top:' + top + 'px">' + A.join('') + '</div>';
 }
 function dockDot() { var f = $('ofab'), h = $('opan'); if (!f || !h) return; var o = f.querySelector('.cs-dot'), x = h.querySelector('.app .cs-dot'); if (o) o.remove(); if (x) f.appendChild(x.cloneNode(true)); }   // 件数の印は、O にも出す
 function dockMore() {}
@@ -692,11 +713,9 @@ function dockMore() {}
 function oOpen(on) {
   var f = $('ofab'), h = $('opan'); if (!f || !h) return;
   if (!on && DKE) dkEnd();
-  if (on) {
-    var J = jobList(), box = $('oadd');
-    box.innerHTML = !B.as && tmAdd(D) && J.L.length ? '<p class="oh">このページで追加</p>' + J.L.map(function (k) { return '<button type="button" class="oit" data-oj="' + k + '"><span>＋</span>' + esc(J.X[k][2]) + '</button>'; }).join('') + '<p class="oh">アプリ</p>' : '';
-    Array.prototype.forEach.call(box.querySelectorAll('[data-oj]'), function (b) { b.onclick = function () { oOpen(false); J.X[b.dataset.oj][5](); }; });
-  }
+  if (on) Array.prototype.forEach.call(h.querySelectorAll('.app'), function (a, i, all) {
+    var ic = a.querySelector('.ic'), c = ic ? ic.style.background : ''; a.style.setProperty('--c', c || '#2f54eb'); a.classList.toggle('lt', /255, 255, 255|#fff/.test(c)); a.style.setProperty('--d', (all.length - 1 - i) * 28 + 'ms'); });
+  var hb = $('ohome'); if (hb) hb.querySelector('b').textContent = document.querySelector('.hw') ? 'Home' : 'ホームに戻る';   // アプリの画面では、言葉で出す
   h.classList.toggle('open', !!on); f.setAttribute('aria-expanded', String(!!on)); f.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニュー');
   if (on) h.scrollTop = 0;
 }
@@ -705,7 +724,7 @@ document.addEventListener('click', function (e) {
   var open = h.classList.contains('open');
   if (e.target.closest('#ofab')) { oOpen(!open); return; }
   if (!open) return;
-  if (!e.target.closest('#opan')) { e.preventDefault(); e.stopPropagation(); oOpen(false); }   // 外を押したら閉じるだけ
+  if (!e.target.closest('#opan') || e.target === h) { e.preventDefault(); e.stopPropagation(); oOpen(false); }   // 外を押したら閉じるだけ
   else if (!DKE && e.target.closest('.app')) setTimeout(function () { oOpen(false); }, 0);
 }, true);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') oOpen(false); });
@@ -761,6 +780,7 @@ document.addEventListener('click', function (e) {   // 並べ替え中は、ア�
 ['contextmenu', 'dragstart'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('.dock .home')) e.preventDefault(); }); });
 function markDock(id) { var el = $(id); if (el) el.classList.add('on'); if (el && $('dkx') && $('dkx').contains(el)) $('dkm').classList.add('on'); }
 function bindDock() {
+  if ($('ohome')) $('ohome').onclick = function () { home(D); };
   if ($('dkm')) { $('dkm').onclick = function () { dockMore($('dkx').hidden); }; $('dkm').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dockMore($('dkx').hidden); } }; }
   if ($('cases')) $('cases').onclick = casesView;
   if ($('cast')) $('cast').onclick = function () { castView(); };
@@ -2365,7 +2385,16 @@ function doneBox(sub, back, head) {
 function closeSheet() { var m = $('mask'), s = $('sheet'); if (m) m.remove(); if (s) s.remove(); }
 function tok() { return B.as ? '' : ls(TOK); }
 /* 追加（Add）。開いているページに合うものだけを出す。1つだけなら、選ばせずにそのまま開く。el：押したボタン（PCでは、そのそばにメニューを出す） */
-function jobList() {
+function pageActs() {
+  var w = document.querySelector('.dock .wrap'), head = w && w.querySelector('.cb-h');
+  if (!head || w.querySelector('.acts') || B.as || !tmAdd(D) || window.matchMedia('(min-width:1024px)').matches) return;
+  var J = jobList(true); if (J.sec === 'home' || !J.L.length) return;
+  var box = document.createElement('div'); box.className = 'acts';
+  box.innerHTML = J.L.map(function (k) { return '<button type="button" data-act="' + k + '"><span class="ic c" style="background:' + J.X[k][4] + '">' + J.X[k][1] + '</span><b>' + esc(J.X[k][2]) + '</b><small>' + esc(J.X[k][3]) + '</small></button>'; }).join('') + '<p class="acts-m" aria-hidden="true">下へスクロール ↓</p>';
+  head.parentNode.insertBefore(box, head.nextSibling);
+  Array.prototype.forEach.call(box.querySelectorAll('[data-act]'), function (b) { b.onclick = function () { J.X[b.dataset.act][5](); }; });
+}
+function jobList(strict) {
   var pc = document.body.classList.contains('side') && window.matchMedia('(min-width:1024px)').matches;
   var sec = !OPEN ? 'home' : (OPEN.cards || OPEN.cardId || OPEN.cardAdm) ? 'mcard' : (OPEN.cases || OPEN.caseId) ? 'cases' : OPEN.cast ? 'cast' : OPEN.admin ? 'admin' : 'home';
   var st = D.staff, nc = NC.k && tmMay('nc'), cb = tmMay('case'), all = D.cast === 'all';
@@ -2382,9 +2411,9 @@ function jobList() {
     inv: [st, SV.person, '人を招待', pc ? '社内・チーム・クライアント' : (D.owner ? '社員・' : '') + 'チーム・クライアント' + (D.cast ? '・モデル' : '') + 'に、すぐリンクを渡す', '#ff2d55', function () { if (sec === 'admin') jobInvite('', PM.tab); else jobInvite(OPEN && OPEN.p && OPEN.p.id); }]
   };
   // スマホのホームは、名刺を撮るなどをすぐ始められるように、全部を出す
-  var L = { mcard: ['card', 'nc', 'imp'], cases: ['cl', 'cf'], cast: ['cinv', 'cjob'], admin: ['inv'], home: pc ? ['pj', 'inv'] : ['card', 'nc', 'imp', 'cinv', 'cs', 'pj', 'inv'] }[sec].filter(function (k) { return X[k][0]; });
-  if (!L.length) L = ['card', 'nc', 'cinv', 'cs'].filter(function (k) { return X[k][0]; });
-  return { L: L, X: X, pc: pc };
+  var L = { mcard: ['card', 'nc', 'imp'], cases: ['cl', 'cf'].concat(!pc && !pmBoss() ? ['pj', 'inv'] : []), cast: ['cinv', 'cjob'], admin: pc ? ['inv'] : ['inv', 'pj'], home: pc ? ['pj', 'inv'] : ['card', 'nc', 'imp', 'cinv', 'cs', 'pj', 'inv'] }[sec].filter(function (k) { return X[k][0]; });
+  if (!L.length && !strict) L = ['card', 'nc', 'cinv', 'cs'].filter(function (k) { return X[k][0]; });
+  return { L: L, X: X, pc: pc, sec: sec };
 }
 function jobs(el) {
   var J = jobList(), L = J.L, X = J.X, pc = J.pc;
