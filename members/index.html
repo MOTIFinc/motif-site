@@ -494,8 +494,15 @@ body.dock .home#opan,body.dock .home#opan .app{touch-action:pan-y}body.dock .hom
 .oit span{flex:none;width:26px;height:26px;border-radius:50%;background:#2f54eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:400;line-height:1}
 body.dock .wrap{padding-bottom:104px}
 html.homev body.dock .wrap{padding-bottom:0}
-@media (max-width:1023px){body.dock .arts{height:clamp(262px,calc(100svh - 196px - env(safe-area-inset-bottom)),702px)}}
+@media (max-width:1023px){
+body.dock .hw>.arts{height:max(262px,calc(100svh - 123px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+body.dock .hw:not(:has(.hseg))>.arts{height:max(262px,calc(100svh - 85px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+body.dock .arts .art .cap{padding-right:74px;min-height:34px;align-items:center}
+html.homev body.dock .hw.hpick .pcx{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.dock .hw.hpick .pcx{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
 @media (min-width:1024px){body.side.dock .ofab,body.side.dock .home#opan{display:none!important}}
+html.homev body.dock #root,html.homev body.dock .arts,html.homev body.dock .pcx{touch-action:pan-y pinch-zoom}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -825,6 +832,24 @@ function homeTab() {
   Array.prototype.forEach.call(document.querySelectorAll('[data-hm]'), function (b) { var o = (b.dataset.hm === 'pick') === on; b.classList.toggle('on', o); b.setAttribute('aria-pressed', String(o)); b.onclick = function () { ls('motif_home', b.dataset.hm); homeTab(); pickLoad(); }; });
   if (!on && $('arts') && $('arts').clientHeight) $('arts').scrollTop = ARTI * $('arts').clientHeight;
 }
+/* スマホのホーム：横になぞると Art と Commerce が入れ替わる。左へで Commerce、右へで Art。画面の端からの操作（戻る）は取らない */
+var HSW = null, HSWT = 0;
+document.addEventListener('touchstart', function (e) {
+  HSW = null; HSWT = 0; var t = e.touches[0], x = e.target.closest ? e.target : e.target.parentElement;
+  if (e.touches.length !== 1 || !x || !document.querySelector('.hw .hseg') || x.closest('#opan,#ofab,.hseg,.sheet,.mask,input,textarea,select') || window.matchMedia('(min-width:1024px)').matches || t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
+  if ($('opan') && $('opan').classList.contains('open')) return;
+  HSW = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+document.addEventListener('touchend', function (e) {
+  if (!HSW || !document.querySelector('.hw .hseg')) return;
+  var t = e.changedTouches[0], x = t.clientX - HSW.x, y = t.clientY - HSW.y; HSW = null;
+  if (Math.abs(x) < 56 || Math.abs(x) < Math.abs(y) * 1.6) return;
+  var to = x < 0 ? 'pick' : 'art'; if ((to === 'pick') === pickOn()) return;
+  HSWT = Date.now(); ls('motif_home', to); homeTab(); pickLoad();
+  var v = document.querySelector(to === 'pick' ? '.hw .pcx' : '.hw .arts');
+  if (v && v.animate && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) v.animate([{ transform: 'translateX(' + (x < 0 ? 28 : -28) + 'px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+}, { passive: true });
+document.addEventListener('click', function (e) { if (HSWT && Date.now() - HSWT < 400) { e.preventDefault(); e.stopPropagation(); } HSWT = 0; }, true);   // なぞった直後のクリックで、記事や絵を開かない
 function pickNone() { if (!$('pkw')) return; if (pickWide()) $('pkw').remove(); else { $('pkn').textContent = ''; $('pk').innerHTML = '<p class="empty">いまは記事を読めませんでした。少し待ってから、もう一度「Commerce」を押してください。</p>'; } }
 function pickLoad() {
   if (!$('pk') || !pickWide() && !pickOn()) return;
