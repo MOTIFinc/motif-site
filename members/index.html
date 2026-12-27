@@ -13,7 +13,7 @@ window.google = { script: { run: (function mk(ok, ng) { return new Proxy({}, { g
 </script>
 <base target="_top"><meta charset="utf-8">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#111113;--sub:#6e6e73;--soft:#f0f0f2;--line:rgba(0,0,0,.07);--accent:#2f54eb;--accentSoft:rgba(47,84,235,.08)}
+:root{--bg:#fff;--card:#fff;--ink:#111113;--sub:#6e6e73;--soft:#f0f0f2;--line:rgba(0,0,0,.07);--accent:#2f54eb;--accentSoft:rgba(47,84,235,.08)}
 body.dark{--bg:#000;--card:#161618;--ink:#f5f5f7;--sub:#8e8e93;--soft:#232326;--line:rgba(255,255,255,.08);--accent:#6f8cff;--accentSoft:rgba(111,140,255,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg)}
@@ -504,25 +504,30 @@ body.dock .hw.hpick .pcx{padding-bottom:calc(104px + env(safe-area-inset-bottom)
 @media (min-width:1024px){body.side.dock .ofab,body.side.dock .home#opan{display:none!important}}
 html.homev body.dock #root,html.homev body.dock .arts,html.homev body.dock .pcx{touch-action:pan-y pinch-zoom}
 @media (max-width:1023px){
-body.dock:has(#opan.open)::before{content:'';position:fixed;inset:0;z-index:8;background:rgba(20,22,40,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-body.dock .home#opan,body.dark.dock .home#opan{left:auto;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:210px;max-height:calc(100vh - 116px);max-height:calc(100svh - 116px);padding:6px 0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;flex-direction:column;align-items:flex-end;gap:9px;scrollbar-width:none}
-body.dock .home#opan.open{display:flex}
-body.dock .home#opan .app{flex:none;width:auto;min-width:172px;flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 20px 6px 7px;border-radius:999px;background:var(--c);box-shadow:0 8px 22px rgba(0,0,0,.2);animation:opop .28s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
-body.dock .home#opan .app .ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2)!important;box-shadow:none!important}
-body.dock .home#opan .app .ic svg{width:21px;height:21px}
-body.dock .home#opan .app b{font-size:14px;font-weight:700;color:#fff;max-width:none;overflow:visible;letter-spacing:0}
-body.dock .home#opan .app.lt{background:#fff}body.dock .home#opan .app.lt .ic{background:#f2f2f4!important}body.dock .home#opan .app.lt b{color:#111}
-body.dock .home#opan #mpage b{font-size:14px!important}
-body.dock .home#opan .app.on{outline:2.5px solid #fff;outline-offset:2px}
-@keyframes opop{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){body.dock .home#opan .app{animation:none}}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.acts button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 7px;border:0;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer}
-.acts .ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.acts .ic svg{width:17px;height:17px}
-.acts b{font-size:13px;font-weight:700;white-space:nowrap}.acts small,.acts-m{display:none}
+body.dock:has(#opan.open)::before{content:'';position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.18)}
+body.dock .home#opan .app .ic{width:56px;height:56px;border-radius:15px}body.dock .home#opan .app .ic svg{width:28px;height:28px}
+.oacts{position:fixed;right:86px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:2px;padding:7px 6px 5px;border-radius:24px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+body.dark .oacts{background:rgba(30,30,32,.82)}
+.oacts button{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.oacts .ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff}.oacts .ic svg{width:23px;height:23px}
+.oacts b{font-size:10px;font-weight:500;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
 .pm-h #pmi{display:none}
 }
-@media (min-width:1024px){.acts{display:none}}
+@media (min-width:1024px){.oacts{display:none}}
+.list,.srch,.cs-seg,.vt,.cbk{box-shadow:inset 0 0 0 1px var(--line)}
+#atl{display:none}
+@media (max-width:1023px){
+.hw .arts{margin:0 -20px;padding:0}
+.hw .art .fr img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;box-shadow:none}
+.hw .art .cap{margin-left:16px;margin-right:20px}
+.hw .art .cap>span{visibility:hidden}
+.hw #atl{display:block;flex:1;min-width:0;margin:0 12px;font-size:11px;line-height:1.45;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw #atl b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;color:var(--ink)}
+.hw.hpick #atl{visibility:hidden}
+html:not(.homev) body.dock .wrap{padding-left:14px;padding-right:14px}
+.oacts{left:12px;justify-content:space-around}
+.oacts button{flex:1;width:auto;max-width:120px}
+}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -887,7 +892,7 @@ function artSeen() { try { var a = JSON.parse(ls('motif_seen') || '[]'); return 
 function artGet() { return run('ptArt', tok(), B.as, B.k, artSeen()).then(function (a) { if (a && a.url) { var h = artHash(a.url); ls('motif_seen', JSON.stringify(artSeen().filter(function (x) { return x !== h; }).concat(h).slice(-600))); } return a; }); }
 function showArt() {
   var box = $('arts');
-  box.onscroll = function () { if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artMore(); };
+  box.onscroll = function () { if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artTitle(); artMore(); };
   if (ARTS.length) { box.innerHTML = ''; ARTS.forEach(artPut); box.scrollTop = ARTI * box.clientHeight; artMore(); return; }
   var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
   var stash = function () { artGet().then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };   // 次に開いたときの1枚目
@@ -906,6 +911,12 @@ function artMore() {
     artMore();
   }).catch(function () { ARTW = 0; ARTX++; });
 }
+/* スマホのホーム：いま見ている作品の名前を、ロゴの横に出す */
+function artTitle() {
+  var top = document.querySelector('.hw>.top'), a = ARTS[ARTI]; if (!top || !a) return;
+  var t = $('atl'); if (!t) { t = document.createElement('span'); t.id = 'atl'; top.insertBefore(t, top.children[1] || null); }
+  t.innerHTML = '<b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', '));
+}
 function artPut(a) {
   var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
   el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + (a.ed ? '<button type="button" class="art-m">models.com のエディトリアル一覧 ↗</button>' : '');
@@ -917,6 +928,7 @@ function artPut(a) {
   n.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var x = el.nextElementSibling; if (x) $('arts').scrollTo({ top: x.offsetTop - $('arts').firstElementChild.offsetTop, behavior: 'smooth' }); else artMore(); };
   el.querySelector('.cap').appendChild(n);
   artPlus(a, el);
+  artTitle();
 }
 /* ＋：作品のページを、題名と作者のメモを付けて入れる。絵の全体がリンクなので、押しても作品のページは開かない */
 function artPlus(a, el) {
@@ -2387,11 +2399,12 @@ function tok() { return B.as ? '' : ls(TOK); }
 /* 追加（Add）。開いているページに合うものだけを出す。1つだけなら、選ばせずにそのまま開く。el：押したボタン（PCでは、そのそばにメニューを出す） */
 function pageActs() {
   var w = document.querySelector('.dock .wrap'), head = w && w.querySelector('.cb-h');
-  if (!head || w.querySelector('.acts') || B.as || !tmAdd(D) || window.matchMedia('(min-width:1024px)').matches) return;
+  if (!head || w.querySelector('.oacts') || B.as || !tmAdd(D) || window.matchMedia('(min-width:1024px)').matches) return;
   var J = jobList(true); if (J.sec === 'home' || !J.L.length) return;
-  var box = document.createElement('div'); box.className = 'acts';
-  box.innerHTML = J.L.map(function (k) { return '<button type="button" data-act="' + k + '"><span class="ic c" style="background:' + J.X[k][4] + '">' + J.X[k][1] + '</span><b>' + esc(J.X[k][2]) + '</b><small>' + esc(J.X[k][3]) + '</small></button>'; }).join('') + '<p class="acts-m" aria-hidden="true">下へスクロール ↓</p>';
-  head.parentNode.insertBefore(box, head.nextSibling);
+  var box = document.createElement('div'); box.className = 'oacts';
+  var S = { card: '名刺を撮る', nc: '手で追加', imp: '取り込む', cinv: 'モデル招待', cjob: '撮影の案件', cl: 'リンク', cf: '画像・PDF', inv: '人を招待', pj: '案件を作る' };
+  box.innerHTML = J.L.map(function (k) { return '<button type="button" data-act="' + k + '" aria-label="' + esc(J.X[k][2]) + '"><span class="ic c" style="background:' + J.X[k][4] + '">' + J.X[k][1] + '</span><b>' + esc(S[k] || J.X[k][2]) + '</b></button>'; }).join('');
+  w.appendChild(box);
   Array.prototype.forEach.call(box.querySelectorAll('[data-act]'), function (b) { b.onclick = function () { J.X[b.dataset.act][5](); }; });
 }
 function jobList(strict) {
