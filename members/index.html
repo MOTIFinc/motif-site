@@ -643,6 +643,7 @@ function dockItems(d, client) {
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client && tmMay('case', d)) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
+  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener"><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b>モデルページ</b></a>');
   if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
@@ -731,6 +732,7 @@ function sideHtml(d, active) {
   var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
   var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + (tmMay('case', d) ? it('cases', 'Case Book', ico.cases) : '') + (d.cast ? it('cast', 'Casting', IC.cast, csDot(d)) : '');
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
+  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener">' + IC.cast + '<span>モデルページ</span></a>';
   if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
