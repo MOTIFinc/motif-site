@@ -494,3 +494,6 @@ video::-webkit-media-controls { display: none !important; }
 .menu-lang i { font-style: normal; opacity: .45; margin: 0 -8px; }
 .site-footer .foot-lang { color: var(--gray); letter-spacing: .04em; }
 .site-footer .foot-lang b { font-weight: 700; }
+
+/* 開くときの丸3つはやめた（2026-12-28 Akiさん） */
+.opening-lens { display: none !important; }
