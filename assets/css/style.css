@@ -490,3 +490,7 @@ video::-webkit-media-controls { display: none !important; }
 /* WHY MOTIF（立つ場所が、違う。）は、STORY のプロフィールに寄せる（2026-12-28 Akiさん） */
 .story + .list-section { padding-top: clamp(72px, 9vw, 120px); }
 @media (max-width: 760px) { .story + .list-section { padding-top: 80px; } }
+/* 言語の切り替え「EN / JP」。今いるほうは太字、もう一方はリンク（2026-12-28 Akiさん） */
+.menu-lang i { font-style: normal; opacity: .45; margin: 0 -8px; }
+.site-footer .foot-lang { color: var(--gray); letter-spacing: .04em; }
+.site-footer .foot-lang b { font-weight: 700; }
