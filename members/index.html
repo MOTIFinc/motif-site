@@ -651,7 +651,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='7d570da372',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='21c0f0b337',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -2011,7 +2011,7 @@ function castPerson(p, from) {
     (ph.length > 1 ? '<div class="cs-ths">' + ph.map(function (f, i) { return '<span class="cs-p" data-i="' + i + '" data-ph="' + esc(f.s) + '" role="button" tabindex="0" aria-label="' + (i + 1) + '枚目の写真"></span>'; }).join('') + '</div>' : '') + (p.fc ? '<p class="mp-n">1枚目は、' + csDay(p.fc.at) + 'に案件で撮ったものです</p>' : '') + '</div><div class="mp-d">' +
     '<div class="mp-h"><div>' + csTop(p) + '<h1>' + esc(p.n) + '</h1>' + (p.one ? '<p>' + esc(p.one) + '</p>' : '') + '</div>' + csMk(p) + '</div>' + (facts ? '<div class="mp-f">' + facts + '</div>' : '') +
     (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 8px">' + SV.plus + '案件の候補に入れる</button>') +
-    '<div class="acts"><button class="pill" id="cse">' + (p.self && !p.pr ? 'カルテを直す' : '編集する') + '</button><button class="pill" id="csr">記録を足す</button></div>' +
+    '<div class="acts"><button class="pill" id="cse">カルテを直す</button><button class="pill" id="csr">記録を足す</button></div>' +
     sec('連絡先', dl((p.j === 1   // 事務所の人は、事務所の連絡先だけ。本人の電話とメールは出さない（2026-12-28 Akiさん）
       ? row('事務所', agName(p.agn) || '未記入') + (p.agp ? row('担当', p.agp) : '') + row('電話', p.agt && '<a href="tel:' + esc(String(p.agt).replace(/[^\d+]/g, '')) + '">' + esc(p.agt) + '</a>', 1) + row('メール', p.agm && '<a href="mailto:' + esc(p.agm) + '">' + esc(p.agm) + '</a>', 1)
       : row('電話', p.tel && '<a href="tel:' + esc(tel) + '">' + esc(p.tel) + '</a>', 1) + row('メール', p.mail && '<a href="mailto:' + esc(p.mail) + '">' + esc(p.mail) + '</a>', 1)) + '<div><dt>見せる同意</dt><dd>' + (p.ok ? 'クライアントに見せてよい' : '<em>まだもらっていません</em>') + '</dd></div>'), (p.j === 1 ? '事務所に入っている人です。連絡は事務所にします' : '電話とメールが見えるのは、Akiさんとカンナさんだけです')) +
@@ -2021,7 +2021,7 @@ function castPerson(p, from) {
   csOpen(h, 'p' + p.id); document.body.classList.remove('dock'); csFull(document);
   $('bk').onclick = function () { if (from && csJ(from)) castJob(csJ(from)); else castView(); };
   csMkBind(function (x) { if (OPEN && OPEN.cast === 'p' + x.id) castPerson(x, from); });
-  csMoodBind(p); $('cse').onclick = function () { castEdit(p, from); };
+  csMoodBind(p); $('cse').onclick = function () { if (D.cast === 'all') castEdit(p, from); else castFix(p, from); };   // チームのメンバーは、身長と生まれた年月を直せる（2026-12-28 Akiさん）
   csInvBind(p, function (q) { castPerson(q, from); });
   $('csr').onclick = function () { castRecord(p, from); };
   if ($('csfx')) $('csfx').onclick = function () { castFix(p, from); };
@@ -2057,7 +2057,7 @@ function csChart(p, s) {
 function castEdit(p, from) {
   var x = p || { g: [], ph: [], h: [] }, ph = (x.ph || []).slice();
   var s = sheet('<h3>' + (p ? esc(p.n) + 'さんを編集' : 'モデルを追加') + '</h3><span class="cs-l">写真（最初の1枚が一覧に出ます。8枚まで）</span><div class="cs-pic" id="cpic"></div>' +
-    csF('n', '名前（必須・英語で）', x.n, '例：Haru Tanaka') + '<div id="cf-ne" role="alert" style="color:#e5484d;font-size:12.5px;margin:-4px 4px 8px"></div>' + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
+    csF('n', '名前（必須・英語で）', x.n, '例：Haru Tanaka') + '<div id="cf-ne" role="alert" style="color:#e5484d;font-size:12.5px;margin:-4px 4px 8px"></div>' + (p ? csF('ht', '身長（cm）', x.ht == null ? '' : x.ht, '例：172') : '') + csF('w', '仕事', x.w, '例：花屋、書店員、学生') + csS('a', '拠点', CS_PREF.map(function (a) { return [a, a]; }), csArea(x)) + csS('k', 'どんな人か', CS_KIND, x.k) +
     csF('one', 'この人のいいところを一言で', x.one, '例：立っているだけで画が持つ') + csF('day', '普段の仕事と発信', x.day, '何をよく投稿しているか', true) + csF('sns', 'Instagramのアカウント', x.sns, '@') +
     (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
     csF('tel', '電話', x.tel) + csF('mail', 'メール', x.mail) + csF('no', '気をつけること', x.no, '例：平日の昼は難しい') + csF('from', '出会ったきっかけ', x.from) + csF('memo', '社内メモ', x.memo, '', true) +
@@ -2083,13 +2083,14 @@ function castEdit(p, from) {
     csBusy(true, '保存しています…');
     var up = ph.reduce(function (pr, f, i) { return pr.then(function () { if (!f.up) return; $('msg').textContent = '写真を保存しています（' + (i + 1) + '/' + ph.length + '）'; return csRun('csSavePhoto', { f: b64(f.up.f), s: b64(f.up.s) }).then(function (r) { CS_IMG[r.f] = f.up.f; CS_IMG[r.s] = f.up.s; ph[i] = { f: r.f, s: r.s }; }); }); }, Promise.resolve());
     var chart = csChart(p, s);
-    up.then(function () { y.ph = ph; return csRun('csSavePerson', y); }).then(function (r) { return chart ? csRun('csSavePerson', { id: r.id, chart: chart }) : r; }).then(function (r) { closeSheet(); if (!CS) CS = { people: [], jobs: [], wait: [] }; castPerson(csPut('people', r), from); }).catch(function (e) { if ($('go')) csBusy(false, csErr(e)); else alertBox(e); });
+    var nh = p && $('cf-ht') ? parseFloat(String(csV('ht')).normalize('NFKC')) : NaN, hc = p && !isNaN(nh) && nh !== Number(p.ht);
+    up.then(function () { y.ph = ph; return csRun('csSavePerson', y); }).then(function (r) { return chart ? csRun('csSavePerson', { id: r.id, chart: chart }) : r; }).then(function (r) { return hc ? csRun('csSavePerson', { id: r.id, fix: { ht: nh, b: '', bm: 0 } }) : r; }).then(function (r) { closeSheet(); if (!CS) CS = { people: [], jobs: [], wait: [] }; castPerson(csPut('people', r), from); }).catch(function (e) { if ($('go')) csBusy(false, csErr(e)); else alertBox(e); });
   };
 }
 /* 身長と、生まれた年と月は、本人には変えられない。ここで代表が直す */
 function castFix(p, from) {
   var y = new Date().getFullYear();
-  sheet('<h3>身長と、生まれた年と月</h3><div class="cs-in">本人の画面からは変えられません。本人から連絡があったときに、ここで直します。</div><label class="cs-l" for="cf-ht">身長（cm）</label><input class="fld" id="cf-ht" inputmode="decimal" maxlength="6" value="' + esc(p.ht || '') + '">' + '<label class="cs-l" for="cf-b">生まれた年</label>' + csSel('b', '生まれた年', csSeq(y - 100, y - 18).reverse(), +p.b || '') + '<label class="cs-l" for="cf-bm">生まれた月</label>' + csSel('bm', '生まれた月', csSeq(1, 12), p.bm) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
+  sheet('<h3>身長と、生まれた年と月</h3><div class="cs-in">本人の画面からは変えられません。本人から連絡があったときや、実際と違うときに、ここで直します。</div><label class="cs-l" for="cf-ht">身長（cm）</label><input class="fld" id="cf-ht" inputmode="decimal" maxlength="6" value="' + esc(p.ht || '') + '">' + '<label class="cs-l" for="cf-b">生まれた年</label>' + csSel('b', '生まれた年', csSeq(y - 100, y - 18).reverse(), +p.b || '') + '<label class="cs-l" for="cf-bm">生まれた月</label>' + csSel('bm', '生まれた月', csSeq(1, 12), p.bm) + '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
   $('go').onclick = function () {
     csBusy(true, '保存しています…');
     CS_Q.then(function () { return csRun('csSavePerson', { id: p.id, fix: { ht: parseFloat(csV('ht').normalize('NFKC')), b: csV('b'), bm: +csV('bm') } }); }).then(function (r) { closeSheet(); castPerson(csPut('people', r), from); }).catch(function (e) { csBusy(false, csErr(e)); });
