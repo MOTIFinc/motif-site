@@ -67,9 +67,9 @@ img, video { display: block; width: 100%; }
 /* ---------- hero ---------- */
 .hero-img { width: 100%; height: auto; aspect-ratio: 1107 / 634; max-height: 82vh; }
 .hero-text { padding-top: 66px; }
-/* 写真の上のキャッチコピー（PCだけ）。書体と大きさは大見出し（r-display）のルールのまま、白で左下に 2026-12-28 */
+/* 写真の上のキャッチコピー（PCとスマホ）。書体と大きさは大見出し（r-display）のルールのまま、白で左下に 2026-12-28 */
 .hero-copy { position: absolute; left: var(--gutter); bottom: clamp(28px, 4vw, 56px); color: #fff; white-space: nowrap; text-shadow: 0 1px 18px rgba(0,0,0,.18); pointer-events: none; }
-@media (max-width: 760px) { .hero-copy { display: none; } }
+@media (max-width: 760px) { .hero-copy { font-size: 22px; bottom: 22px; } }   /* スマホも同じ書体で、少し小さく */
 .hero-text .r-note { margin-bottom: 16px; }
 .hero-text .lead { margin-top: 20px; }
 
