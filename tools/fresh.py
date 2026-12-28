@@ -14,9 +14,10 @@ JS = ("(function(){var v='%s',p=location.pathname.replace(/index\\.html$/,''),k=
 out = {}
 for key, rel in PAGES.items():
     f = root / rel; s = f.read_text(encoding='utf-8')
-    s = re.sub(r'\n?\s*<script id="fresh">.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'\s*<script id="fresh">.*?</script>\s*', '\n', s, flags=re.S)
+    s = re.sub(r'\s*</head>', '\n</head>', s, count=1)   # 何度実行しても同じ形・同じ番号になるように
     h = hashlib.sha1(s.encode()).hexdigest()[:10]
-    s = s.replace('</head>', '  ' + MARK + (JS % h) + '</script>\n</head>', 1)
+    s = s.replace('\n</head>', '\n' + MARK + (JS % h) + '</script>\n</head>', 1)
     f.write_text(s, encoding='utf-8'); out[key] = h
 (root / 'build.json').write_text(json.dumps(out, indent=1) + '\n', encoding='utf-8')
 print(out)
