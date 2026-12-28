@@ -186,7 +186,8 @@ img, video { display: block; width: 100%; }
   background: #000; color: #fff; font-size: 12px; letter-spacing: .08em; }
 
 .site-footer { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 40px; }
-.site-footer .policy-link { color: var(--gray); }   /* フッターの左に小さく。右はロゴ */
+.site-footer .foot-info { display: flex; flex-wrap: wrap; gap: 6px 24px; }   /* フッターの左に小さく、問い合わせ先とプライバシーポリシー。右はロゴ */
+.site-footer .foot-info a { color: var(--gray); }
 .form-policy { margin-bottom: 16px; }
 .form-policy a { text-decoration: underline; text-underline-offset: 3px; }
 .policy .col-right .r-sub { margin-top: 40px; }
