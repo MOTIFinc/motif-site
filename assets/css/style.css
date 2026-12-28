@@ -71,7 +71,7 @@ img, video { display: block; width: 100%; }
 .hero-text { padding-top: 66px; }
 /* 写真の上のキャッチコピー（PCとスマホ）。Akiさんの指示でルールのサイズを超えて大きく、太字(700)で写真の真ん中に 2026-12-28
    スマホは2行 */
-.hero-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(28px, 3.4vw, 64px); line-height: 1.2; letter-spacing: .04em; font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.3); pointer-events: none; }
+.hero-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(22px, 2.2vw, 40px); line-height: 1.2; letter-spacing: .04em; font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.3); pointer-events: none; }
 .hero-copy br { display: none; }
 @media (max-width: 760px) { .hero-copy { font-size: 8vw; line-height: 1.1; } .hero-copy br { display: inline; } }
 /* キャッチコピーは写真のど真ん中。ポスターのロゴ(ssstein)が文字の少し上に来るよう、写真の切り取り位置で調整する 2026-12-28 Akiさん
