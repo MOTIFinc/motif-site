@@ -361,7 +361,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .cs-w1{position:relative;min-width:0}.cs-w1.off .cs-c{opacity:.38}.cs-mk{display:inline-flex;gap:4px}.cs-w1 .cs-mk{position:absolute;z-index:2;right:6px;top:6px}
 .cs-mk button{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--sub);font:400 20px/1 "Inter","Noto Sans JP",sans-serif;cursor:pointer}.cs-w1 .cs-mk button{background:rgba(0,0,0,.42);color:#fff}.cs-mk [data-mk="1"][aria-pressed=true]{color:#f0a400}.cs-w1 .cs-mk [data-mk="1"][aria-pressed=true]{background:#fff;color:#e09600}.cs-mk [data-mk="-1"][aria-pressed=true]{background:#111;color:#fff}
 .cs-w1 .cs-b{left:8px;top:54px}
-.cs-w1.ag .cs-c .cs-p{outline:3px solid var(--ink);outline-offset:0}
+.cs-agb{position:absolute;left:0;right:0;top:0;z-index:2;display:block;background:#111;color:#fff;font-size:11.5px;font-weight:700;line-height:1.4;padding:7px 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iv-s{display:flex;max-width:420px}.iv-s button:disabled{opacity:.6}
 .pm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.pm-h .ptitle{margin-top:0}.pm-h .pill{flex:none;padding:0 18px}.pm-h .pill svg{width:18px;height:18px}.pm-t em{font-style:normal;opacity:.6;margin-left:5px;font-weight:400}.pm-t{max-width:560px}.pm .srch{margin:0 0 10px}.pm-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 4px 0}.pm-f>*{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:none;cursor:pointer}.pm-f svg{width:15px;height:15px;stroke:currentColor;fill:none}.pm-f .act{padding:0;background:none;color:inherit;font-size:inherit;margin-left:-6px}.pm-d{display:none}@media(max-width:560px){.pm-t button{font-size:12.5px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}}.sheet .seg button{white-space:nowrap}@media(max-width:560px){.pm-t button{flex:1 1 auto}.sheet .seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}}@media(min-width:900px){.pm{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.pm-d{display:block;position:sticky;top:20px;background:var(--card);border-radius:22px;padding:26px 24px;min-height:320px}.pm-d:empty{visibility:hidden}.pm-d .list,.pm-d .notice{background:var(--bg)}.pm .it.sel{background:var(--accentSoft)}}
 .cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.12em;font-weight:400}.sheet .cs-tp{margin:0 2px 2px}
@@ -619,7 +619,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='260f6b8fdf',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='45be22556a',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1819,7 +1819,7 @@ function csTlMix() {
   var empty = g.querySelector('.empty'); if (empty) empty.remove();
   T.slice().sort(function (a, b) { return when(b.id) - when(a.id); }).forEach(function (x) {
     var w = document.createElement('div'); w.className = 'cs-w1'; w.setAttribute('data-tlw', '1');
-    w.innerHTML = '<button class="cs-c" data-tl="' + esc(x.id) + '" style="position:relative;width:100%"><span class="cs-p">' + (x.img ? '<img alt="" src="' + esc(x.img) + '">' : '') + '<span>' + esc(x.n.slice(0, 1)) + '</span><span class="cs-n"><b>' + esc(x.n) + '</b>' + (x.ht ? esc(x.ht) + 'cm' : '') + '</span><span class="cs-ag" style="position:absolute;left:0;right:0;top:0;bottom:auto;background:#111;color:#fff;font-size:11.5px;font-weight:700;line-height:1.4;padding:7px 10px;text-align:left;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:auto;height:auto">事務所' + (x.ag ? '｜' + esc(x.ag) : '') + '</span></span></button>';
+    w.innerHTML = '<button class="cs-c" data-tl="' + esc(x.id) + '" style="position:relative;width:100%"><span class="cs-p">' + (x.img ? '<img alt="" src="' + esc(x.img) + '">' : '') + '<span>' + esc(x.n.slice(0, 1)) + '</span><span class="cs-n"><b>' + esc(x.n) + '</b>' + (x.ht ? esc(x.ht) + 'cm' : '') + '</span>' + csAgBar(x.ag) + '</span></button>';
     var before = Array.prototype.filter.call(g.children, function (c) {
       if (c.hasAttribute('data-tlw')) return false;
       var b = c.matches('[data-p]') ? c : c.querySelector('[data-p]'), p = b && csP(b.dataset.p); return p && !p.st && (p.mute || when(p.id) < when(x.id));
@@ -1891,7 +1891,7 @@ function csPeople() {
     L = L.map(function (p, i) { return [rank(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });   // 星、ふつう、×の順
     var can = CS.people.filter(csCan).length; $('cn').textContent = CS.people.length + '人' + (can < CS.people.length ? '（案件に呼べる人 ' + can + '人）' : '');   // 呼べない人：×をつけた人と、本登録がまだの人
     $('csg').innerHTML = L.length ? L.map(function (p) {
-      return '<div class="cs-w1' + (p.mute ? ' off' : '') + (p.j === 1 ? ' ag' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button></div>';
+      return '<div class="cs-w1' + (p.mute ? ' off' : '') + (p.j === 1 ? ' ag' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.j === 1 ? csAgBar(p.agn) : '') + (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button></div>';
     }).join('') : '<div class="empty" style="grid-column:1/-1;text-align:center">条件に合う人は、まだリストにいません。</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { castPerson(csP(el.dataset.p)); }; });
     csMkBind(function () { if ($('csg')) draw(); }); csTlMix(); csImgs();
@@ -2429,7 +2429,8 @@ function csInvBind(p, done) {
 }
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
 var CS_TOP = 'プレミアム';
-function csTop(p) { return ''; }   // 事務所の人は、文字ではなく一覧の写真を黒い枠で囲む（.cs-w1.ag）
+function csTop(p) { return ''; }
+function csAgBar(n) { return '<span class="cs-agb">事務所' + (n ? '｜' + esc(n) : '') + '</span>'; }   // 事務所の人は全員、写真の上に黒い帯（2026-12-28 Akiさん）
 /* 年齢。誕生月が過ぎたか、まだかで1つに決まる。誕生月の間と、月を聞いていない人だけ「26-27歳」のように幅で出す */
 function csAge(p) {
   if (!p.b) return ''; var t = new Date(), y = t.getFullYear() - p.b, m = t.getMonth() + 1;
