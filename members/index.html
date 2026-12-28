@@ -615,7 +615,7 @@ body.frd .sheet{--bg:#0b0b0c;--card:#0b0b0c;--ink:#fff;--sub:rgba(255,255,255,.5
 table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.rf th:first-child,.rf td:first-child{text-align:left}.rf th{font-weight:600;color:var(--sub);font-size:12px}.rf td small{display:block;color:var(--sub);font-size:11px}
 .tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
-<script id="fresh">(function(){var v='67eb7136ec',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='b4b764df12',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -784,6 +784,7 @@ function dockItems(d, client) {
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
   if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="return pvModel()" target="_self"' : '') + '><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
   if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
+  if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#0b0b0c">' + '<svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:1.6"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>' + '</span>', 'TOMODACHI', 'tmdapp'));   // 代表のMOTIF TOMODACHI（QRコードと合言葉つきのリンク）
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
 }
@@ -881,6 +882,7 @@ function bindDock() {
   if ($('cast')) $('cast').onclick = function () { castView(); };
   if ($('mcard')) $('mcard').onclick = mcardInfo;
   if ($('ppl')) $('ppl').onclick = adminView;
+  if ($('tmdapp')) $('tmdapp').onclick = function () { frHome(D, 1); };
   if ($('slk')) $('slk').onclick = openSlack;
   if ($('plusapp')) $('plusapp').onclick = function () { jobs(); };
 }
@@ -901,6 +903,7 @@ function sideHtml(d, active) {
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
   if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="return pvModel()" target="_self"' : '') + '>' + IC.cast + '<span>Model Account</span></a>';
   if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
+  if (pmBoss(d)) h += it('tmd', 'MOTIF TOMODACHI', '<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>');
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
   if (d.slackUrl) h += it('slack', 'Slack', ico.slack, x);
@@ -910,7 +913,7 @@ function sideHtml(d, active) {
 }
 function bindSide() {
   var sd = document.querySelector('.sd'); if (!sd) return;
-  var act = { home: function () { home(D); }, cases: function () { casesView(); }, cast: function () { castView(); }, mcard: mcardInfo, ppl: adminView, slack: openSlack, add: function (el) { jobs(el); }, me: account };
+  var act = { home: function () { home(D); }, cases: function () { casesView(); }, cast: function () { castView(); }, mcard: mcardInfo, ppl: adminView, tmd: function () { frHome(D, 1); }, slack: openSlack, add: function (el) { jobs(el); }, me: account };
   sd.onclick = function (e) { var el = e.target.closest('[data-nav]'); if (el && act[el.dataset.nav]) act[el.dataset.nav](el); };
   sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
   sdOrder(sd);
