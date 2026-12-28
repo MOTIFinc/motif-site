@@ -101,8 +101,11 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   }
   if (mine) {
     busy();
-    call('apMe', tok, 1).then(function (r) {
+    var PH = ''; try { PH = localStorage.getItem('mx_page_hv') && localStorage.getItem('mx_page_html') ? localStorage.getItem('mx_page_hv') : ''; } catch (e) {}   // 画面は端末に覚えておき、変わったときだけ受け取る
+    call('apMe', tok, 1, '', PH).then(function (r) {
       if (!/^#(my|offer-)/.test(location.hash)) history.replaceState(null, '', '#my');
+      if (r.html) { try { localStorage.setItem('mx_page_html', r.html); localStorage.setItem('mx_page_hv', r.hv || ''); } catch (e) { try { localStorage.removeItem('mx_page_html'); localStorage.removeItem('mx_page_hv'); } catch (er) {} } }
+      else { try { r.html = localStorage.getItem('mx_page_html') || ''; } catch (e) {} if (!r.html) { try { localStorage.removeItem('mx_page_hv'); } catch (e) {} location.reload(); return; } }
       show(r.html, { call: call, tok: tok, me: r, logout: function () { call('ptLogout', tok).catch(function () {}).then(function () { out(); location.replace(MEM); }); }, gone: function () { out(); $('view').textContent = ''; tell('登録した情報を消しました', 'これまで、ありがとうございました。'); } });
     }).catch(function (e) { if (/ログイン/.test(e.message)) location.replace(MEM); else tell('ページを開けませんでした', e.message); });
     return;
