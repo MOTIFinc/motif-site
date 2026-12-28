@@ -24,7 +24,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MOTIF", "url": "https://motif-tokyo.com/", "logo": "https://motif-tokyo.com/assets/img/logo-motif.png?v=5520a973", "email": "contact@motif-tokyo.com", "description": "パリと東京を拠点に活動するクリエイティブチーム。ビジュアル制作・SNS運用・イベント企画。", "areaServed": ["JP", "FR"]}</script>
   <link rel="alternate" hreflang="ja" href="https://motif-tokyo.com/">
   <link rel="alternate" hreflang="en" href="https://motif-tokyo.com/en/">
-<script id="fresh">(function(){var v='5f0e0462bb',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='637523b3b9',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head>
 <body>
 
@@ -297,19 +297,21 @@ body.pulling .pull-members{visibility:visible}
 .pull-members img{height:18px;width:auto;filter:invert(1);animation:pm-neon 3.6s linear .2s infinite}
 .pull-members span{font-family:"Inter","Noto Sans JP",sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;color:#6e6e73;line-height:1}
 body.pulling>:not(.pull-members):not(script):not(style){transform:translateY(var(--pull,0px))}
-body.pull-back>:not(.pull-members):not(script):not(style){transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+body.pull-back>:not(.pull-members):not(script):not(style){transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes pm-neon{0%,100%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}3%{opacity:.25;filter:invert(1)}5%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}8%{opacity:.4;filter:invert(1)}10%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}52%{opacity:1;filter:invert(1) drop-shadow(0 0 6px rgba(255,255,255,.35))}54%{opacity:.5;filter:invert(1)}56%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}}
 @media (prefers-reduced-motion:reduce){.pull-members img{animation:none}}</style>
 <script>(function(){var b=document.body,pull=0,t=null,y0=null,done=false,H=function(){return innerHeight;};
 function set(v){pull=Math.max(0,v);b.style.setProperty('--pull',pull+'px');b.classList.toggle('pulling',pull>0);}
-function go(){done=true;b.classList.add('pull-back');set(H());setTimeout(function(){location.href='/members/';},330);}
+function go(){done=true;try{sessionStorage.setItem('mx_top','1');}catch(e){}b.classList.add('pull-back');set(H());setTimeout(function(){location.href='/members/';},460);}
 function back(){b.classList.add('pull-back');set(0);setTimeout(function(){b.classList.remove('pull-back');},360);}
 function end(){if(done)return;if(pull>H()*.35)go();else if(pull>0)back();}
 addEventListener('wheel',function(e){if(done||scrollY>0)return;if(e.deltaY<0||pull>0){b.classList.remove('pull-back');set(pull-e.deltaY*.5);clearTimeout(t);t=setTimeout(end,160);if(pull>0)e.preventDefault();}},{passive:false});
 addEventListener('touchstart',function(e){y0=!done&&scrollY<=0?e.touches[0].clientY:null;b.classList.remove('pull-back');},{passive:true});
 addEventListener('touchmove',function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;if(d>0&&scrollY<=0){set(d*.6);e.preventDefault();}else if(pull>0){set(0);}},{passive:false});
 addEventListener('touchend',function(){if(y0!==null)end();y0=null;},{passive:true});
-addEventListener('pageshow',function(){done=false;b.classList.remove('pull-back');set(0);});})();</script>
+addEventListener('pageshow',function(){done=false;b.classList.remove('pull-back');set(0);});
+var bk=false;try{bk=sessionStorage.getItem('mx_back')==='1';sessionStorage.removeItem('mx_back');}catch(e){}
+if(bk){document.documentElement.classList.remove('intro-on');set(H());requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('pull-back');set(0);setTimeout(function(){b.classList.remove('pull-back');},380);});});}})();</script>
 <script src="assets/js/main.js?v=b2867338"></script>
 </body>
 </html>
