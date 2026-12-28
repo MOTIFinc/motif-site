@@ -453,11 +453,11 @@ body.dock .home[style*="--n:4"] .app .ic{width:58px;height:58px;border-radius:16
   .pcx h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:700;margin:0 0 12px}.pcx h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:12px}
   .pcx .sk{aspect-ratio:16/9;border-radius:12px;background:var(--soft);margin-bottom:60px}
   .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 18px}.pk h3{grid-column:1/-1;font-size:14px;font-weight:700;margin:6px 0 -10px;padding-top:22px;border-top:1px solid var(--line)}
-  .pk-c{position:relative;min-width:0}.pk-c a{display:block;color:inherit;text-decoration:none}
+  .pk-c{position:relative;min-width:0;container-type:inline-size}.pk-c>.pk-a{top:calc(56.25cqw - 40px)}.pk-c a{display:block;color:inherit;text-decoration:none}
   .pk-c .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:12px;background:var(--soft);overflow:hidden}.pk-c .ph i{font-style:normal;font-size:13px;color:var(--sub)}
   .pk-c .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.pk-c .ph img.on{opacity:1;background:var(--soft)}.pk-c .ph img.fit{object-fit:contain}
   .pk-c small{display:block;font-size:11px;color:var(--sub);margin:9px 0 3px}.pk-c b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:400;line-height:1.5}
-  .pk-c .pk-a{width:40px;height:40px}.pk-c .pk-a svg{width:18px;height:18px}
+  .pk-c .pk-a{width:40px;height:40px}.pk-c>.pk-a{top:calc(56.25cqw - 48px)}.pk-c .pk-a svg{width:18px;height:18px}
 }
 @media (min-width:1024px){
   body.side .hw{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,330px);gap:clamp(28px,3vw,56px);align-items:center;height:100vh;max-width:none;padding-top:0;padding-bottom:0}
@@ -619,7 +619,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='e5c1f1f9b7',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='260f6b8fdf',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1073,11 +1073,11 @@ function artPut(a) {
   artTitle();
 }
 /* ＋：作品のページを、題名と作者のメモを付けて入れる。絵の全体がリンクなので、押しても作品のページは開かない */
-/* ＋を、絵の右上の角に合わせる */
+/* ＋を、絵の右下の角に合わせる */
 function artPin(el) {
   var im = el.querySelector('.fr img'), b = el.querySelector('.art-p'); if (!b || b.parentNode !== el) return;
   var ok = im && im.offsetWidth && im.classList.contains('on'); b.style.visibility = ok ? '' : 'hidden'; if (!ok) return;
-  b.style.top = (im.offsetTop + 10) + 'px'; b.style.left = (im.offsetLeft + im.offsetWidth - (b.offsetWidth || 40) - 10) + 'px';
+  b.style.top = (im.offsetTop + im.offsetHeight - (b.offsetHeight || 40) - 10) + 'px';   // 右下の角（2026-12-28 Akiさん） b.style.left = (im.offsetLeft + im.offsetWidth - (b.offsetWidth || 40) - 10) + 'px';
 }
 window.addEventListener('resize', function () { if ($('arts')) { Array.prototype.forEach.call($('arts').children, artPin); Array.prototype.forEach.call($('arts').children, artCap); artBar(); } });
 /* PC：題名と出どころを、絵のすぐ下に絵の幅で置く */
@@ -1098,7 +1098,7 @@ function artPlus(a, el) {
   var cap = el.querySelector('.cap'), b = el.querySelector('.art-p'); if (b) b.remove();
   if (!tmMay('case') || !/^https?:/.test(a.url || '')) return;
   b = document.createElement('button'); b.type = 'button'; b.className = 'pk-a art-p';
-  el.appendChild(b); setTimeout(function () { artPin(el); }, 0);   // ＋は、どの画面でも絵の右上の角に置く（今日の記事と同じ）
+  el.appendChild(b); setTimeout(function () { artPin(el); }, 0);   // ＋は、どの画面でも絵の右下の角に置く（今日の記事と同じ）
   var draw = function () { var has = pickHas(a.url); b.disabled = has || !!B.as; b.title = has ? 'Case Bookに入っています' : 'この絵をCase Bookに入れる'; b.setAttribute('aria-label', b.title); b.innerHTML = plusSvg(has); };
   draw();
   b.onclick = function (e) {
@@ -2880,7 +2880,7 @@ function jobList(strict) {
     cl: [cb, SV.link, 'リンクを貼る', 'タイトルと画像は自動', '#111113', jobLink],
     cf: [cb, SV.up, '画像・PDFを選ぶ', 'Case Bookに入れる', '#af52de', jobCaseFile],
     pj: [st && tmMay('job'), IC.folder, '案件を作る', '共有ドライブにフォルダを作る', '#34c759', jobProject],
-    inv: [st, SV.person, '人を招待', 'メンバー・クライアント' + (pmBoss() ? '・TOMODACHI' : '') + 'に、すぐリンクを渡す', '#ff2d55', function () { if (sec === 'admin') jobInvite('', PM.tab); else jobInvite(OPEN && OPEN.p && OPEN.p.id); }]
+    inv: [st, SV.person, '人を招待', 'MEMBERS・CLIENTS' + (pmBoss() ? '・TOMODACHI' : '') + 'に、すぐリンクを渡す', '#ff2d55', function () { if (sec === 'admin') jobInvite('', PM.tab); else jobInvite(OPEN && OPEN.p && OPEN.p.id); }]
   };
   // スマホのホームは、名刺を撮るなどをすぐ始められるように、全部を出す
   var L = { mcard: ['card', 'nc', 'imp'], cases: ['cl', 'cf'].concat(!pc && !pmBoss() ? ['pj', 'inv'] : []), cast: ['cinv', 'cjob'], admin: pc ? ['inv'] : ['inv', 'pj'], home: pc ? ['pj', 'inv'] : ['card', 'nc', 'imp', 'cinv', 'cs', 'pj', 'inv'] }[sec].filter(function (k) { return X[k][0]; });
@@ -3416,7 +3416,7 @@ function connected(name, kind, email) {
 }
 function jobInvite(preId, want) {
   var kind = want === 'client' || want === 'member' && tmMay('inv') || want === 'friend' && pmBoss() ? want : 'team', pj = D.projects.filter(function (p) { return p.type !== 'exec'; });
-  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd"><button class="on" data-k="team">メンバー</button><button data-k="client">クライアント</button>' + (pmBoss() ? '<button data-k="friend" lang="en">TOMODACHI</button>' : '') + '</div><div id="frv" hidden></div><div id="iv" hidden></div><div id="tmv" hidden></div><div id="ivf">' +
+  var s = sheet('<h3>人を招待</h3><div class="seg" id="kd"><button class="on" data-k="team" lang="en">MEMBERS</button><button data-k="client" lang="en">CLIENTS</button>' + (pmBoss() ? '<button data-k="friend" lang="en">TOMODACHI</button>' : '') + '</div><div id="frv" hidden></div><div id="iv" hidden></div><div id="tmv" hidden></div><div id="ivf">' +
     '<input class="fld" id="nm" placeholder="名前（例：奥村 太郎）"><input class="fld" id="em2" type="email" placeholder="メールアドレス">' +
     '<div id="pjw"><select class="fld" id="pj">' + pj.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + (tmMay('job') ? '<option value="">＋ 新しい案件を作る</option>' : '') + '</select>' +
     '<input class="fld" id="np" placeholder="新しい案件名（例：〇〇社 展示会2027）"></div>' +
@@ -3716,7 +3716,7 @@ function pmExtra() {
 }
 function pmBoss(d) { d = d || D; return !!(d && d.owner && !d.preview && !B.as); }
 var PEOPLE = null;
-var KIND = { staff: 'メンバー', team: 'メンバー', client: 'クライアント', member: 'モデル', friend: 'TOMODACHI' };
+var KIND = { staff: 'MEMBERS', team: 'MEMBERS', client: 'CLIENTS', member: 'モデル', friend: 'TOMODACHI' };   // TOMODACHIに合わせて英語（2026-12-28 Akiさん）
 var FRN = {};   // TOMODACHIの人ごとの、紹介で本登録まで済んだ人数
 var PM = { tab: 'staff', q: '', sel: '' };   // 開いているタブ、探している言葉、選んでいる人
 var PM_WIDE = function () { return window.matchMedia('(min-width:900px)').matches; };
@@ -3732,7 +3732,7 @@ function adminView() {
   if (kinds.indexOf(PM.tab) < 0) PM.tab = 'staff';
   paint('<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="pm-h cb-h"><b>Members<small class="cb-d">メンバーとクライアントを管理する</small></b><button class="pill pri" id="pmi">' + SV.person + '人を招待</button></div>' + (dqN() ? '<div class="list pm-dq"><div class="it" id="pm-dq" role="button" tabindex="0"><span class="ic f" style="color:#e5484d">' + SV.info + '</span><span class="tx"><b>消去依頼</b><small>消すか、残すかを決める</small></span>' + dqDot(D, ' dq-i') + '</div></div>' : '') +
-    '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
+    '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '" lang="en">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
     '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div><div class="pm-x" id="pmx"></div></div><div class="pm-d" id="pmd"></div></div></div>' + dockHtml(D, 'ppl')); document.body.classList.add('dock'); bindDock(); markDock('ppl');
   $('bk').onclick = function () { home(D); }; if ($('pm-dq')) $('pm-dq').onclick = dqView;
   var extra = function () { $('pmx').innerHTML = pmExtra(); if ($('pm-fr')) $('pm-fr').onclick = frAdmin; if ($('pm-me')) $('pm-me').onclick = function () { frHome(D, 1); }; if ($('pm-rf')) $('pm-rf').onclick = refStats; $('pm-slk').onclick = slackSetup; }; extra();
