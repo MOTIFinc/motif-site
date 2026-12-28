@@ -538,17 +538,21 @@ html:not(.homev) body.dock .wrap{padding-left:14px;padding-right:14px}
 .hw .art .art-n{display:none}
 .hw .art>.art-p{position:absolute;right:auto;width:40px;height:40px;z-index:2}.hw .art>.art-p svg{width:18px;height:18px}
 }
-/* PCのホームの絵：文字を小さく、絵を上下の真ん中に。＋は絵の右上、↓（次の絵）は下の真ん中。どちらも今日の記事の＋と同じ大きさ */
+/* PCのホームの絵：絵を上下の真ん中に。題名と出どころは、絵のすぐ下に、絵の幅にそろえて置く（artCap）。
+   ＋は絵の右上。次の絵へは、ボタンではなくスクロールで。右の細い棒で、いまどこにいるかが分かる（artBar） */
 @media (min-width:1024px){
-body.side .hw .art{position:relative;padding:66px 0 22px}
-body.side .hw .art .cap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin:12px 2px 0;font-size:10px;line-height:1.45}
-body.side .hw .art .cap>span{grid-column:1;grid-row:1}
-body.side .hw .art .cap b{font-size:10.5px}
-body.side .hw .art .cap em{grid-column:3;grid-row:1;justify-self:end;font-size:9.5px}
-body.side .hw .art .cap .art-n{grid-column:2;grid-row:1;width:32px;height:32px;margin:0}
-body.side .hw .art .cap .art-n svg{width:15px;height:15px}
+body.side .hw{position:relative}
+body.side .hw .art{position:relative;padding:44px 0 44px}
+body.side .hw .art .cap{position:absolute;visibility:hidden;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:10px;line-height:1.45;opacity:.8}
+body.side .hw .art .cap>span{min-width:0;flex:1}
+body.side .hw .art .cap b{display:inline;font-size:10px;margin-right:6px}
+body.side .hw .art .cap em{font-size:9.5px}
+body.side .hw .art .cap .art-n{display:none}
 body.side .hw .art>.art-p{position:absolute;right:auto;width:32px;height:32px;margin:0;z-index:2}
 body.side .hw .art>.art-p svg{width:15px;height:15px}
+#artbar{position:absolute;z-index:3;width:3px;border-radius:2px;background:var(--line);pointer-events:none}
+#artbar i{position:absolute;left:0;right:0;border-radius:2px;background:var(--ink);opacity:.5;transition:top .2s}
+}
 }
 .cs-sg{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:10.5px;font-style:normal;font-weight:600;line-height:1.6;background:var(--soft);color:var(--sub)}.cs-sg.ok{background:#e6f4ea;color:#1f7a45}.cs-sg.wait{background:#fff4e5;color:#b45309}.cs-sg.no{opacity:.6}body.dark .cs-sg.ok{background:rgba(52,199,89,.16);color:#5fd38a}body.dark .cs-sg.wait{background:rgba(255,159,10,.16);color:#ffb340}
 </style></head><body>
@@ -944,7 +948,7 @@ function artSeen() { try { var a = JSON.parse(ls('motif_seen') || '[]'); return 
 function artGet() { return run('ptArt', tok(), B.as, B.k, artSeen()).then(function (a) { if (a && a.url) { var h = artHash(a.url); ls('motif_seen', JSON.stringify(artSeen().filter(function (x) { return x !== h; }).concat(h).slice(-600))); } return a; }); }
 function showArt() {
   var box = $('arts');
-  box.onscroll = function () { if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artTitle(); artMore(); };
+  box.onscroll = function () { artBar(); if (!box.clientHeight) return; ARTI = Math.round(box.scrollTop / (box.clientHeight || 1)); artTitle(); artMore(); };
   if (ARTS.length) { box.innerHTML = ''; ARTS.forEach(artPut); box.scrollTop = ARTI * box.clientHeight; artMore(); return; }
   var pre = null; try { pre = JSON.parse(ls('motif_art') || 'null'); } catch (e) {}
   var stash = function () { artGet().then(function (a) { if (!a) return; ls('motif_art', JSON.stringify(a)); var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = a.img; }).catch(function () {}); };   // 次に開いたときの1枚目
@@ -973,7 +977,7 @@ function artPut(a) {
   var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
   el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + (a.ed ? '<button type="button" class="art-m">models.com のエディトリアル一覧 ↗</button>' : '');
   if (a.ed) el.querySelector('.art-m').onclick = function (e) { e.preventDefault(); e.stopPropagation(); window.open('https://models.com/db/editorial/', '_blank', 'noopener'); };
-  im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); artPin(el); };
+  im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); artPin(el); artCap(el); artBar(); };
   im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); return; } var i = ARTS.indexOf(a); if (i > ARTI && el.parentNode) { ARTS.splice(i, 1); el.remove(); artMore(); } };   // 写真を読めない絵は、見る前に外す
   im.src = a.img; el.querySelector('.fr').appendChild(im); $('arts').appendChild(el);
   var n = document.createElement('button'); n.type = 'button'; n.className = 'pk-a art-n'; n.title = '次の絵'; n.setAttribute('aria-label', '次の絵'); n.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
@@ -989,7 +993,20 @@ function artPin(el) {
   var ok = im && im.offsetWidth && im.classList.contains('on'); b.style.visibility = ok ? '' : 'hidden'; if (!ok) return;
   b.style.top = (im.offsetTop + 10) + 'px'; b.style.left = (im.offsetLeft + im.offsetWidth - (b.offsetWidth || 40) - 10) + 'px';
 }
-window.addEventListener('resize', function () { if ($('arts')) Array.prototype.forEach.call($('arts').children, artPin); });
+window.addEventListener('resize', function () { if ($('arts')) { Array.prototype.forEach.call($('arts').children, artPin); Array.prototype.forEach.call($('arts').children, artCap); artBar(); } });
+/* PC：題名と出どころを、絵のすぐ下に絵の幅で置く */
+function artCap(el) {
+  var im = el.querySelector('.fr img'), c = el.querySelector('.cap'); if (!im || !c || !window.matchMedia('(min-width:1024px)').matches) return;
+  if (!im.offsetWidth) return; c.style.left = im.offsetLeft + 'px'; c.style.width = im.offsetWidth + 'px'; c.style.top = (im.offsetTop + im.offsetHeight + 10) + 'px'; c.style.visibility = 'visible';
+}
+/* PC：絵の右に細い棒。何枚目にいるかが分かり、スクロールで次に行けると分かる */
+function artBar() {
+  var box = $('arts'), hw = box && box.parentNode; if (!box || !window.matchMedia('(min-width:1024px)').matches || !document.body.classList.contains('side')) return;
+  var b = $('artbar'); if (!b) { b = document.createElement('div'); b.id = 'artbar'; b.innerHTML = '<i></i>'; hw.appendChild(b); }
+  var r = box.getBoundingClientRect(), q = hw.getBoundingClientRect(), H = Math.round(r.height * .36), n = Math.max(ARTS.length, 2), h = Math.max(18, Math.round(H / n));
+  b.style.left = (r.right - q.left - 10) + 'px'; b.style.top = (r.top - q.top + (r.height - H) / 2) + 'px'; b.style.height = H + 'px';
+  var k = box.scrollHeight - box.clientHeight; b.firstChild.style.height = h + 'px'; b.firstChild.style.top = Math.round((H - h) * (k > 0 ? Math.min(1, box.scrollTop / k) : 0)) + 'px';
+}
 function artPlus(a, el) {
   var cap = el.querySelector('.cap'), b = el.querySelector('.art-p'); if (b) b.remove();
   if (!tmMay('case') || !/^https?:/.test(a.url || '')) return;
