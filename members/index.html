@@ -555,6 +555,24 @@ body.side .hw .art>.art-p svg{width:15px;height:15px}
 }
 }
 .cs-sg{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:10.5px;font-style:normal;font-weight:600;line-height:1.6;background:var(--soft);color:var(--sub)}.cs-sg.ok{background:#e6f4ea;color:#1f7a45}.cs-sg.wait{background:#fff4e5;color:#b45309}.cs-sg.no{opacity:.6}body.dark .cs-sg.ok{background:rgba(52,199,89,.16);color:#5fd38a}body.dark .cs-sg.wait{background:rgba(255,159,10,.16);color:#ffb340}
+/* 写真の位置を決める画面 */
+.crp{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.crp-in{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;padding:18px;text-align:center}
+.crp-in b{font-size:16px}.crp-in small{font-size:12.5px;opacity:.7;margin-top:-6px}
+.crp-f{position:relative;overflow:hidden;touch-action:none;cursor:grab;border-radius:14px;box-shadow:0 0 0 2px #fff;background:#222}
+.crp-f:active{cursor:grabbing}
+.crp-f img{position:absolute;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.crp input[type=range]{width:min(300px,76vw);accent-color:#fff}
+.crp-b{display:flex;gap:10px;width:min(300px,76vw)}
+.crp-b button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:inherit;font-size:15px}
+.crp-b .crp-ok{background:#fff;color:#000;border-color:#fff;font-weight:600}
+/* PCのホーム：左のメニューと、右の「今日の記事」を同じ幅に（2026-12-28 Akiさん） */
+@media (min-width:1024px){
+body.side .sd{width:var(--colw,264px)}
+body.side .hw{grid-template-columns:minmax(0,1fr) var(--colw,264px)}
+#artbar{display:none}
+}
+:root{--colw:clamp(240px,18vw,292px)}
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -941,7 +959,7 @@ function pickLoad() {
 function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
 /* ---------- ホームの絵：縦に送ると、次の絵が出る。どの絵も＋で Case Book の「アート」に入る ---------- */
-var ARTS = [], ARTI = 0, ARTW = 0, ARTX = 0;   // 出した絵、いま見ている番号、読み込み中、続けて重なった回数
+var ARTS = [], ARTI = 0, ARTW = 0, ARTX = 0, ARTXT = 0;   // 出した絵、いま見ている番号、読み込み中、続けて重なった回数
 /* この端末で見た絵を600点まで覚えて、サーバーに伝える（同じ絵を出さないため）。artHash は art.gs の arHash_ と同じ計算 */
 function artHash(u) { u = String(u || ''); for (var h = 5381, i = 0; i < u.length; i++) h = (h * 33 ^ u.charCodeAt(i)) >>> 0; return h.toString(36); }
 function artSeen() { try { var a = JSON.parse(ls('motif_seen') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -959,7 +977,10 @@ function showArt() {
 function artAdd(a) { ARTS.push(a); if ($('arts')) artPut(a); }
 /* いつも1枚先まで用意する。同じ絵が続けて5回来たら、そこで止める */
 function artMore() {
-  if (ARTW || ARTX >= 5 || ARTS.length >= 60 || ARTI < ARTS.length - 2 || !$('arts')) return;
+  var bx = $('arts'); if (!bx) return;
+  var end = bx.scrollHeight - bx.scrollTop - bx.clientHeight < bx.clientHeight * 1.6;   // 下の方まで来たら、番号に関係なく次を用意する（下で止まらないように）
+  if (end && ARTX >= 5 && Date.now() - (ARTXT || 0) > 4000) { ARTX = 0; ARTXT = Date.now(); }   // 続けて重なっても、下にいる間は少し待ってまた探す
+  if (ARTW || ARTX >= 5 || ARTS.length >= 120 || (ARTI < ARTS.length - 2 && !end)) return;
   ARTW = 1;
   artGet().then(function (a) {
     ARTW = 0;
@@ -975,8 +996,7 @@ function artTitle() {
 }
 function artPut(a) {
   var el = document.createElement('a'), im = new Image(); el.className = 'art'; el.target = '_blank'; el.rel = 'noopener'; el.href = /^https?:/.test(a.url || '') ? a.url : '#';
-  el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + (a.ed ? '<button type="button" class="art-m">models.com のエディトリアル一覧 ↗</button>' : '');
-  if (a.ed) el.querySelector('.art-m').onclick = function (e) { e.preventDefault(); e.stopPropagation(); window.open('https://models.com/db/editorial/', '_blank', 'noopener'); };
+  el.innerHTML = '<div class="fr"></div><div class="cap"><span><b>' + esc(a.title) + '</b>' + esc([a.artist, a.date].filter(Boolean).join(', ')) + '</span><em>' + esc(a.src || 'Public Domain') + ' ↗</em></div>' + '';
   im.alt = a.title || ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { im.classList.add('on'); artPin(el); artCap(el); artBar(); };
   im.onerror = function () { if (!im.dataset.r && /843,/.test(im.src)) { im.dataset.r = 1; im.src = a.img.replace('843,', '600,'); return; } var i = ARTS.indexOf(a); if (i > ARTI && el.parentNode) { ARTS.splice(i, 1); el.remove(); artMore(); } };   // 写真を読めない絵は、見る前に外す
   im.src = a.img; el.querySelector('.fr').appendChild(im); $('arts').appendChild(el);
@@ -1000,7 +1020,8 @@ function artCap(el) {
   if (!im.offsetWidth) return; c.style.left = im.offsetLeft + 'px'; c.style.width = im.offsetWidth + 'px'; c.style.top = (im.offsetTop + im.offsetHeight + 10) + 'px'; c.style.visibility = 'visible';
 }
 /* PC：絵の右に細い棒。何枚目にいるかが分かり、スクロールで次に行けると分かる */
-function artBar() {
+function artBar() {   // 細い棒は外した（2026-12-28 Akiさん）。前の版の棒が残っていたら消す
+  var old = $('artbar'); if (old) old.remove(); return;
   var box = $('arts'), hw = box && box.parentNode; if (!box || !window.matchMedia('(min-width:1024px)').matches || !document.body.classList.contains('side')) return;
   var b = $('artbar'); if (!b) { b = document.createElement('div'); b.id = 'artbar'; b.innerHTML = '<i></i>'; hw.appendChild(b); }
   var r = box.getBoundingClientRect(), q = hw.getBoundingClientRect(), H = Math.round(r.height * .36), n = Math.max(ARTS.length, 2), h = Math.max(18, Math.round(H / n));
@@ -1027,6 +1048,7 @@ function pickDraw() {
   if (!PICK.L.length) { PICK.day = ''; pickNone(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
   $('pkn').textContent = PICK.n ? '今日の1件、入れました' : '＋で Case Book に入ります'; $('pkn').className = PICK.n ? 'ok' : '';
   el.innerHTML = PICK.L.map(function (o, i) {
+    if (!o.i) return i && i === PICK.m ? '<h3>これまでの記事</h3>' : '';   // 写真のない記事は出さない（2026-12-28 Akiさん）
     var has = pickHas(o.u), tip = has ? 'Case Bookに入っています' : 'Case Bookに入れる';
     return (i && i === PICK.m ? '<h3>これまでの記事</h3>' : '') + '<div class="pk-c"><a href="' + esc(o.u) + '" target="_blank" rel="noopener"' + (o.e ? ' title="' + esc(o.e) + '"' : '') + '><span class="ph"><i>' + esc(o.s) + '</i>' + (o.i ? '<img src="' + esc(o.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span><small>' + esc(o.s) + (o.w ? '・' + esc(o.w) : '') + (o.b ? '・はてブ ' + o.b : '') + '</small><b>' + esc(o.t) + '</b></a>' +
       '<button class="pk-a" data-pk="' + i + '"' + (has || B.as ? ' disabled' : '') + ' title="' + tip + '" aria-label="' + tip + '">' + plusSvg(has) + '</button></div>';
@@ -1034,7 +1056,7 @@ function pickDraw() {
   /* 写真：読めないときは、参照元を付けてもう一度。それでもだめなら、サイトの名前の枠を出す。極端に横長、縦長の写真は、切らずに全体を見せる */
   Array.prototype.forEach.call(el.querySelectorAll('img'), function (m) {
     m.onload = function () { var q = m.naturalWidth / m.naturalHeight; m.className = q > 2.2 || q < 1.2 ? 'on fit' : 'on'; };
-    m.onerror = function () { if (m.dataset.re) return m.remove(); m.dataset.re = 1; m.referrerPolicy = 'strict-origin-when-cross-origin'; m.src = m.src; };
+    m.onerror = function () { if (m.dataset.re) { var cd = m.closest('.pk-c'); if (cd) cd.remove(); else m.remove(); return; } m.dataset.re = 1; m.referrerPolicy = 'strict-origin-when-cross-origin'; m.src = m.src; };
     if (m.complete && m.naturalWidth) m.onload();
   });
   Array.prototype.forEach.call(el.querySelectorAll('[data-pk]'), function (b) { b.onclick = function () {
@@ -1653,7 +1675,8 @@ function castEdit(p, from) {
   var pics = function () {
     $('cpic').innerHTML = ph.map(function (f, i) { return '<span class="cs-p"' + (f.up ? '' : ' data-ph="' + esc(f.s) + '"') + '>' + (f.up ? '<img src="' + f.up.s + '" alt="">' : '') + '<button type="button" data-x="' + i + '" aria-label="この写真を外す">×</button></span>'; }).join('') + (ph.length < 8 ? '<button type="button" class="cs-p add" id="cadd">＋ 写真</button>' : '');
     Array.prototype.forEach.call($('cpic').querySelectorAll('[data-x]'), function (b) { b.onclick = function () { ph.splice(+b.dataset.x, 1); pics(); }; });
-    var add = $('cadd'); if (add) { add.style.cssText = 'position:relative;inset:auto;width:84px;height:auto;border-radius:12px;background:var(--card);color:var(--accent);font-size:13px'; add.onclick = function () { pickFile('image/*', false, true, function (fs) { fs.slice(0, 8 - ph.length).forEach(function (f) { shrink(f, 1400, function (u) { shrink(f, 480, function (t) { if (!/^data:image\/jpeg/.test(u) || !/^data:image\/jpeg/.test(t)) { alertBox('この写真は読み込めませんでした。JPEGかPNGで試してください。'); return; } ph.push({ up: { f: u, s: t } }); if ($('cpic')) pics(); }); }); }); }); }; }
+    var add = $('cadd'); if (add) { add.style.cssText = 'position:relative;inset:auto;width:84px;height:auto;border-radius:12px;background:var(--card);color:var(--accent);font-size:13px'; add.onclick = function () { pickFile('image/*', false, true, function (fs) { var one = function (f, u0) { var go = function (u) { var t = cropSmall(u, 480, function (t) { if (!/^data:image\/jpeg/.test(u) || !/^data:image\/jpeg/.test(t)) { alertBox('この写真は読み込めませんでした。JPEGかPNGで試してください。'); return; } ph.push({ up: { f: u, s: t } }); if ($('cpic')) pics(); }); }; if (u0) go(u0); else shrink(f, 1400, go); };
+      if (fs.length === 1) cropPick(fs[0], 3 / 4, 1200, '一覧ではこの形で出ます', function (c) { one(fs[0], c.toDataURL('image/jpeg', .88)); }); else fs.slice(0, 8 - ph.length).forEach(function (f) { one(f); }); }); }; }
     csImgs();
   };
   pics();
@@ -2207,7 +2230,7 @@ function cardsView() {
   OPEN = { cards: 1 }; NAV = 'mcard';
   var tabs = [['all', 'すべて'], ['mine', '自分が会った人'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け'], ['dupes', '重複かも']];
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
-    '<div class="cb-h"><b>Name Card</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small>' + (D.owner && !B.as ? '<button class="act" id="nadm">リンクの管理</button>' : '') + '</span></div>' +
+    '<div class="cb-h"><b>Name Card</b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small>' + '' + '</span></div>' +
     '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off"></label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
     '<div id="nl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'mcard')); document.body.classList.add('dock'); bindDock(); markDock('mcard');
@@ -2810,6 +2833,42 @@ function done(title, sub) {
   s.innerHTML = '<div class="grab"></div><div class="done">' + SV.ok + '<b>' + esc(title) + '</b><small>' + esc(sub || '') + '</small></div><button class="primary" id="ok2">閉じる</button>';
   $('ok2').onclick = closeSheet;
 }
+/* 写真の形を自分で決める画面。指（マウス）でずらし、2本指・ホイール・つまみで拡大。決めた形の canvas を返す（2026-12-28） */
+function cropPick(file, ar, outW, note, done) {
+  var r = new FileReader();
+  r.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var ov = document.createElement('div'); ov.className = 'crp';
+      ov.innerHTML = '<div class="crp-in"><b>写真の位置を決める</b><small>' + esc(note || '') + (note ? '。' : '') + 'ずらして、広げて調整できます</small><div class="crp-f"><img alt=""></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="拡大"><div class="crp-b"><button type="button" class="crp-x">やめる</button><button type="button" class="crp-ok">この形で使う</button></div></div>';
+      document.body.appendChild(ov);
+      var f = ov.querySelector('.crp-f'), im = f.querySelector('img'), rg = ov.querySelector('input');
+      var W = Math.round(Math.min(window.innerWidth - 48, 440, (window.innerHeight - 230) * ar)), H = Math.round(W / ar);
+      f.style.width = W + 'px'; f.style.height = H + 'px'; if (ar === 1 && outW < 200) f.style.borderRadius = '50%';
+      im.src = img.src;
+      var base = Math.max(W / img.width, H / img.height), z = 1, x = 0, y = 0, P = {};
+      var setZ = function (v) { var n = Math.max(1, Math.min(4, v)); x *= n / z; y *= n / z; z = n; };
+      var draw = function () { var s = base * z, iw = img.width * s, ih = img.height * s, mx = (iw - W) / 2, my = (ih - H) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); im.style.width = iw + 'px'; im.style.height = ih + 'px'; im.style.left = ((W - iw) / 2 + x) + 'px'; im.style.top = ((H - ih) / 2 + y) + 'px'; rg.value = z; };
+      draw();
+      f.addEventListener('pointerdown', function (e) { try { f.setPointerCapture(e.pointerId); } catch (er) {} P[e.pointerId] = { x: e.clientX, y: e.clientY }; });
+      f.addEventListener('pointermove', function (e) { var p = P[e.pointerId]; if (!p) return; var ids = Object.keys(P); if (ids.length === 1) { x += e.clientX - p.x; y += e.clientY - p.y; } else { var o = P[ids[0] === String(e.pointerId) ? ids[1] : ids[0]], d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (d0 > 0) setZ(z * d1 / d0); } p.x = e.clientX; p.y = e.clientY; draw(); });
+      var up = function (e) { delete P[e.pointerId]; }; f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
+      f.addEventListener('wheel', function (e) { e.preventDefault(); setZ(z * Math.exp(-e.deltaY / 400)); draw(); }, { passive: false });
+      rg.oninput = function () { setZ(+rg.value); draw(); };
+      ov.querySelector('.crp-x').onclick = function () { ov.remove(); };
+      ov.querySelector('.crp-ok').onclick = function () {
+        var s = base * z, iw = img.width * s, ih = img.height * s, sx = -((W - iw) / 2 + x) / s, sy = -((H - ih) / 2 + y) / s, sw = W / s, sh = H / s;
+        var ow = Math.round(Math.min(outW, sw)), c = document.createElement('canvas'); c.width = ow; c.height = Math.round(ow / ar);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        ov.remove(); done(c);
+      };
+    };
+    img.onerror = function () { alertBox('この写真は読み込めませんでした。JPEGかPNGで試してください。'); };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+function cropSmall(u, max, cb) { var i = new Image(); i.onload = function () { var k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', .86)); }; i.onerror = function () { cb(''); }; i.src = u; }
 function pickFile(accept, capture, multiple, cb) {
   var i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (capture) i.setAttribute('capture', 'environment'); if (multiple) i.multiple = true;
   i.onchange = function () { cb(Array.prototype.slice.call(i.files)); }; i.click();
@@ -2999,7 +3058,7 @@ function account() {
   var h = '<div style="text-align:center;padding:4px 0 14px"><span class="av" style="width:76px;height:76px;margin:0 auto;font-size:28px" id="bigav">' + (D.photo ? '<img src="' + esc(D.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(D.name || D.email))) + '</span>' +
     '<div style="font-size:19px;font-weight:700;margin-top:10px">' + esc(D.name || '') + (client ? ' 様' : '') + '</div><div style="font-size:12px;color:var(--sub)">' + esc(D.email) + '</div></div>';
   h += '<div class="list">' +
-    '<div class="it" id="a-name"><span class="ic f">' + SV.person + '</span><span class="tx"><b>名前を変える</b><small>' + esc(D.name || '') + '</small></span>' + goMark('in') + '</div>' +
+    '<div class="it" id="a-name"><span class="ic f">' + SV.person + '</span><span class="tx"><b>名前を変える</b><small>' + esc(D.name || '') + (D.kanji ? '（' + esc(D.kanji) + '）' : '') + '</small></span>' + goMark('in') + '</div>' +
     '<div class="it" id="a-photo"><span class="ic f">' + SV.cam + '</span><span class="tx"><b>写真を変える</b><small>' + (D.photo ? '今の写真を差し替え' : 'Googleの写真が使われます') + '</small></span>' + goMark('in') + '</div>' +
     (D.model ? '<a class="it" href="/invite/#my"><span class="ic f">' + IC.cast + '</span><span class="tx"><b>Model Account</b><small>' + (D.model === 2 ? '本登録がまだです' : '写真、プロフィール、届いた案件') + '</small></span>' + goMark('in') + '</a>' : '') +
     '</div>';
@@ -3012,26 +3071,18 @@ function account() {
     Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); }; });
   if ($('a-dq')) $('a-dq').onclick = dqView;
   $('a-name').onclick = function () {
-    var s2 = sheet('<h3>名前を変える</h3><input class="fld" id="nn" value="' + esc(D.name || '') + '" placeholder="名前"><button class="primary" id="go">保存</button><div class="msg" id="msg"></div>');
+    var s2 = sheet('<h3>名前を変える</h3><label class="cs-l" for="nn">ローマ字（画面にはこちらが出ます）</label><input class="fld" id="nn" value="' + esc(D.name || '') + '" placeholder="例：Akito Mizutani" autocomplete="name">' +
+      '<label class="cs-l" for="nk">漢字（あれば）</label><input class="fld" id="nk" value="' + esc(D.kanji || '') + '" placeholder="例：水谷 彬人"><button class="primary" id="go">保存</button><div class="msg" id="msg"></div>');
     $('nn').focus();
-    $('go').onclick = function () { $('go').disabled = true; run('ptSetProfile', tok(), B.as, B.k, { name: $('nn').value }).then(function () { D.name = $('nn').value.trim() || D.name; home(D); account(); }).catch(function (e) { $('go').disabled = false; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }); };
+    $('go').onclick = function () { $('go').disabled = true; run('ptSetProfile', tok(), B.as, B.k, { name: $('nn').value, kanji: $('nk').value }).then(function () { D.name = $('nn').value.trim() || D.name; D.kanji = $('nk').value.trim(); home(D); account(); }).catch(function (e) { $('go').disabled = false; $('msg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }); };
   };
   $('a-photo').onclick = function () {
     pickFile('image/*', false, false, function (fs) {
       if (!fs.length) return;
-      var r = new FileReader();
-      r.onload = function () {
-        var img = new Image();
-        img.onload = function () {   // 正方形に切って小さくする
-          var S = 112, c = document.createElement('canvas'); c.width = c.height = S;
-          var m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
-          c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, S, S);
-          var q = .82, u = c.toDataURL('image/jpeg', q); while (u.length > 8400 && q > .3) { q -= .1; u = c.toDataURL('image/jpeg', q); }
-          run('ptSetProfile', tok(), B.as, B.k, { photo: u }).then(function () { D.photo = u; home(D); account(); }).catch(alertBox);
-        };
-        img.src = r.result;
-      };
-      r.readAsDataURL(fs[0]);
+      cropPick(fs[0], 1, 112, 'まるく切り取られます', function (c) {   // 位置と大きさを自分で決めてから保存する
+        var q = .82, u = c.toDataURL('image/jpeg', q); while (u.length > 8400 && q > .3) { q -= .1; u = c.toDataURL('image/jpeg', q); }
+        run('ptSetProfile', tok(), B.as, B.k, { photo: u }).then(function () { D.photo = u; home(D); account(); }).catch(alertBox);
+      });
     });
   };
   if ($('a-out')) $('a-out').onclick = function () { if (B.as) { alertBox('見え方の確認中なので、ログアウトはしません（実際にはログイン画面に戻ります）'); return; } closeSheet(); signOut(); };
