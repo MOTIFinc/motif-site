@@ -258,6 +258,10 @@ img, video { display: block; width: 100%; }
 .menu[hidden] { display: none; }
 .menu:not(.is-open) { pointer-events: none; }
 .menu-nav { display: flex; flex-direction: column; gap: 26px; }
+/* 言語の切り替えは、メニューのいちばん下に小さく（目立つ位置には置かない） */
+.menu-lang { position: absolute; left: var(--gutter); bottom: calc(40px + env(safe-area-inset-bottom)); display: flex; gap: 18px; color: #fff; letter-spacing: .08em; }
+.menu-lang span { opacity: .45; }
+.menu-lang a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .menu-nav a { color: #fff; opacity: 0; transform: translateY(28px);
   transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
 .menu.is-open .menu-nav a { opacity: 1; transform: none; }
