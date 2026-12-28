@@ -94,8 +94,9 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   if (DEMO) { var dm = document.createElement('div'); dm.textContent = '見本の画面です。招待コードは英数字6文字なら何でも通り、送っても登録されません。'; dm.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:999;background:#111;color:#fff;font-size:12px;line-height:1.5;padding:8px 14px;text-align:center'; document.body.appendChild(dm); }
   if (location.search === '?model') {   // 代表が、モデルの画面を確かめるとき。代表かどうかはサーバーが確かめる
     busy();
-    call('apMe', tok, 2, ss('mx_k')).then(function (r) {
-      show(r.html, { demo: 1, call: function (f) { return f === 'apVer' ? Promise.resolve('') : Promise.reject(new Error('見るだけの画面なので、保存はしません。')); }, sent: function () {}, gone: function () {}, logout: function () { location.href = MEM; } });
+    var MM = ss('mx_m');   // 代表が、メンバーの画面から本人のページを開いたとき。本人の中身を見るだけで出す
+    (MM ? call('apMe', tok, 3, ss('mx_k'), '', MM) : call('apMe', tok, 2, ss('mx_k'))).then(function (r) {
+      show(r.html, { demo: 1, me: MM ? r : undefined, call: function (f) { return f === 'apVer' ? Promise.resolve('') : Promise.reject(new Error('見るだけの画面なので、保存はしません。')); }, sent: function () {}, gone: function () {}, logout: function () { location.href = MEM; } });
     }).catch(function (e) { if (/ログイン|LOGIN/.test(e.message)) location.replace(MEM); else tell('ページを開けませんでした', e.message); });
     return;
   }
