@@ -1490,18 +1490,18 @@ function castPerson(p, from) {
   var fact = function (t, v) { return v ? '<div><small>' + t + '</small><b>' + esc(v) + '</b></div>' : ''; }, ig = String(p.sns || '').match(/instagram\.com\/@?([A-Za-z0-9._]+)/i) || String(p.sns || '').trim().match(/^@?([A-Za-z0-9._]{1,30})$/), fd = new Date(p.foAt || 0);
   var tel = String(p.tel || '').replace(/[^\d+]/g, ''), work = [csPick(CS_WK, p.ws), p.w].filter(Boolean).join('・');
   if (p.self && !p.b) miss.push('生まれた年と月'); if (p.self && !p.ht) miss.push('身長');
-  var facts = fact('年齢', csAge(p)) + fact('身長', csHt(p)) + fact('性別', CS_SX[p.sx]) + fact('拠点', csArea(p));
+  var facts = fact('年齢', csAge(p)) + fact('身長', csHt(p)) + fact('性別', CS_SX[p.sx]) + fact('出身地', p.hm) + fact('拠点', csArea(p));
   var about = (p.day ? '<p class="mp-q">' + esc(p.day) + '</p>' : '') + dl(row('お仕事', work) + (p.self ? row('できること', tags(CS_CN, p.cn), 1) + row('好きなこと', tags(CS_LK, p.lk), 1) + (p.b ? row('生まれた年と月', p.b + '年' + (p.bm ? p.bm + '月' : '（月は未記入）')) : '') : row('どんな人か', CS_KIND[p.k])) +
     row('Instagram', p.sns && (ig && p.sns !== 'なし' ? '<a href="https://www.instagram.com/' + ig[1] + '/" target="_blank" rel="noopener noreferrer">@' + ig[1] + '</a>' : esc(p.sns)) + (typeof p.fo === 'number' ? '<small>フォロワー ' + p.fo.toLocaleString('ja-JP') + '人（' + fd.getFullYear() + '年' + (fd.getMonth() + 1) + '月' + fd.getDate() + '日時点・本人の記入）</small>' : ''), 1)) +
     (p.self && !p.pr ? '<button class="act" id="csfx">身長と、生まれた年と月を直す</button>' : '');
-  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', p.ngn ? '特になし' : tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
+  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', p.ngn ? '特になし' : tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + (p.agn ? row('事務所名', p.agn) : '') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
   var log = dl((p.h || []).length ? p.h.map(function (x) { return '<div><dt>' + esc(x.d) + '</dt><dd>' + esc(x.t) + '<small>' + esc(x.r + (x.m ? '\n' + x.m : '')) + '</small></dd></div>'; }).join('') : '<div><dt>起用の記録</dt><dd>まだ起用していません</dd></div>') ;
   var memo = dl(row('社内メモ', p.memo) + row('出会ったきっかけ', p.from) + (inn.length ? row('候補の案件', inn.map(function (j) { return '<button class="act" data-jb="' + esc(j.id) + '">' + esc(j.t) + '</button>'; }).join('<br>'), 1) : ''));
   var h = '<div class="wrap mpw"><div class="top"><button class="back" id="bk">' + SV.back + (from ? '案件に戻る' : 'Casting') + '</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="mp"><div class="mp-p">' + csPh(p, true).replace('class="cs-p"', 'class="cs-p mp-b"') +
     (ph.length > 1 ? '<div class="cs-ths">' + ph.map(function (f, i) { return '<span class="cs-p" data-i="' + i + '" data-ph="' + esc(f.s) + '" role="button" tabindex="0" aria-label="' + (i + 1) + '枚目の写真"></span>'; }).join('') + '</div>' : '') + (p.fc ? '<p class="mp-n">1枚目は、' + csDay(p.fc.at) + 'に案件で撮ったものです</p>' : '') + '</div><div class="mp-d">' +
     '<div class="mp-h"><div>' + csTop(p) + '<h1>' + esc(p.n) + '</h1>' + (p.one ? '<p>' + esc(p.one) + '</p>' : '') + '</div>' + csMk(p) + '</div>' + (facts ? '<div class="mp-f">' + facts + '</div>' : '') +
     (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 8px">' + SV.plus + '案件の候補に入れる</button>') +
-    '<div class="acts"><button class="pill" id="cse">編集する</button><button class="pill" id="csr">記録を足す</button></div>' +
+    '<div class="acts"><button class="pill" id="cse">' + (p.self && !p.pr ? 'カルテを直す' : '編集する') + '</button><button class="pill" id="csr">記録を足す</button></div>' +
     sec('連絡先', dl(row('電話', p.tel && '<a href="tel:' + esc(tel) + '">' + esc(p.tel) + '</a>', 1) + row('メール', p.mail && '<a href="mailto:' + esc(p.mail) + '">' + esc(p.mail) + '</a>', 1) + '<div><dt>見せる同意</dt><dd>' + (p.ok ? 'クライアントに見せてよい' : '<em>まだもらっていません</em>') + '</dd></div>'), '電話とメールが見えるのは、Akiさんとカンナさんだけです') +
     sec('この人のこと', about) + sec('お願いするとき', cond) + csMood(p).replace('class="blk"', 'class="mp-s"').replace('（本人には見えません）', '<small>本人には見えません</small>') + sec('起用の記録', log) + (csShots(p) ? sec('案件で撮った全身の写真', csShots(p), 'ほかの案件のクライアントには見せません') : '') + sec('社内のこと', memo) + csInv(p).replace('class="blk"', 'class="mp-s"') +
     (p.appr && p.mail ? '<section class="mp-s"><h3>ログイン</h3><p class="mp-n" style="margin:0 0 8px">ログイン中の端末をすべて止めます。次に開くと、確認コードが必要になります。</p><button class="act" id="cskk" style="color:#e5484d">ログインを止める</button></section>' : '') +
@@ -1529,6 +1529,19 @@ function csF(k, label, v, ph, area) { return '<label class="cs-l" for="cf-' + k 
 function csS(k, label, L, v) { return '<label class="cs-l" for="cf-' + k + '">' + label + '</label><select class="fld" id="cf-' + k + '"><option value="">未確認</option>' + L.map(function (x, i) { var y = typeof x === 'string' ? [i, x] : x; return '<option value="' + esc(y[0]) + '"' + (String(v) === String(y[0]) ? ' selected' : '') + '>' + esc(y[1]) + '</option>'; }).join('') + '</select>'; }
 function csV(k) { return $('cf-' + k).value.trim(); }
 function csBusy(on, t) { $('go').disabled = on; $('go').style.opacity = on ? .5 : 1; $('msg').textContent = t || ''; }
+/* カルテ：本人が登録した人の項目（性別、出身地、お仕事、できること、好きなこと、事務所） */
+function csChartF(p) {
+  if (!p || !p.self || p.pr) return '';
+  var ck = function (k, label, L) { return '<span class="cs-l">' + label + '</span><div class="cs-ck">' + L.map(function (t, i) { return '<label class="cs-t"><input type="checkbox" data-c="' + k + '" value="' + i + '"' + ((p[k] || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + t + '</label>'; }).join('') + '</div>'; };
+  return csS('sx', '性別', CS_SX, p.sx) + csS('hm', '出身地', CS_PREF.map(function (a) { return [a, a]; }), p.hm) + ck('ws', 'お仕事', CS_WK) + ck('cn', 'できること', CS_CN) + ck('lk', '好きなこと', CS_LK) +
+    csS('j', '事務所', ['入っていない', '入っている（事務所を通す）'], p.j) + csF('agn', '事務所名', p.agn) + csF('agm', '事務所のメール', p.agm) + csF('agt', '事務所の電話', p.agt);
+}
+function csChart(p, s) {
+  if (!p || !p.self || p.pr) return null;
+  var c = { sx: csV('sx') === '' ? null : +csV('sx'), hm: csV('hm'), j: csV('j') === '' ? null : +csV('j'), agn: csV('agn'), agm: csV('agm'), agt: csV('agt'), ws: [], cn: [], lk: [] };
+  Array.prototype.forEach.call(s.querySelectorAll('[data-c]'), function (x) { if (x.checked) c[x.dataset.c].push(+x.value); });
+  return c;
+}
 function castEdit(p, from) {
   var x = p || { g: [], ph: [], h: [] }, ph = (x.ph || []).slice();
   var s = sheet('<h3>' + (p ? esc(p.n) + 'さんを編集' : 'モデルを追加') + '</h3><span class="cs-l">写真（最初の1枚が一覧に出ます。8枚まで）</span><div class="cs-pic" id="cpic"></div>' +
@@ -1536,6 +1549,7 @@ function castEdit(p, from) {
     csF('one', 'この人のいいところを一言で', x.one, '例：立っているだけで画が持つ') + csF('day', '普段の仕事と発信', x.day, '何をよく投稿しているか', true) + csF('sns', 'Instagramのアカウント', x.sns, '@') +
     (p && p.self ? '' : '<span class="cs-l">好きな案件</span><div class="cs-ck">' + CS_FAV.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-v="' + i + '"' + ((x.v || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>') + '<span class="cs-l">受けてもらえるお礼</span><div class="cs-ck">' + CS_GIVE.map(function (g, i) { return '<label class="cs-t"><input type="checkbox" data-g="' + i + '"' + ((x.g || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + g + '</label>'; }).join('') + '</div>' +
     csF('tel', '電話', x.tel) + csF('mail', 'メール', x.mail) + csF('no', '気をつけること', x.no, '例：平日の昼は難しい') + csF('from', '出会ったきっかけ', x.from) + csF('memo', '社内メモ', x.memo, '', true) +
+    csChartF(p) +
     '<div class="cs-ck"><label class="cs-t"><input type="checkbox" id="cf-ok"' + (x.ok ? ' checked' : '') + '>クライアントに見せてOK（本人に確認済み）</label></div>' +
     '<button class="primary" id="go">' + SV.ok + '保存する</button><div class="msg" id="msg"></div>');
   s.classList.add('tall');
@@ -1555,7 +1569,8 @@ function castEdit(p, from) {
     Array.prototype.forEach.call(s.querySelectorAll('[data-v]'), function (c) { if (c.checked) y.v.push(+c.dataset.v); });
     csBusy(true, '保存しています…');
     var up = ph.reduce(function (pr, f, i) { return pr.then(function () { if (!f.up) return; $('msg').textContent = '写真を保存しています（' + (i + 1) + '/' + ph.length + '）'; return csRun('csSavePhoto', { f: b64(f.up.f), s: b64(f.up.s) }).then(function (r) { CS_IMG[r.f] = f.up.f; CS_IMG[r.s] = f.up.s; ph[i] = { f: r.f, s: r.s }; }); }); }, Promise.resolve());
-    up.then(function () { y.ph = ph; return csRun('csSavePerson', y); }).then(function (r) { closeSheet(); if (!CS) CS = { people: [], jobs: [], wait: [] }; castPerson(csPut('people', r), from); }).catch(function (e) { if ($('go')) csBusy(false, csErr(e)); else alertBox(e); });
+    var chart = csChart(p, s);
+    up.then(function () { y.ph = ph; return csRun('csSavePerson', y); }).then(function (r) { return chart ? csRun('csSavePerson', { id: r.id, chart: chart }) : r; }).then(function (r) { closeSheet(); if (!CS) CS = { people: [], jobs: [], wait: [] }; castPerson(csPut('people', r), from); }).catch(function (e) { if ($('go')) csBusy(false, csErr(e)); else alertBox(e); });
   };
 }
 /* 身長と、生まれた年と月は、本人には変えられない。ここで代表が直す */
