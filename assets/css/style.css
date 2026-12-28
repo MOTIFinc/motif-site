@@ -4,7 +4,7 @@
   --gray: #757575;
   --line: #e2e2e2;
   --ph: #ececec;
-  --font: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font: "Inter", "Noto Sans JP", sans-serif;
   --max: 1320px;                       /* 大きいモニターでの最大幅 */
   --gutter: clamp(20px, 4.5vw, 72px);   /* 左右の余白 */
   --right: 32.6%;                      /* 右の列の開始位置(Wix実測 319/980) */
@@ -26,7 +26,8 @@ img, video { display: block; width: 100%; }
 
 /* 文字の役割(company/20261102_MOTIFサイト構成案.md「3. 文字」2026-11-07 のルール)
    1書体・太さは標準と太字の2つ。どの見出しも同じ役割なら同じ大きさ。
-   2026-12-28 Akiさん：英字だけInter（角ばった形に）。日本語はNoto Sans JPのまま。太さは400と700のまま */
+   2026-12-28 Akiさん：書体は2つだけ。英字はInter（角ばった形に）、日本語はNoto Sans JP。太さは400と700だけ。
+   公開サイト・メンバー画面・モデルのページ・招待・MOTIF TOMODACHIすべて同じ。3つ目の書体は使わない */
 .r-display { font-size: 32px; line-height: 1.5; font-weight: 400; letter-spacing: .04em; } /* 大見出し:HERO・CONTACT */
 .r-h       { font-size: 24px; line-height: 1.55; font-weight: 400; letter-spacing: .04em; } /* 見出し:各セクション・事例のブランド名 */
 .r-sub     { font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: .03em; } /* 小見出し:各項目・都市名 */
