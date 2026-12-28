@@ -651,7 +651,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='c329bd397e',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='9315f17766',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1258,15 +1258,16 @@ function frWord() {
   clearInterval(FRT);
   var get = function () {
     if (!$('frq')) { clearInterval(FRT); return; }
-    csRun('csWordOne').then(function (r) { FRW = r || {}; frDraw(); }).catch(function (e) {
+    var key = 'mx_frw_' + (B.k || '') + (B.as ? '_' + B.as : ''), c = null; try { c = JSON.parse(localStorage.getItem(key) || 'null'); } catch (x) {}
+    if (c && c.w && c.exp > Date.now() + 36e5) { FRW = c; frLink(); frDraw(); return; }   // QRとリンクは同じ合言葉。24時間、何人でも使える。期限まで同じものを出す（2026-12-28 Akiさん）
+    csRun('csWordOne', 1).then(function (r) { FRW = r || {}; try { if (FRW.w) localStorage.setItem(key, JSON.stringify(FRW)); } catch (x) {} frLink(); frDraw(); }).catch(function (e) {
       var m = csErr(e); if (/止められて/.test(m)) { FRW = { off: 1 }; frDraw(); return; }
       if ($('frq')) $('frq').innerHTML = '<p class="frx-e">' + esc(m) + '</p>';
     });
   };
-  get(); frLink();
-  FRT = setInterval(function () { if (!$('frq')) { clearInterval(FRT); return; } if (!document.hidden) get(); }, 300000);
+  get();
 }
-function frLink() { FRL = null; csRun('csWordOne', 1).then(function (r) { FRL = r; if ($('frl') && FRW && FRW.w) $('frl').disabled = false; }).catch(function () {}); }
+function frLink() { FRL = FRW && FRW.w ? FRW : null; if ($('frl') && FRL) $('frl').disabled = false; }
 function frDraw() {
   var q = $('frq'), me = FRW || {}; if (!q) return;
   if (me.off) { q.innerHTML = '<p class="frx-e">いまは招待が止められています。</p>'; $('frls').textContent = ''; $('frl').disabled = true; return; }
@@ -1316,13 +1317,13 @@ function frLinkSheet(box) {   // box：人を招待の「TOMODACHI」の中に�
 function frMenu() {
   var me = FRW || {};
   var s = sheet(mlg((FRLOOK === 2 ? '<h3>QR / リンク</h3>' : '<h3 lang="en">MOTIF TOMODACHI</h3>') +
-    (FRLOOK === 2 ? '' : '<div class="fr-n fr-n1" id="frn2"><div><small>本登録まで済んだ人数</small><b id="frn-d">–</b></div></div>') +   // メンバーには人数を出さない（2026-12-28 Akiさん）
-    '<span class="cs-l">使い方</span><ol class="fr-how"><li><b>QRを見せる</b><span>5分ごとに替わる。何人でも読み取れる</span></li><li><b>リンクを送る</b><span>グループにも送れる。2日で切れる</span></li>' + (FRLOOK === 2 ? '' : '<li><b>人数に入る</b><span>本登録まで済むと、上の人数に入る</span></li>') + '</ol>' +
-    (FRLOOK === 2 ? '' : '<span class="cs-l">登録済みのモデル</span><div class="fr-w" id="frw">' + ML('読み込み中') + '</div>') +   // メンバーは Casting で見られるので、写真の見本は出さない
+    (FRLOOK === 2 ? '' : '<div class="fr-n fr-n1" id="frn2"><div><small>紹介していただいた人数</small><b id="frn-d">–</b></div></div>') +   // メンバーには人数を出さない（2026-12-28 Akiさん）
+    '<span class="cs-l">使い方</span><ol class="fr-how"><li><b>QRを見せる</b></li><li><b>リンクを送る</b></li></ol>' +   // 説明は書かない（2026-12-28 Akiさん）
+    (FRLOOK === 2 ? '' : '<span class="cs-l">紹介していただいた人</span><div id="frw">' + ML('読み込み中') + '</div>') +   // 紹介した人だけを出す。ほかのモデルの写真は出さない（2026-12-28 Akiさん）   // メンバーは Casting で見られるので、写真の見本は出さない
     (FRLOOK ? '' : '<button class="act" id="frout" style="display:block;margin:18px auto 0">ログアウト</button>')));
   s.classList.add('tall');
   if ($('frout')) $('frout').onclick = function () { document.body.classList.remove('frd'); signOut(); };
-  if (FRLOOK !== 2) frWall();
+  if (FRLOOK !== 2) run('ptFriendList', tok(), B.as, B.k).then(function (L) { var w = $('frw'); if (!w) return; w.innerHTML = L && L.length ? '<div class="list">' + L.map(function (x) { return '<div class="it" style="cursor:default"><span class="tx"><b>' + esc(x.n) + '</b></span></div>'; }).join('') + '</div>' : '<div class="empty">まだいません。</div>'; }).catch(function () { if ($('frw')) $('frw').innerHTML = '<div class="empty">まだいません。</div>'; });
   if (FRLOOK !== 2) run('ptFriendStats', tok(), B.as, B.k).then(function (r) { if ($('frn-d')) $('frn-d').textContent = r.done + '人'; }).catch(function () { if ($('frn2')) $('frn2').remove(); });
 }
 /* 写真は、小さくしてから絵として描く（画像として保存しにくくする。完全には防げない） */
