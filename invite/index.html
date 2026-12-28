@@ -71,7 +71,9 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   function $(i) { return document.getElementById(i); }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return ''; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; }
+  var DEMO = location.search === '?demo';   // 見本：Castingのメンバーが、仮登録の流れを見るための画面。サーバーには何も送らない
   function call(fn) {
+    if (DEMO) return new Promise(function (ok, ng) { setTimeout(function () { if (fn === 'apOpen') ok({ ticket: 'demo', by: 'MOTIF（見本）' }); else if (fn === 'apSend' || fn === 'apAgency') ok({}); else ng(new Error('見本の画面なので、送りません。')); }, 600); });
     return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: Array.prototype.slice.call(arguments, 1) }) })
       .then(function (r) { return r.json(); }, function () { throw new Error('通信できませんでした。電波を確認して、もう一度お試しください。'); })
       .then(function (j) { if (j.error) throw new Error(String(j.error).replace(/^(Error|Exception):\s*/, '')); return j.result; });
@@ -89,6 +91,7 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
     window.MXRUN(mx); fade();
   }
   var tok = ls(TK), mine = tok && /^#(my|photo|offer-|form)/.test(location.hash);
+  if (DEMO) { var dm = document.createElement('div'); dm.textContent = '見本の画面です。招待コードは英数字6文字なら何でも通り、送っても登録されません。'; dm.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:999;background:#111;color:#fff;font-size:12px;line-height:1.5;padding:8px 14px;text-align:center'; document.body.appendChild(dm); }
   if (location.search === '?model') {   // 代表が、モデルの画面を確かめるとき。代表かどうかはサーバーが確かめる
     busy();
     call('apMe', tok, 2, ss('mx_k')).then(function (r) {
