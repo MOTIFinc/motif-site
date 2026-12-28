@@ -616,10 +616,10 @@ body.frd .fr-w{grid-template-columns:repeat(2,1fr);gap:8px}body.frd .fr-c{cursor
 .fr-big{width:150px;aspect-ratio:3/4;margin:4px auto 16px;border-radius:10px;overflow:hidden;background:var(--soft)}.fr-kv dd i{display:block;height:10px;width:60%;border-radius:5px;background:var(--soft);margin-top:6px}
 .qr{width:min(76vw,300px);margin:8px auto 10px;background:#fff;padding:10px;border-radius:12px}.qr svg{display:block;width:100%;height:auto}.qr-w{text-align:center;font-size:14px;margin:0 0 8px}.qr-w b{font-size:22px;letter-spacing:.12em;margin-left:6px}
 table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.rf th:first-child,.rf td:first-child{text-align:left}.rf th{font-weight:700;color:var(--sub);font-size:12px}.rf td small{display:block;color:var(--sub);font-size:11px}
-.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='45be22556a',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='9082e00113',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1794,12 +1794,13 @@ function csTlDraw() { if ($('csg') && CS_DRAW) CS_DRAW(); else csTlMix(); }
 var TL_AUTO = 0;
 function csTlAuto() {
   if (TL_AUTO || B.as || !TL) return; TL_AUTO = 1;
-  var q = TL.filter(function (x) { if (x.img || !/^https?:\/\//.test(x.url || '')) return false; var t = 0; try { t = +localStorage.getItem('tltry_' + x.id) || 0; } catch (e) {} return Date.now() - t > 864e5; });
+  var q = TL.filter(function (x) { if (x.img && x.pics && x.pics.length && x.ig || !/^https?:\/\//.test(x.url || '') || /^https?:\/\/[^\/]+\/?$/.test(x.url)) return false; var t = 0; try { t = +localStorage.getItem('tltry_' + x.id) || 0; } catch (e) {} return Date.now() - t > 864e5; });
   var one = function () {
     var x = q.shift(); if (!x) return;
     try { localStorage.setItem('tltry_' + x.id, Date.now()); } catch (e) {}
-    csRun('apTlRead', x.url, x.n).then(function (r) { return r && r.img ? csTlShrink(r.img) : ''; }).then(function (d) {
-      if (!d) return; return csRun('apTlPic', x.id, d).then(function (r) { TL = r; csTlDraw(); });
+    var got = {};
+    csRun('apTlRead', x.url, x.n).then(function (r) { got = r || {}; return r && r.img && !x.img ? csTlShrink(r.img) : ''; }).then(function (d) {
+      if (!d && !(got.pics || []).length && !got.ig) return; return csRun('apTlPic', x.id, d || '', got.pics || [], got.ig || '').then(function (r) { TL = r; csTlDraw(); });
     }).catch(function () {}).then(one);
   };
   one(); one();
@@ -1819,14 +1820,16 @@ function csTlMix() {
   var empty = g.querySelector('.empty'); if (empty) empty.remove();
   T.slice().sort(function (a, b) { return when(b.id) - when(a.id); }).forEach(function (x) {
     var w = document.createElement('div'); w.className = 'cs-w1'; w.setAttribute('data-tlw', '1');
-    w.innerHTML = '<button class="cs-c" data-tl="' + esc(x.id) + '" style="position:relative;width:100%"><span class="cs-p">' + (x.img ? '<img alt="" src="' + esc(x.img) + '">' : '') + '<span>' + esc(x.n.slice(0, 1)) + '</span><span class="cs-n"><b>' + esc(x.n) + '</b>' + (x.ht ? esc(x.ht) + 'cm' : '') + '</span>' + csAgBar(x.ag) + '</span></button>';
+    var fx = csTlFix(x);
+    w.innerHTML = '<button class="cs-c" data-tl="' + esc(x.id) + '" style="position:relative;width:100%"><span class="cs-p">' + (fx.length ? '<i class="tl-pin" title="' + esc(fx.join(' ')) + '">!</i>' : '') + (x.img ? '<img alt="" src="' + esc(x.img) + '">' : '') + '<span>' + esc(x.n.slice(0, 1)) + '</span><span class="cs-n"><b>' + esc(x.n) + '</b>' + (x.ht ? esc(x.ht) + 'cm' : '') + '</span>' + csAgBar(x.ag) + '</span></button>';
     var before = Array.prototype.filter.call(g.children, function (c) {
       if (c.hasAttribute('data-tlw')) return false;
       var b = c.matches('[data-p]') ? c : c.querySelector('[data-p]'), p = b && csP(b.dataset.p); return p && !p.st && (p.mute || when(p.id) < when(x.id));
     })[0];
     var next = Array.prototype.filter.call(g.querySelectorAll('[data-tlw]'), function (c) { return when(c.firstChild.dataset.tl) < when(x.id); })[0];
     if (next && before) before = (next.compareDocumentPosition(before) & 4) ? next : before; else if (next) before = next;
-    if (x.url && /^https?:\/\//.test(x.url)) w.insertAdjacentHTML('beforeend', '<a class="tl-go" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">プロフィールページ ↗</a>');   // キャスティングする側がすぐ開けるように（2026-12-28 Akiさん）
+    if (x.url && /^https?:\/\//.test(x.url)) w.insertAdjacentHTML('beforeend', '<a class="tl-go" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">プロフィールページ ↗</a>');
+    if (/^https:\/\/(www\.)?instagram\.com\//.test(x.ig || '')) w.insertAdjacentHTML('beforeend', '<a class="tl-go" href="' + esc(x.ig) + '" target="_blank" rel="noopener noreferrer">Instagram ↗</a>');   // 事務所のページを通らずに開ける（2026-12-28 Akiさん）   // キャスティングする側がすぐ開けるように（2026-12-28 Akiさん）
     g.insertBefore(w, before || null);
     w.firstChild.onclick = function () { csTlForm(x); };
   });
@@ -1842,26 +1845,56 @@ function csTlShrink(src) {
     }; i.onerror = function () { ok(''); }; i.src = src;
   });
 }
-function csTlForm(p) {
-  var x = p || {}, img = x.img || '';
-  sheet('<h3>' + (p ? esc(p.n) : '事務所の人を追加') + '</h3><p style="color:var(--sub);font-size:12.5px">ご依頼は事務所にします。社内だけで見る情報です。</p>' + (p && /^https?:\/\//.test(p.url || '') ? '<a class="primary" style="text-decoration:none;margin:0 0 18px" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">プロフィールページを開く ↗</a>' : '') + csF('url', 'プロフィールのリンク', x.url, 'https://') + '<button class="pill" id="tlread" style="display:block;width:100%;margin:8px 0">リンクから読み取る</button>' +
-    '' +
-    '<img id="tlimg" alt="" style="width:140px;border-radius:12px;display:none"><label class="cs-l" for="tlfile">写真（読み取れないときは選ぶ）</label><input type="file" accept="image/*" id="tlfile">' +
-    csF('n', '名前', x.n) + csF('ag', '事務所', x.ag) + csF('ht', '身長（cm）', x.ht) + csF('mail', '事務所のメール', x.mail) + csF('tel', '事務所の電話', x.tel) + (x.by ? '<p style="color:var(--sub);font-size:12.5px">本人が仮登録で入れました（紹介：' + esc(x.by) + '）</p>' : '') + csF('memo', 'メモ', x.memo) +
+/* 事務所の人の「直すところ」。見つけたら、入れた人に赤いピンで知らせる（Akiさんが聞かなくても分かるように。2026-12-28） */
+function csTlFix(x) {
+  var F = [], key = function (s) { return String(s || '').toLowerCase().replace(/[\s\u3000・._-]/g, ''); }, u = String(x.url || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+  var dup = (TL || []).filter(function (y) { if (y.id === x.id) return false; var v = String(y.url || '').replace(/[?#].*$/, '').replace(/\/+$/, ''); return u && v === u && !/^https?:\/\/[^\/]+$/.test(u) || key(y.n) && key(y.n) === key(x.n); });
+  if (dup.length) F.push('同じ人が' + (dup.length + 1) + '件入っています。どれか1件に直してください。');
+  if (/^https?:\/\/[^\/]+\/?$/.test(x.url || '')) F.push('リンクが事務所のトップページです。本人のプロフィールページのリンクに直してください。');
+  else if (!/^https?:\/\//.test(x.url || '')) F.push('プロフィールページのリンクがありません。');
+  if (!x.mail && !x.tel) F.push('事務所の連絡先（メールか電話）がありません。');
+  return F;
+}
+function csTlForm(p) {   // 並びは一般の人と同じ。写真は事務所のページから5枚まで。ファイルを選ぶ欄はなし（2026-12-28 Akiさん）
+  var x = p || {}, img = x.img || '', pics = (x.pics || []).slice(), ig = x.ig || '';
+  sheet('<h3>' + (p ? esc(p.n) : '事務所の人を追加') + '</h3><p style="color:var(--sub);font-size:12.5px">ご依頼は事務所にします。社内だけで見る情報です。</p>' +
+    (p && csTlFix(x).length ? '<div class="tl-fix"><b>直すところ' + (x.by ? '（' + esc(x.by) + 'さんへ）' : '') + '</b>' + csTlFix(x).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+    '<div class="tl-ph" id="tlph"></div>' +
+    csF('n', '名前', x.n) + csF('ag', '事務所', x.ag) + csF('ht', '身長（cm）', x.ht) +
+    '<div id="tllk"></div>' +
+    csF('mail', '事務所のメール', x.mail) + csF('tel', '事務所の電話', x.tel) + csF('memo', 'メモ', x.memo) +
+    csF('url', 'プロフィールのリンク', x.url, 'https://') + '<button class="pill" id="tlread" style="display:block;width:100%;margin:8px 0 18px">リンクから読み取る（写真5枚とInstagram）</button>' +
+    (x.by ? '<p style="color:var(--sub);font-size:12.5px">入れた人：' + esc(x.by) + '</p>' : '') +
     '<button class="primary" id="go">保存する</button><div id="msg" role="alert"></div>' + (p && D.cast === 'all' ? '<button class="act" id="tldel" style="color:#e5484d;display:block;margin:12px auto 0">一覧から消す</button>' : ''));
-  var pic = function () { $('tlimg').style.display = img ? 'block' : 'none'; if (img) $('tlimg').src = img; }; pic();
+  var links = function () {
+    var u = csV('url') || x.url || '';
+    $('tllk').innerHTML = (/^https?:\/\//.test(u) ? '<a class="tl-go" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">プロフィールページ ↗</a>' : '') + (/^https:\/\/(www\.)?instagram\.com\//.test(ig) ? '<a class="tl-go" href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Instagram ↗</a>' : '');
+  };
+  var pic = function (saved) {   // 保存ずみの写真は1枚ずつ読む。読み取ったばかりのときは1枚目だけ
+    var box = $('tlph'); if (!box) return;
+    var n = saved && x.id ? pics.length : 0;
+    if (!n) { box.innerHTML = img ? '<span><img alt="" src="' + esc(img) + '"></span>' : ''; return; }
+    box.innerHTML = pics.map(function (u, i) { return '<span data-i="' + i + '">' + (i === 0 && img ? '<img alt="" src="' + esc(img) + '">' : '') + '</span>'; }).join('');
+    pics.forEach(function (u, i) {
+      var el = box.querySelector('[data-i="' + i + '"]'), key = 'tlp_' + x.id + '_' + i, c = csSs(key);
+      var put = function (d) { if (d && el) el.innerHTML = '<img alt="" src="' + esc(d) + '">'; };
+      if (c) return put(c);
+      csRun('apTlPhoto', x.id, i).then(function (d) { return shrinkImg(d, 640, .82); }).then(function (d) { put(d); try { csSs(key, d); } catch (e) {} }).catch(function () {});
+    });
+  };
+  pic(true); links();
   $('tlread').onclick = function () {
     var b = this; b.disabled = true; b.textContent = '読み取っています';
-    var end = function (t) { b.disabled = false; b.textContent = 'リンクから読み取る'; $('msg').textContent = t; };
+    var end = function (t) { b.disabled = false; b.textContent = 'リンクから読み取る（写真5枚とInstagram）'; $('msg').textContent = t; };
     csRun('apTlRead', csV('url'), csV('n')).then(function (r) {
-      if (r.n) $('cf-n').value = r.n; if (r.ag) $('cf-ag').value = r.ag; if (r.ht) $('cf-ht').value = r.ht;
-      return (r.img ? csTlShrink(r.img) : Promise.resolve('')).then(function (d) { if (d) { img = d; pic(); } end(r.read ? '読み取れた分を入れました。違うところは直してください。' : 'このページは読み取れませんでした。手で入れてください。'); });
+      if (r.n && !csV('n')) $('cf-n').value = r.n; if (r.ag && !csV('ag')) $('cf-ag').value = r.ag; if (r.ht && !csV('ht')) $('cf-ht').value = r.ht;
+      if ((r.pics || []).length) pics = r.pics; if (r.ig) ig = r.ig; links();
+      return (r.img ? csTlShrink(r.img) : Promise.resolve('')).then(function (d) { if (d) { img = d; pic(false); } end(r.read ? '読み取れた分を入れました（写真' + (r.pics || []).length + '枚' + (r.ig ? '、Instagram' : '') + '）。保存すると5枚とも見られます。' : 'このページは読み取れませんでした。本人のプロフィールページのリンクを入れてください。'); });
     }).catch(function (e) { end(csErr(e)); });
   };
-  $('tlfile').onchange = function () { var f = this.files[0]; if (!f) return; var u = URL.createObjectURL(f); csTlShrink(u).then(function (d) { URL.revokeObjectURL(u); if (d) { img = d; pic(); } else $('msg').textContent = 'この写真は使えません。'; }); };
   $('go').onclick = function () {
     csBusy(true, '保存しています');
-    csRun('apTlSave', { id: x.id || '', url: csV('url'), n: csV('n'), ag: csV('ag'), ht: parseFloat(csV('ht')) || null, memo: csV('memo'), mail: csV('mail'), tel: csV('tel'), img: img }).then(function (r) { TL = r; closeSheet(); csTlDraw(); }).catch(function (e) { csBusy(false, csErr(e)); });
+    csRun('apTlSave', { id: x.id || '', url: csV('url'), n: csV('n'), ag: csV('ag'), ht: parseFloat(csV('ht')) || null, memo: csV('memo'), mail: csV('mail'), tel: csV('tel'), img: img, pics: pics, ig: ig }).then(function (r) { TL = r; closeSheet(); csTlDraw(); }).catch(function (e) { csBusy(false, csErr(e)); });
   };
   if ($('tldel')) $('tldel').onclick = function () {
     if (this.dataset.sure !== '1') { this.dataset.sure = '1'; this.textContent = 'もう一度押すと消します'; return; }
