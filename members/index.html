@@ -651,7 +651,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='5cfd4c18da',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='451c320a04',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1156,6 +1156,10 @@ function artMarks() { if ($('arts')) Array.prototype.forEach.call($('arts').chil
 function pickDraw() {
   var el = $('pk'); if (!el || !PICK) return;
   if (!PICK.L.length) { PICK.day = ''; pickNone(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
+  if (!PICK.sh) {   // 並びはランダム。今日の分と、これまでの分を、それぞれの中で混ぜる（2026-12-28 Akiさん）
+    PICK.sh = 1; var mx = function (A) { for (var i = A.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = A[i]; A[i] = A[j]; A[j] = t; } return A; }, m = PICK.m || PICK.L.length;
+    PICK.L = mx(PICK.L.slice(0, m)).concat(mx(PICK.L.slice(m)));
+  }
   $('pkn').textContent = PICK.n ? '今日の1件、入れました' : '＋で Case Book に入ります'; $('pkn').className = PICK.n ? 'ok' : '';
   el.innerHTML = PICK.L.map(function (o, i) {
     if (!o.i) return i && i === PICK.m ? '<h3>これまでの記事</h3>' : '';   // 写真のない記事は出さない（2026-12-28 Akiさん）
@@ -2521,7 +2525,7 @@ function csNameOk(v) { return /^\p{Script=Latin}[\p{Script=Latin}\p{M}'‘’ʼ 
 /* 紹介の枠（代表だけ）。変えても本人には知らせない。「なし」の人のページには、招待の欄が出ない */
 function csInv(p) {
   if (!p.self || !p.appr || D.cast !== 'all') return '';
-  return '<div class="blk" data-iv><h3>知り合いの紹介</h3><div class="cs-seg iv-s">' + [[0, 'なし'], [3, '月1人まで'], [-1, '無制限']].map(function (x) { return '<button data-inv="' + x[0] + '"' + ((p.iv || 0) === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + '</button>'; }).join('') + '</div><div class="cs-in" id="ivn2">' + (p.pr ? '本登録が終わると使えるようになります。' : '') + '変えても、本人には通知されません。「なし」にすると、本人のページから招待の欄が消えます。配った合言葉は、24時間が過ぎるまで使えます。</div></div>';
+  return '<div class="blk" data-iv><h3>知り合いの紹介</h3><div class="cs-seg iv-s">' + [[0, 'なし'], [3, '月3人まで'], [-1, '無制限']].map(function (x) { return '<button data-inv="' + x[0] + '"' + ((p.iv || 0) === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + '</button>'; }).join('') + '</div><div class="cs-in" id="ivn2">' + (p.pr ? '本登録が終わると使えるようになります。' : '') + '変えても、増やしたときは、本人のページに一度だけお知らせが出ます。「なし」にすると、本人のページから招待の欄が消えます。配った合言葉は、24時間が過ぎるまで使えます。</div></div>';
 }
 function csInvBind(p, done) {
   Array.prototype.forEach.call(document.querySelectorAll('[data-inv]'), function (b) { b.onclick = function () {
@@ -3867,7 +3871,7 @@ function adminView() {
     if (!all) { $('pml').innerHTML = e ? '<div class="empty">' + esc(e) + '</div>' : ML('読み込み中'); $('pmd').innerHTML = $('pmf').innerHTML = ''; return; }
     var L = all.filter(function (p) { return !q || (p.name + ' ' + p.email).toLowerCase().indexOf(q) >= 0; }), cur = L.filter(function (p) { return p.email === PM.sel; })[0] || L[0];
     $('pml').innerHTML = L.length ? L.map(function (p, i) {
-      return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + (p.preview ? '<a class="pm-ey" href="' + esc(p.preview) + '" target="_blank" rel="noopener" title="この人の画面を見る" aria-label="' + esc(p.name || p.email) + 'さんの画面を見る">' + SV.eye + '</a>' : '') + goMark('in') + '</div>';
+      return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(p.name || p.email))) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + (p.preview ? '<a class="pm-ey" href="' + esc(p.preview) + '" target="_blank" rel="noopener" title="この人の画面を見る" aria-label="' + esc(p.name || p.email) + 'さんの画面を見る">' + SV.eye + '</a>' : '') + goMark('in') + '</div>';
     }).join('') : '<div class="empty">' + (q ? '見つかりませんでした。' : 'まだいません。') + '</div>';
     if (PM.tab === 'friend') { $('pml').insertAdjacentHTML('afterbegin', '<div class="it" id="pm-frl" role="button" tabindex="0"><span class="ic f">' + IC.eye2 + '</span><span class="tx"><b>TOMODACHIの画面を見る</b><small>友達に見えている画面です。押しても何も変わりません</small></span></div>'); $('pm-frl').onclick = function () { frHome(D, 1); }; }   // 友達の見え方を、代表がすぐ見られるように（2026-12-28 Akiさん）
     var r = PEOPLE;
@@ -3920,7 +3924,7 @@ function personBind(p, el, redraw) {
 }
 /* TOMODACHIの人：本登録まで済んだ人数、この人の画面、止める・戻す（代表だけ） */
 function frPerson(p, el, redraw) {
-  el.innerHTML = '<div class="pm-p"><span class="av" style="width:56px;height:56px">' + esc(initial(p.name || p.email)) + '</span><h3>' + esc(p.name || p.email) + '</h3><p class="fr-s">' + esc(p.email) + '</p>' +
+  el.innerHTML = '<div class="pm-p"><span class="av" style="width:56px;height:56px">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(initial(p.name || p.email))) + '</span><h3>' + esc(p.name || p.email) + '</h3><p class="fr-s">' + esc(p.email) + '</p>' +
     '<div class="fr-n fr-n1"><div><small>紹介で本登録まで済んだ人数</small><b>' + (FRN[p.email] || 0) + '人</b></div></div>' +
     '<a class="primary" href="' + esc(p.preview) + '" target="_blank" rel="noopener">' + SV.eye.replace('<svg', '<svg style="stroke:#fff"') + 'この人の画面を見る</a>' +
     '<button class="act" id="frp-o" style="display:block;margin:14px auto 0">' + (p.fr.off ? '使えるように戻す' : '止める（すぐ使えなくなります）') + '</button><div class="msg" id="frp-m" role="alert"></div></div>';
