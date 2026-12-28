@@ -256,7 +256,8 @@ html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset
   .sd-it{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;cursor:pointer;color:var(--sub);font-size:14px;font-weight:500;transition:background .15s,color .15s}
   .sd-it:hover{background:var(--soft);color:var(--ink)}
   .sd-it.on,.sd-it.on:hover{background:var(--ink);color:var(--bg);font-weight:600;box-shadow:none}
-  .sd-it.dg{opacity:.35}
+  .sd-it.dg{opacity:.6;background:var(--soft);cursor:grabbing;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .sd-it{user-select:none;-webkit-user-select:none}
   .sd-it svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .sd-it .x{margin-left:auto;width:13px;height:13px;opacity:.6}
   .sd-h{font-size:11px;color:var(--sub);letter-spacing:.06em;margin:22px 12px 6px}
@@ -536,6 +537,18 @@ html:not(.homev) body.dock .wrap{padding-left:14px;padding-right:14px}
 .hw .art .fr img{width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:0 12px 32px rgba(0,0,0,.14)}
 .hw .art .art-n{display:none}
 .hw .art>.art-p{position:absolute;right:auto;width:40px;height:40px;z-index:2}.hw .art>.art-p svg{width:18px;height:18px}
+}
+/* PCのホームの絵：文字を小さく、絵を上下の真ん中に。＋は絵の右上、↓（次の絵）は下の真ん中。どちらも今日の記事の＋と同じ大きさ */
+@media (min-width:1024px){
+body.side .hw .art{position:relative;padding:66px 0 22px}
+body.side .hw .art .cap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin:12px 2px 0;font-size:10px;line-height:1.45}
+body.side .hw .art .cap>span{grid-column:1;grid-row:1}
+body.side .hw .art .cap b{font-size:10.5px}
+body.side .hw .art .cap em{grid-column:3;grid-row:1;justify-self:end;font-size:9.5px}
+body.side .hw .art .cap .art-n{grid-column:2;grid-row:1;width:32px;height:32px;margin:0}
+body.side .hw .art .cap .art-n svg{width:15px;height:15px}
+body.side .hw .art>.art-p{position:absolute;right:auto;width:32px;height:32px;margin:0;z-index:2}
+body.side .hw .art>.art-p svg{width:15px;height:15px}
 }
 </style></head><body>
 <div id="root"><div class="loading"></div></div>
@@ -834,20 +847,32 @@ function bindSide() {
   sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
   sdOrder(sd);
 }
-/* 左のメニューは、押したまま動かして並べ替えられる。順番はこのブラウザに覚えておく */
+/* 左のメニューは、押したまま上下に動かして並べ替えられる（マウスでも指でも）。順番はこのブラウザに覚えておく */
 function sdOrder(sd) {
   var nav = sd.querySelector('nav'); if (!nav) return;
   var key = function (el) { return el.dataset.nav || (el.querySelector('span') || el).textContent.trim(); };
   var items = function () { var L = [], c = nav.firstElementChild; while (c && !c.classList.contains('sd-h')) { if (c.classList.contains('sd-it')) L.push(c); c = c.nextElementSibling; } return L; };
   var saved = []; try { saved = JSON.parse(localStorage.getItem('motif_sd_order') || '[]'); } catch (e) {}
   if (saved.length) items().map(function (el, i) { var r = saved.indexOf(key(el)); return [r < 0 ? 999 : r, i, el]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (x) { nav.insertBefore(x[2], nav.querySelector('.sd-h')); });
-  var drag = null;
   items().forEach(function (el) {
-    el.setAttribute('draggable', 'true');
-    el.addEventListener('dragstart', function (e) { drag = el; el.classList.add('dg'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key(el)); } catch (x) {} });
-    el.addEventListener('dragend', function () { if (drag) drag.classList.remove('dg'); drag = null; try { localStorage.setItem('motif_sd_order', JSON.stringify(items().map(key))); } catch (x) {} });
-    el.addEventListener('dragover', function (e) { if (!drag || drag === el) return; e.preventDefault(); var r = el.getBoundingClientRect(); nav.insertBefore(drag, e.clientY < r.top + r.height / 2 ? el : el.nextElementSibling); });
-    el.addEventListener('drop', function (e) { e.preventDefault(); });
+    el.setAttribute('draggable', 'false'); el.style.touchAction = 'pan-x';
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });   // リンクの絵を引きずらない
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var y0 = e.clientY, on = false, moved = false, t = setTimeout(function () { on = true; el.classList.add('dg'); }, 250);
+      var mv = function (x) {
+        if (!on && Math.abs(x.clientY - y0) > 6) { on = true; el.classList.add('dg'); }
+        if (!on) return; x.preventDefault();
+        var L = items(); for (var i = 0; i < L.length; i++) { var o = L[i]; if (o === el) continue; var r = o.getBoundingClientRect();
+          if (x.clientY > r.top && x.clientY < r.bottom) { nav.insertBefore(el, x.clientY < r.top + r.height / 2 ? o : o.nextElementSibling); moved = true; break; } }
+      };
+      var up = function () {
+        clearTimeout(t); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('dg');
+        if (on) { var stop = function (c) { c.preventDefault(); c.stopPropagation(); el.removeEventListener('click', stop, true); }; el.addEventListener('click', stop, true); setTimeout(function () { el.removeEventListener('click', stop, true); }, 400); }
+        if (moved) try { localStorage.setItem('motif_sd_order', JSON.stringify(items().map(key))); } catch (x) {}
+      };
+      addEventListener('pointermove', mv, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
   });
 }
 /* Case Book の画像：D列が出ないときは I列の保存画像（1枚目）を出す */
@@ -961,14 +986,14 @@ function artPut(a) {
 function artPin(el) {
   var im = el.querySelector('.fr img'), b = el.querySelector('.art-p'); if (!b || b.parentNode !== el) return;
   var ok = im && im.offsetWidth && im.classList.contains('on'); b.style.visibility = ok ? '' : 'hidden'; if (!ok) return;
-  b.style.top = (im.offsetTop + 10) + 'px'; b.style.left = (im.offsetLeft + im.offsetWidth - 50) + 'px';
+  b.style.top = (im.offsetTop + 10) + 'px'; b.style.left = (im.offsetLeft + im.offsetWidth - (b.offsetWidth || 40) - 10) + 'px';
 }
 window.addEventListener('resize', function () { if ($('arts')) Array.prototype.forEach.call($('arts').children, artPin); });
 function artPlus(a, el) {
   var cap = el.querySelector('.cap'), b = el.querySelector('.art-p'); if (b) b.remove();
   if (!tmMay('case') || !/^https?:/.test(a.url || '')) return;
   b = document.createElement('button'); b.type = 'button'; b.className = 'pk-a art-p';
-  if (window.matchMedia('(min-width:1024px)').matches) cap.appendChild(b); else { el.appendChild(b); setTimeout(function () { artPin(el); }, 0); }
+  el.appendChild(b); setTimeout(function () { artPin(el); }, 0);   // ＋は、どの画面でも絵の右上の角に置く（今日の記事と同じ）
   var draw = function () { var has = pickHas(a.url); b.disabled = has || !!B.as; b.title = has ? 'Case Bookに入っています' : 'この絵をCase Bookに入れる'; b.setAttribute('aria-label', b.title); b.innerHTML = plusSvg(has); };
   draw();
   b.onclick = function (e) {
@@ -1356,10 +1381,17 @@ function castView(tab) {
   csOpen(h + dockHtml(D, 'cast'), tab); document.body.classList.add('dock'); bindDock(); markDock('cast');
   $('bk').onclick = function () { home(D); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { castView(b.dataset.tab); }; });
-  var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) { (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); if (tab === 'people' && mk) { csTalent(); csAgLink(); } } };
+  var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) { (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); if (tab === 'people') { if (mk) { csTalent(); csAgLink(); } csHow(); } } };
   if (CS) draw();
   CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; if (boss || D.cast === 'call') D.castWait = r.wait.length; if (!same) draw(); })
     .catch(function (e) { if (!CS && OPEN && OPEN.cast === tab && $('csb')) $('csb').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; });
+}
+/* 新しいメンバーに「モデルはこう登録している」と見せる見本。入れても保存や送信はしない */
+function csHow() {
+  if (!$('csb') || $('cshow')) return;
+  $('csb').insertAdjacentHTML('beforeend', '<button class="pill" id="cshow" style="display:block;width:100%;max-width:560px;margin:12px 0 0;text-align:left;padding:0 18px">モデルの登録の流れを見る（見本）　›</button>');
+  var a = function (u, t) { return '<a class="pill" href="' + u + '" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:0 18px;line-height:46px;text-decoration:none;color:inherit;text-align:left">' + t + '</a>'; };
+  $('cshow').onclick = function () { sheet('<h3>モデルの登録の流れ（見本）</h3><div class="cs-in">モデルが実際に見る画面です。入れても保存や送信はしません。新しく入ったメンバーへの説明に使ってください。</div>' + a('/invite/?demo', '1. 仮登録（招待コードを入れて申し込む）　›') + a('/invite/?model', '2. 本登録と、そのあとのマイページ　›')); };
 }
 /* モデル事務所リスト：モデル一覧の最後の入り口から開く */
 var AG = null;
