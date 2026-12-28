@@ -1095,7 +1095,7 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
   homeTab(); if ($('arts')) showArt();
-  bindDock(); setTimeout(prefetchCases, 600); pickLoad();
+  bindDock(); setTimeout(prefetchCases, 600); setTimeout(prefetchMore, 1200); pickLoad();
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, cast: function () { castView(); }, slack: openSlack, mcard: mcardInfo, add: function () { jobs(el); } }[el.dataset.q]; });
   try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
   if ($('me')) $('me').onclick = account;
@@ -1111,6 +1111,16 @@ function goingTo(name, color) {
   document.body.appendChild(o);
   setTimeout(function () { if (o.parentNode) o.remove(); }, 15000);
   return o;
+}
+/* Casting と Name Card も、ホームを開いた時点で裏で読んでおく。開いたときに、待たずに出る */
+function prefetchMore() {
+  if (!D || D.kind === 'client' || CL) return;
+  if (D.cast && !CS) CS_Q.then(function () { return csRun('csList'); }).then(function (r) {
+    if (!CS) CS = r; var ids = [];
+    r.people.forEach(function (p) { var f = csPics(p)[0]; if (f && !CS_IMG[f.s]) { CS_IMG[f.s] = csSs(f.s); if (!CS_IMG[f.s]) { delete CS_IMG[f.s]; ids.push(f.s); } } });
+    for (var i = 0; i < Math.min(ids.length, 24); i += 8) csRun('csPhotos', ids.slice(i, i + 8)).then(function (x) { Object.keys(x || {}).forEach(function (id) { CS_IMG[id] = x[id]; csSs(id, x[id]); }); }).catch(function () {});
+  }).catch(function () {});
+  if (NC.k && !NC.cards) ncLoad().catch(function () {});
 }
 /* Case Book はホームを開いた時点で裏で読んでおく（タップした瞬間に出る） */
 function prefetchCases() {
@@ -2186,11 +2196,11 @@ function ncFind(id) { return (NC.cards || []).filter(function (c) { return c.id 
 function ncSet(res) { if (res && res.cards) { NC.cards = res.cards; NC.dupes = res.dupes || []; } if (res && res.tags) { NC.tags = res.tags; (NC.cards || []).forEach(function (c) { delete c._t; }); } if (res && res.me) { NC.owner = !!res.me.owner; NC.me = res.me.name || NC.me; } }
 function ncName(c) { return c['氏名'] || c['会社名'] || '（氏名なし）'; }
 function ncInit(c) { var s = String(c['会社名'] || c['氏名'] || '?').replace(/^(株式会社|有限会社|合同会社|一般社団法人)\s*/, '').trim(); return (s.charAt(0) || '?').toUpperCase(); }
-function ncLoad() {
+function ncLoad() {   // 名刺の一覧と、画面の設定を同時に読む（前は順番に読んでいた）
   if (!NC.k) return Promise.reject(new Error('Name Card を開く情報がありません'));
-  return ncRun('appList').then(function (res) {
-    return NC.boot ? res : run('apBoot', NC.k).then(function (x) { NC.boot = x; NC.owner = !!x.owner; return res; });
-  }).then(function (res) { ncSet(res); return res; });
+  var set = function (x) { NC.boot = x; NC.owner = !!x.owner; };
+  var b = NC.boot ? Promise.resolve() : run('apBoot', NC.k).then(set, function () { return null; });
+  return Promise.all([ncRun('appList'), b]).then(function (r) { return NC.boot ? r[0] : run('apBoot', NC.k).then(function (x) { set(x); return r[0]; }); }).then(function (res) { ncSet(res); return res; });
 }
 function cardsView() {
   if (!NC.k) return alertBox('Name Card：名刺の一覧が見えて、検索と登録ができます');
