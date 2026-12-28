@@ -255,7 +255,8 @@ html.homev .art .fr{height:clamp(200px,calc(100svh - 300px - env(safe-area-inset
   .sd nav{display:flex;flex-direction:column;gap:2px}
   .sd-it{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;cursor:pointer;color:var(--sub);font-size:14px;font-weight:500;transition:background .15s,color .15s}
   .sd-it:hover{background:var(--soft);color:var(--ink)}
-  .sd-it.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+  .sd-it.on,.sd-it.on:hover{background:var(--ink);color:var(--bg);font-weight:600;box-shadow:none}
+  .sd-it.dg{opacity:.35}
   .sd-it svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .sd-it .x{margin-left:auto;width:13px;height:13px;opacity:.6}
   .sd-h{font-size:11px;color:var(--sub);letter-spacing:.06em;margin:22px 12px 6px}
@@ -338,6 +339,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 .cs-w1{position:relative;min-width:0}.cs-w1.off .cs-c{opacity:.38}.cs-mk{display:inline-flex;gap:4px}.cs-w1 .cs-mk{position:absolute;z-index:2;right:6px;top:6px}
 .cs-mk button{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--sub);font:400 20px/1 sans-serif;cursor:pointer}.cs-w1 .cs-mk button{background:rgba(0,0,0,.42);color:#fff}.cs-mk [data-mk="1"][aria-pressed=true]{color:#f0a400}.cs-w1 .cs-mk [data-mk="1"][aria-pressed=true]{background:#fff;color:#e09600}.cs-mk [data-mk="-1"][aria-pressed=true]{background:#111;color:#fff}
 .cs-w1 .cs-b{left:8px;top:54px}
+.cs-w1.ag .cs-c .cs-p{outline:3px solid var(--ink);outline-offset:-3px}
 .iv-s{display:flex;max-width:420px}.iv-s button:disabled{opacity:.6}
 .pm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.pm-h .ptitle{margin-top:0}.pm-h .pill{flex:none;padding:0 18px}.pm-h .pill svg{width:18px;height:18px}.pm-t em{font-style:normal;opacity:.6;margin-left:5px;font-weight:400}.pm-t{max-width:560px}.pm .srch{margin:0 0 10px}.pm-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 4px 0}.pm-f>*{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:none;cursor:pointer}.pm-f svg{width:15px;height:15px;stroke:currentColor;fill:none}.pm-f .act{padding:0;background:none;color:inherit;font-size:inherit;margin-left:-6px}.pm-d{display:none}@media(max-width:560px){.pm-t button{font-size:12.5px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}}.sheet .seg button{white-space:nowrap}@media(max-width:560px){.pm-t button{flex:1 1 auto}.sheet .seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}}@media(min-width:900px){.pm{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.pm-d{display:block;position:sticky;top:20px;background:var(--card);border-radius:22px;padding:26px 24px;min-height:320px}.pm-d:empty{visibility:hidden}.pm-d .list,.pm-d .notice{background:var(--bg)}.pm .it.sel{background:var(--accentSoft)}}
 .cs-tp{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.12em;font-weight:500}.sheet .cs-tp{margin:0 2px 2px}
@@ -830,6 +832,23 @@ function bindSide() {
   var act = { home: function () { home(D); }, cases: function () { casesView(); }, cast: function () { castView(); }, mcard: mcardInfo, ppl: adminView, slack: openSlack, add: function (el) { jobs(el); }, me: account };
   sd.onclick = function (e) { var el = e.target.closest('[data-nav]'); if (el && act[el.dataset.nav]) act[el.dataset.nav](el); };
   sd.onkeydown = function (e) { if (e.key === 'Enter') sd.onclick(e); };
+  sdOrder(sd);
+}
+/* 左のメニューは、押したまま動かして並べ替えられる。順番はこのブラウザに覚えておく */
+function sdOrder(sd) {
+  var nav = sd.querySelector('nav'); if (!nav) return;
+  var key = function (el) { return el.dataset.nav || (el.querySelector('span') || el).textContent.trim(); };
+  var items = function () { var L = [], c = nav.firstElementChild; while (c && !c.classList.contains('sd-h')) { if (c.classList.contains('sd-it')) L.push(c); c = c.nextElementSibling; } return L; };
+  var saved = []; try { saved = JSON.parse(localStorage.getItem('motif_sd_order') || '[]'); } catch (e) {}
+  if (saved.length) items().map(function (el, i) { var r = saved.indexOf(key(el)); return [r < 0 ? 999 : r, i, el]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (x) { nav.insertBefore(x[2], nav.querySelector('.sd-h')); });
+  var drag = null;
+  items().forEach(function (el) {
+    el.setAttribute('draggable', 'true');
+    el.addEventListener('dragstart', function (e) { drag = el; el.classList.add('dg'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key(el)); } catch (x) {} });
+    el.addEventListener('dragend', function () { if (drag) drag.classList.remove('dg'); drag = null; try { localStorage.setItem('motif_sd_order', JSON.stringify(items().map(key))); } catch (x) {} });
+    el.addEventListener('dragover', function (e) { if (!drag || drag === el) return; e.preventDefault(); var r = el.getBoundingClientRect(); nav.insertBefore(drag, e.clientY < r.top + r.height / 2 ? el : el.nextElementSibling); });
+    el.addEventListener('drop', function (e) { e.preventDefault(); });
+  });
 }
 /* Case Book の画像：D列が出ないときは I列の保存画像（1枚目）を出す */
 var cbT = null;
@@ -1312,12 +1331,14 @@ function csReady(c) { var p = csP(c.p); return csCan(p) && p.ok && c.on && c.s !
 /* 写真：一覧は小さい写真をまとめて、詳細は大きい写真を取りにいく */
 function csPics(p) { return (p.fc ? [p.fc] : []).concat(p.ph || []); }
 function csPh(p, big, x) { var f = csPics(p)[0]; return '<span class="cs-p"' + (f ? ' data-ph="' + esc(big ? f.f : f.s) + '"' : '') + '><span>' + esc(initial(p.n)) + '</span>' + (x || '') + '</span>'; }
+/* 読んだ写真は、このタブを閉じるまで覚えておく（開き直しても待たない） */
+function csSs(id, v) { try { if (v === undefined) return sessionStorage.getItem('csph_' + id) || ''; if (v.length < 150000) sessionStorage.setItem('csph_' + id, v); } catch (e) {} return ''; }
 function csImgs() {
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-ph]')), need = [];
   var put = function (el, src) { var im = document.createElement('img'); im.alt = ''; im.src = src; el.insertBefore(im, el.firstChild); el.removeAttribute('data-ph'); };
-  els.forEach(function (el) { var id = el.dataset.ph; if (CS_IMG[id]) put(el, CS_IMG[id]); else if (need.indexOf(id) < 0) need.push(id); });
+  els.forEach(function (el) { var id = el.dataset.ph; if (!CS_IMG[id]) CS_IMG[id] = csSs(id); if (CS_IMG[id]) put(el, CS_IMG[id]); else if (need.indexOf(id) < 0) need.push(id); });
   for (var i = 0; i < need.length; i += 8) (function (ids) {
-    csRun('csPhotos', ids).then(function (r) { Object.keys(r || {}).forEach(function (id) { CS_IMG[id] = r[id]; }); Array.prototype.forEach.call(document.querySelectorAll('[data-ph]'), function (el) { if (CS_IMG[el.dataset.ph]) put(el, CS_IMG[el.dataset.ph]); }); }).catch(function () {});
+    csRun('csPhotos', ids).then(function (r) { Object.keys(r || {}).forEach(function (id) { CS_IMG[id] = r[id]; csSs(id, r[id]); }); Array.prototype.forEach.call(document.querySelectorAll('[data-ph]'), function (el) { if (CS_IMG[el.dataset.ph]) put(el, CS_IMG[el.dataset.ph]); }); }).catch(function () {});
   })(need.slice(i, i + 8));
 }
 function csOpen(h, key) { OPEN = { cast: key }; NAV = 'cast'; paint(h); csImgs(); }
@@ -1465,7 +1486,7 @@ function csPeople() {
     L = L.map(function (p, i) { return [rank(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });   // 星、ふつう、×の順
     var can = CS.people.filter(csCan).length; $('cn').textContent = CS.people.length + '人' + (can < CS.people.length ? '（案件に呼べる人 ' + can + '人）' : '');   // 呼べない人：×をつけた人と、本登録がまだの人
     $('csg').innerHTML = L.length ? L.map(function (p) {
-      return '<div class="cs-w1' + (p.mute ? ' off' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button></div>';
+      return '<div class="cs-w1' + (p.mute ? ' off' : '') + (p.j === 1 ? ' ag' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button></div>';
     }).join('') : '<div class="empty" style="grid-column:1/-1;text-align:center">条件に合う人は、まだリストにいません。</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { castPerson(csP(el.dataset.p)); }; });
     csMkBind(function () { if ($('csg')) draw(); }); csTlMix(); csImgs();
@@ -1494,7 +1515,7 @@ function castPerson(p, from) {
   var about = (p.day ? '<p class="mp-q">' + esc(p.day) + '</p>' : '') + dl(row('お仕事', work) + (p.self ? row('できること', tags(CS_CN, p.cn), 1) + row('好きなこと', tags(CS_LK, p.lk), 1) + (p.b ? row('生まれた年と月', p.b + '年' + (p.bm ? p.bm + '月' : '（月は未記入）')) : '') : row('どんな人か', CS_KIND[p.k])) +
     row('Instagram', p.sns && (ig && p.sns !== 'なし' ? '<a href="https://www.instagram.com/' + ig[1] + '/" target="_blank" rel="noopener noreferrer">@' + ig[1] + '</a>' : esc(p.sns)) + (typeof p.fo === 'number' ? '<small>フォロワー ' + p.fo.toLocaleString('ja-JP') + '人（' + fd.getFullYear() + '年' + (fd.getMonth() + 1) + '月' + fd.getDate() + '日時点・本人の記入）</small>' : ''), 1)) +
     (p.self && !p.pr ? '<button class="act" id="csfx">身長と、生まれた年と月を直す</button>' : '');
-  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', p.ngn ? '特になし' : tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + (p.agn ? row('事務所名', p.agn) : '') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
+  var cond = dl(row('好きな案件', tags(CS_FAV, p.v), 1) + (p.self ? row('出演でNG', p.ngn ? '特になし' : tags(CS_OKS, p.ng, 'ng'), 1) : '') + row('うれしいお礼', tags(CS_GIVE, p.g), 1) + (p.j === 0 ? row('事務所', '入っていない') : p.j === 1 ? row('事務所', '入っている（事務所を通す）') + (p.agn ? row('事務所名', p.agn) : '') + (p.agp ? row('事務所の担当者', p.agp) : '') + row('事務所のメール', p.agm) + row('事務所の電話', p.agt) : '') + row('気をつけること', p.no));
   var log = dl((p.h || []).length ? p.h.map(function (x) { return '<div><dt>' + esc(x.d) + '</dt><dd>' + esc(x.t) + '<small>' + esc(x.r + (x.m ? '\n' + x.m : '')) + '</small></dd></div>'; }).join('') : '<div><dt>起用の記録</dt><dd>まだ起用していません</dd></div>') ;
   var memo = dl(row('社内メモ', p.memo) + row('出会ったきっかけ', p.from) + (inn.length ? row('候補の案件', inn.map(function (j) { return '<button class="act" data-jb="' + esc(j.id) + '">' + esc(j.t) + '</button>'; }).join('<br>'), 1) : ''));
   var h = '<div class="wrap mpw"><div class="top"><button class="back" id="bk">' + SV.back + (from ? '案件に戻る' : 'Casting') + '</button><img src="' + LOGO + '" alt="MOTIF"></div><div class="mp"><div class="mp-p">' + csPh(p, true).replace('class="cs-p"', 'class="cs-p mp-b"') +
@@ -1534,11 +1555,11 @@ function csChartF(p) {
   if (!p || !p.self || p.pr) return '';
   var ck = function (k, label, L) { return '<span class="cs-l">' + label + '</span><div class="cs-ck">' + L.map(function (t, i) { return '<label class="cs-t"><input type="checkbox" data-c="' + k + '" value="' + i + '"' + ((p[k] || []).indexOf(i) >= 0 ? ' checked' : '') + '>' + t + '</label>'; }).join('') + '</div>'; };
   return csS('sx', '性別', CS_SX, p.sx) + csS('hm', '出身地', CS_PREF.map(function (a) { return [a, a]; }), p.hm) + ck('ws', 'お仕事', CS_WK) + ck('cn', 'できること', CS_CN) + ck('lk', '好きなこと', CS_LK) +
-    csS('j', '事務所', ['入っていない', '入っている（事務所を通す）'], p.j) + csF('agn', '事務所名', p.agn) + csF('agm', '事務所のメール', p.agm) + csF('agt', '事務所の電話', p.agt);
+    csS('j', '事務所', ['入っていない', '入っている（事務所を通す）'], p.j) + csF('agn', '事務所名', p.agn) + csF('agp', '事務所の担当者名', p.agp) + csF('agm', '事務所のメール', p.agm) + csF('agt', '事務所の電話', p.agt);
 }
 function csChart(p, s) {
   if (!p || !p.self || p.pr) return null;
-  var c = { sx: csV('sx') === '' ? null : +csV('sx'), hm: csV('hm'), j: csV('j') === '' ? null : +csV('j'), agn: csV('agn'), agm: csV('agm'), agt: csV('agt'), ws: [], cn: [], lk: [] };
+  var c = { sx: csV('sx') === '' ? null : +csV('sx'), hm: csV('hm'), j: csV('j') === '' ? null : +csV('j'), agn: csV('agn'), agp: csV('agp'), agm: csV('agm'), agt: csV('agt'), ws: [], cn: [], lk: [] };
   Array.prototype.forEach.call(s.querySelectorAll('[data-c]'), function (x) { if (x.checked) c[x.dataset.c].push(+x.value); });
   return c;
 }
@@ -1998,7 +2019,7 @@ function csInvBind(p, done) {
 }
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
 var CS_TOP = 'プレミアム';
-function csTop(p) { return p.j === 1 ? '<span class="cs-tp">' + esc(CS_TOP) + '</span>' : ''; }
+function csTop(p) { return ''; }   // 事務所の人は、文字ではなく一覧の写真を黒い枠で囲む（.cs-w1.ag）
 /* 年齢。誕生月が過ぎたか、まだかで1つに決まる。誕生月の間と、月を聞いていない人だけ「26-27歳」のように幅で出す */
 function csAge(p) {
   if (!p.b) return ''; var t = new Date(), y = t.getFullYear() - p.b, m = t.getMonth() + 1;
