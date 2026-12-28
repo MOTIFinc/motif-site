@@ -54,7 +54,7 @@ body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:inver
 <div class="fd"><label class="l" for="d-n">お名前（英語で）</label><input class="in" id="d-n" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="100" placeholder="Haru Tanaka"><p class="er" id="e-n" role="alert"></p></div>
 <div id="agf" hidden><div class="fd"><label class="l" for="a-url">あなたの事務所ページのリンク</label><input class="in" id="a-url" type="url" inputmode="url" autocapitalize="none" placeholder="https://" maxlength="500"></div><div class="fd"><label class="l" for="a-ag">事務所名</label><input class="in" id="a-ag" maxlength="100"></div><div class="fd"><label class="l" for="a-mail">事務所の連絡先メール</label><input class="in" id="a-mail" type="email" inputmode="email" autocapitalize="none" maxlength="200"></div><div class="fd"><label class="l" for="a-tel">事務所の電話番号</label><input class="in" id="a-tel" type="tel" maxlength="60"><label class="ck"><input type="checkbox" id="a-x18">18歳以上です</label></div></div>
 <div class="fd"><div class="ym"><div><label class="l" for="d-b">生まれた年</label><select class="in" id="d-b"><option value="">選ぶ</option></select></div><div><label class="l" for="d-bm">生まれた月</label><select class="in" id="d-bm"><option value="">選ぶ</option></select></div></div><label class="ck"><input type="checkbox" id="d-x18">18歳以上です</label><p class="er" id="e-b" role="alert"></p></div>
-<div class="fd"><p class="l">顔写真（後から変更できます）</p><img id="fv" alt="撮った顔写真" hidden><button type="button" class="b2" id="cam">カメラを開いて撮る</button><p class="er" id="e-f" role="alert"></p></div>
+<div class="fd"><p class="l">上半身の写真（後から変更できます）</p><p class="no" style="margin:-2px 0 8px">胸から上で、お顔がはっきり分かる1枚をお願いします。お手持ちの写真で大丈夫です。</p><img id="fv" alt="選んだ上半身の写真" hidden><button type="button" class="b2" id="pick">写真を選ぶ</button><button type="button" class="b2" id="cam">カメラで撮る</button><p class="er" id="e-f" role="alert"></p></div>
 <div class="fd"><label class="l" for="d-mail">メールアドレス</label><input class="in" id="d-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="200"><p class="er" id="e-mail" role="alert"></p></div>
 <div class="fd"><label class="l" for="gw">招待コード（合言葉）</label><input class="in" id="gw" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="英数字6文字" aria-describedby="gerr gok"><p class="ok" id="gok" role="status"></p><p class="er" id="gerr" role="alert"></p></div>
 <div class="fd"><p class="no">撮影/イベントなどの案件のお声がけに使います。見るのは、MOTIFの社内と、起用を検討しているクライアントだけです。</p><div class="ck sm"><input type="checkbox" id="d-ok" aria-label="利用規約とプライバシーポリシーに同意します"><span><button type="button" data-law="0">利用規約</button>と<button type="button" data-law="1">プライバシーポリシー</button><label for="d-ok">に同意します</label></span></div><p class="er" id="e-ok" role="alert"></p></div>
@@ -150,7 +150,7 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
     if (!has('d-n')) L.push(['e-n', 'お名前を入れてください。', 'd-n']); else if (!nameOk($('d-n').value)) L.push(['e-n', 'お名前は、英語（ローマ字）で入れてください。例：Haru Tanaka', 'd-n']);
     if (!$('d-b').value) L.push(['e-b', '生まれた年を選んでください。', 'd-b']); else if (!$('d-bm').value) L.push(['e-b', '生まれた月を選んでください。', 'd-bm']);
     else if (a < 18) L.push(['e-b', 'ごめんなさい。登録は18歳以上の方だけにお願いしています。', 'd-b']); else if (!$('d-x18').checked) L.push(['e-b', '「18歳以上です」にチェックを入れてください。', 'd-x18']);
-    if (!face) L.push(['e-f', '顔写真を撮ってください。', 'cam']);
+    if (!face) L.push(['e-f', '上半身の写真を入れてください。', 'pick']);
     if (!/^\S+@\S+\.\S+$/.test($('d-mail').value.trim())) L.push(['e-mail', has('d-mail') ? 'メールアドレスを確かめてください。' : 'メールアドレスを入れてください。', 'd-mail']);
     if (!w) L.push(['gerr', '招待コードを入れてください。', 'gw']); else if (w.length !== 6) L.push(['gerr', '招待コードは、英数字6文字です。', 'gw']);
     if (!$('d-ok').checked) L.push(['e-ok', '利用規約とプライバシーポリシーへの同意に、チェックを入れてください。', 'd-ok']);
@@ -226,8 +226,37 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   }
   var C = { off: camEnd, open: camOpen, flip: function () { cw = cw === 'user' ? 'environment' : 'user'; camOpen(); }, t0: function () { clearInterval(ci); camTake(); },
     t10: function () { clearInterval(ci); var n = 10; $('cc').textContent = n; ci = setInterval(function () { if (--n) { $('cc').textContent = n; return; } clearInterval(ci); camTake(); }, 1000); },
-    use: function () { face = ct; $('fv').src = face; $('fv').hidden = false; $('cam').textContent = '撮り直す'; $('e-f').textContent = ''; camEnd(); } };
+    use: function () { face = ct; $('fv').src = face; $('fv').hidden = false; $('cam').textContent = 'カメラで撮り直す'; $('e-f').textContent = ''; camEnd(); } };
   $('cam').onclick = camOpen;
+  /* 手持ちの上半身の写真を選ぶ。入れる前に、位置と大きさを自分で決める（2026-12-28 Akiさん） */
+  $('pick').onclick = function () {
+    var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+    i.onchange = function () { var f = i.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cropIt(r.result, 4 / 5, function (u) { face = u; $('fv').src = u; $('fv').hidden = false; $('pick').textContent = '写真を選び直す'; $('e-f').textContent = ''; }); }; r.readAsDataURL(f); };
+    i.click();
+  };
+  function cropIt(src, ar, done) {
+    var img = new Image();
+    img.onload = function () {
+      var ov = document.createElement('div'); ov.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center');
+      ov.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;padding:18px;text-align:center"><b style="font-size:15px;letter-spacing:.04em">写真の位置を決める</b><small style="font-size:12px;opacity:.7">ずらして、広げて、お顔が真ん中に来るように合わせてください</small><div class="cf" style="position:relative;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #fff;background:#222"><img alt="" style="position:absolute;max-width:none;user-select:none;-webkit-user-select:none;pointer-events:none"></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="拡大" style="width:min(300px,76vw);accent-color:#fff"><div style="display:flex;gap:10px;width:min(300px,76vw)"><button type="button" class="cx" style="flex:1;min-height:46px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:inherit">やめる</button><button type="button" class="co" style="flex:1;min-height:46px;border:1px solid #fff;background:#fff;color:#000;font:inherit;font-weight:600">この形で使う</button></div></div>';
+      document.body.appendChild(ov);
+      var f = ov.querySelector('.cf'), im = f.querySelector('img'), rg = ov.querySelector('input'), W = Math.round(Math.min(innerWidth - 48, 420, (innerHeight - 230) * ar)), H = Math.round(W / ar);
+      f.style.width = W + 'px'; f.style.height = H + 'px'; im.src = src;
+      var base = Math.max(W / img.width, H / img.height), P = {}, z = 1, x = 0, y = 0;
+      var setZ = function (v) { var n = Math.max(1, Math.min(4, v)); x *= n / z; y *= n / z; z = n; };
+      var draw = function () { var s = base * z, iw = img.width * s, ih = img.height * s, mx = (iw - W) / 2, my = (ih - H) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); im.style.width = iw + 'px'; im.style.height = ih + 'px'; im.style.left = ((W - iw) / 2 + x) + 'px'; im.style.top = ((H - ih) / 2 + y) + 'px'; rg.value = z; };
+      draw();
+      f.addEventListener('pointerdown', function (e) { try { f.setPointerCapture(e.pointerId); } catch (er) {} P[e.pointerId] = { x: e.clientX, y: e.clientY }; });
+      f.addEventListener('pointermove', function (e) { var p = P[e.pointerId]; if (!p) return; var ids = Object.keys(P); if (ids.length === 1) { x += e.clientX - p.x; y += e.clientY - p.y; } else { var o = P[ids[0] === String(e.pointerId) ? ids[1] : ids[0]], d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (d0 > 0) setZ(z * d1 / d0); } p.x = e.clientX; p.y = e.clientY; draw(); });
+      var up = function (e) { delete P[e.pointerId]; }; f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
+      f.addEventListener('wheel', function (e) { e.preventDefault(); setZ(z * Math.exp(-e.deltaY / 400)); draw(); }, { passive: false });
+      rg.oninput = function () { setZ(+rg.value); draw(); };
+      ov.querySelector('.cx').onclick = function () { ov.remove(); };
+      ov.querySelector('.co').onclick = function () { var s = base * z, iw = img.width * s, ih = img.height * s, sx = -((W - iw) / 2 + x) / s, sy = -((H - ih) / 2 + y) / s, sw = W / s, sh = H / s, ow = Math.round(Math.min(1000, sw)), c = document.createElement('canvas'); c.width = ow; c.height = Math.round(ow / ar); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height); ov.remove(); done(c.toDataURL('image/jpeg', .88)); };
+    };
+    img.onerror = function () { $('e-f').textContent = 'この写真は読み込めませんでした。別の写真で試してください。'; };
+    img.src = src;
+  }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) C[b.dataset.c](); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('cf')) camEnd(); }); addEventListener('pagehide', camEnd);
   function pack(u) {   // 大きい写真と、一覧用の小さい写真
