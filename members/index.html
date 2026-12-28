@@ -1451,7 +1451,7 @@ function csPics(p) { return (p.fc ? [p.fc] : []).concat(p.ph || []); }
 function csPh(p, big, x) { var f = csPics(p)[0]; return '<span class="cs-p"' + (f ? ' data-ph="' + esc(big ? f.f : f.s) + '"' : '') + '><span>' + esc(initial(p.n)) + '</span>' + (x || '') + '</span>'; }
 /* 読んだ写真は、このタブを閉じるまで覚えておく（開き直しても待たない） */
 function csSs(id, v) {   // 写真は、このタブとこの端末の両方に覚えておく（端末が一杯なら古い分を消す）
-  try { if (v === undefined) return sessionStorage.getItem('csph_' + id) || localStorage.getItem('csph_' + id) || ''; } catch (e) { return ''; }
+  try { if (v === undefined) { var ss = sessionStorage.getItem('csph_' + id), lc = localStorage.getItem('csph_' + id); if (ss && !lc) try { localStorage.setItem('csph_' + id, ss); } catch (er) {} return ss || lc || ''; } } catch (e) { return ''; }
   if (v.length >= 150000) return '';
   try { sessionStorage.setItem('csph_' + id, v); } catch (e) {}
   try { localStorage.setItem('csph_' + id, v); } catch (e) { try { Object.keys(localStorage).filter(function (k) { return k.indexOf('csph_') === 0; }).slice(0, 40).forEach(function (k) { localStorage.removeItem(k); }); localStorage.setItem('csph_' + id, v); } catch (er) {} }
