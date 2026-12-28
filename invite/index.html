@@ -82,7 +82,7 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   function busy(t) { ld.innerHTML = ML(t || '読み込んでいます', 1); }
   function fade() { wait.hidden = true; if (ld.firstChild) ld.firstChild.classList.add('out'); setTimeout(function () { ld.textContent = ''; }, 600); }
   function tell(t, p) { fade(); wait.hidden = false; wait.textContent = ''; var b = document.createElement('b'); b.textContent = t; wait.appendChild(b); wait.appendChild(document.createTextNode(p || '')); }
-  function out() { ls(TK, null); ls('motif_me', null); }
+  function out() { ls(TK, null); ls('motif_me', null); try { localStorage.removeItem('mx_me'); } catch (e) {} }
   function show(html, mx) {
     $('one').remove(); $('os').remove();
     var d = new DOMParser().parseFromString(html, 'text/html');
@@ -103,12 +103,27 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
   if (mine) {
     busy();
     var PH = ''; try { PH = localStorage.getItem('mx_page_hv') && localStorage.getItem('mx_page_html') ? localStorage.getItem('mx_page_hv') : ''; } catch (e) {}   // 画面は端末に覚えておき、変わったときだけ受け取る
+    /* 前に開いたときの中身（写真も）を端末に覚えておき、まずそれを出す。新しい中身が届いて違っていたら、まだ触っていなければ出し直す 2026-12-28 */
+    var C = null, C0 = ''; try { C0 = localStorage.getItem('mx_me') || ''; C = JSON.parse(C0 || 'null'); } catch (e) {}
+    if (C && C.tok !== tok) C = null;
+    var opts = function (r) { return { call: call, tok: tok, me: r, logout: function () { call('ptLogout', tok).catch(function () {}).then(function () { out(); location.replace(MEM); }); }, gone: function () { out(); $('view').textContent = ''; tell('登録した情報を消しました', 'これまで、ありがとうございました。'); } }; };
+    var shown = false, touched = false, html0 = '';
+    try { html0 = localStorage.getItem('mx_page_html') || ''; } catch (e) {}
+    if (C && html0) {
+      if (!/^#(my|offer-)/.test(location.hash)) history.replaceState(null, '', '#my');
+      shown = true; show(html0, opts(C.r));
+      ['pointerdown', 'keydown', 'input'].forEach(function (ev) { addEventListener(ev, function () { touched = true; }, { capture: true, once: true }); });
+    }
     call('apMe', tok, 1, '', PH).then(function (r) {
       if (!/^#(my|offer-)/.test(location.hash)) history.replaceState(null, '', '#my');
+      var fresh = !!r.html;
       if (r.html) { try { localStorage.setItem('mx_page_html', r.html); localStorage.setItem('mx_page_hv', r.hv || ''); } catch (e) { try { localStorage.removeItem('mx_page_html'); localStorage.removeItem('mx_page_hv'); } catch (er) {} } }
-      else { try { r.html = localStorage.getItem('mx_page_html') || ''; } catch (e) {} if (!r.html) { try { localStorage.removeItem('mx_page_hv'); } catch (e) {} location.reload(); return; } }
-      show(r.html, { call: call, tok: tok, me: r, logout: function () { call('ptLogout', tok).catch(function () {}).then(function () { out(); location.replace(MEM); }); }, gone: function () { out(); $('view').textContent = ''; tell('登録した情報を消しました', 'これまで、ありがとうございました。'); } });
-    }).catch(function (e) { if (/ログイン/.test(e.message)) location.replace(MEM); else tell('ページを開けませんでした', e.message); });
+      else { try { r.html = localStorage.getItem('mx_page_html') || ''; } catch (e) {} if (!r.html) { try { localStorage.removeItem('mx_page_hv'); } catch (e) {} if (!shown) location.reload(); return; } }
+      var html = r.html; delete r.html; var S = JSON.stringify({ tok: tok, r: r }), same = !fresh && S === C0;
+      try { localStorage.setItem('mx_me', S); } catch (e) { try { localStorage.removeItem('mx_me'); } catch (er) {} }
+      if (!shown) { show(html, opts(r)); return; }
+      if (!same && !touched) location.reload();   // 中身が変わっていたら、覚えた新しい中身で出し直す（すぐ出る）
+    }).catch(function (e) { if (/ログイン/.test(e.message)) { try { localStorage.removeItem('mx_me'); } catch (er) {} location.replace(MEM); } else if (!shown) tell('ページを開けませんでした', e.message); });
     return;
   }
 
