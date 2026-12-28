@@ -7,7 +7,7 @@
   if (intro) {
     if (getComputedStyle(intro).display === 'none') { intro.remove(); }
     else {
-      try { sessionStorage.setItem('motif-intro', '1'); } catch (e) {}
+      try { localStorage.setItem('motif-intro', '1'); } catch (e) {}   // 同じブラウザで2回目からは出さない
       var il = intro.querySelector('.intro-logo'), hl = document.querySelector('.site-header .logo-img');
       var measure = function () {
         if (!il || !hl) return;
