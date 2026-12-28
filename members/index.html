@@ -1557,7 +1557,7 @@ function csTlShrink(src) {
 function csTlForm(p) {
   var x = p || {}, img = x.img || '';
   sheet('<h3>' + (p ? esc(p.n) : '事務所の人を追加') + '</h3><p style="color:var(--sub);font-size:12.5px">ご依頼は事務所にします。社内だけで見る情報です。</p>' + csF('url', 'プロフィールのリンク', x.url, 'https://') + '<button class="pill" id="tlread" style="display:block;width:100%;margin:8px 0">リンクから読み取る</button>' +
-    (p && p.url ? '<p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">事務所のページを開く ↗</a></p>' : '') +
+    (p && p.url ? '<p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">事務所サイトの本人のページを開く ↗</a></p>' : '') +
     '<img id="tlimg" alt="" style="width:140px;border-radius:12px;display:none"><label class="cs-l" for="tlfile">写真（読み取れないときは選ぶ）</label><input type="file" accept="image/*" id="tlfile">' +
     csF('n', '名前', x.n) + csF('ag', '事務所', x.ag) + csF('ht', '身長（cm）', x.ht) + csF('mail', '事務所のメール', x.mail) + csF('tel', '事務所の電話', x.tel) + (x.by ? '<p style="color:var(--sub);font-size:12.5px">本人が仮登録で入れました（紹介：' + esc(x.by) + '）</p>' : '') + csF('memo', 'メモ', x.memo) +
     '<button class="primary" id="go">保存する</button><div id="msg" role="alert"></div>' + (p && D.cast === 'all' ? '<button class="act" id="tldel" style="color:#e5484d;display:block;margin:12px auto 0">一覧から消す</button>' : ''));
