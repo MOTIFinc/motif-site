@@ -67,10 +67,11 @@ img, video { display: block; width: 100%; }
 /* ---------- hero ---------- */
 .hero-img { width: 100%; height: auto; aspect-ratio: 1107 / 634; max-height: 82vh; }
 .hero-text { padding-top: 66px; }
-/* 写真の上のキャッチコピー（PCとスマホ）。大きさは大見出し（r-display）のまま太字(700)で、写真の真ん中に。
-   ポスターのロゴ(ssstein)を隠さないよう、写真の高さの59%の位置（ポスターのすぐ下の黒い枠）に置く 2026-12-28 */
-.hero-copy { position: absolute; left: 50%; top: calc(50% + 5.15vw); transform: translate(-50%, -50%); font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 1px 18px rgba(0,0,0,.25); pointer-events: none; }
-@media (max-width: 760px) { .hero-copy { top: 59%; } }
+/* 写真の上のキャッチコピー（PCとスマホ）。Akiさんの指示でルールのサイズを超えて大きく、太字(700)で写真の真ん中に 2026-12-28
+   ポスターのロゴ(ssstein)を隠さないよう、ポスターのすぐ下に置く。スマホは2行 */
+.hero-copy { position: absolute; left: 50%; top: calc(50% + 6vw); transform: translate(-50%, -50%); font-size: clamp(40px, 5.2vw, 100px); line-height: 1.2; letter-spacing: .01em; font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.3); pointer-events: none; }
+.hero-copy br { display: none; }
+@media (max-width: 760px) { .hero-copy { top: 71%; font-size: 11vw; line-height: 1.1; } .hero-copy br { display: inline; } }
 /* 写真の説明（写っている仕事のブランド名）。右下に小さく */
 .hero-credit { position: absolute; right: var(--gutter); bottom: clamp(28px, 4vw, 56px); color: #fff; opacity: .85; pointer-events: none; }
 @media (max-width: 760px) { .hero-credit { bottom: 26px; } }   /* スマホも同じ書体で、少し小さく */
