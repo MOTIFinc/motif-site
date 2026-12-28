@@ -155,6 +155,27 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .lg .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:14px;cursor:pointer}
 .lg .go:disabled{opacity:.4}
 .lg .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* ログイン画面は公開サイト（motif-tokyo.com）と同じ決まりにそろえる：書体は Noto Sans JP の1つ、太さは標準と太字、白黒、入力は下線だけ、ボタンは黒の四角 2026-12-28 */
+.lg,.lg input,.lg button{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}
+.lg{max-width:380px;padding-top:18vh}
+.lg img{height:20px;margin-bottom:56px}
+.lg .hero{background:none;border-radius:0;padding:0}
+.lg .hero .k{font-size:12px;line-height:1.6;letter-spacing:.08em;color:var(--sub)}
+.lg .hero h1{font-size:24px;font-weight:400;line-height:1.55;letter-spacing:.04em;margin-top:10px}
+.lg p{font-size:12px;line-height:1.9;letter-spacing:.03em;margin-top:12px}
+.lg input{margin-top:40px;border-radius:0;background:transparent;border-bottom:1px solid #c8c8c8;padding:10px 0;line-height:1.8;color:var(--ink);transition:border-color .2s}
+.lg input:focus{border-color:var(--ink)}
+.lg input::placeholder{color:#c8c8c8}
+.lg input.code{letter-spacing:.6em;font-size:22px}
+.lg .go{margin-top:32px;border-radius:0;background:var(--ink);color:var(--bg);font-size:12px;font-weight:400;letter-spacing:.08em;height:48px;padding:0;transition:opacity .2s}
+.lg .go:hover{opacity:.75}
+.lg .back{margin:20px 0 0;color:var(--sub);font-size:12px;letter-spacing:.03em}
+.lg .err{font-size:12px;margin-top:14px;color:#b4361f}
+/* 押したあと・コードが6桁そろったあとは、薄くせずに「確認中です」と動く線を出す（勝手に押されたように見せない） */
+.lg .go.busy{opacity:1;cursor:default;position:relative;overflow:hidden}
+.lg .go.busy:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:30%;background:var(--bg);opacity:.7;animation:lgbar 1.1s ease-in-out infinite}
+@keyframes lgbar{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.lg input[readonly]{color:var(--sub)}
 .err{color:#e5484d;font-size:12px;min-height:18px;margin-top:10px;text-align:center}
 .loading{flex:1;display:flex;align-items:center;justify-content:center}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -704,6 +725,7 @@ var TY = function (m) {
 function ymd(t) { if (!t) return ''; var d = new Date(t); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 
 function loginView(step, email) {
+  if (!document.getElementById('lgf')) { var lf = document.createElement('link'); lf.id = 'lgf'; lf.rel = 'stylesheet'; lf.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap'; document.head.appendChild(lf); }   // 公開サイトと同じ書体
   var h = '<div class="lg"><img src="' + LOGO + '" alt="MOTIF"><div class="hero">';
   if (step === 1) {
     h += '' + (/[?&]join\b/.test(location.search) ? '<div class="k">MOTIFのチームへようこそ</div><h1>メールアドレスを入力</h1><p>招待のメールが届いたアドレスを入れてください。確認コードをお送りします。</p>' : '<div class="k">ログイン</div><h1>メールアドレスを入力</h1><p>ご登録のアドレスに確認コードをお送りします。</p>') +
@@ -717,12 +739,12 @@ function loginView(step, email) {
   h += '<div class="err" id="err"></div></div></div>';
   $('root').innerHTML = h; opReady();
   var go = $('go'), err = $('err');
-  var fail = function (e) { go.disabled = false; err.textContent = String(e.message || e).replace(/^Error:\s*/, ''); };
+  var fail = function (e) { go.disabled = false; go.classList.remove('busy'); if ($('cd')) { $('cd').readOnly = false; go.textContent = 'ログイン'; } err.textContent = String(e.message || e).replace(/^Error:\s*/, ''); };
   if (step === 1) {
     $('em').onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
     go.onclick = function () {
       var em = $('em').value.trim().toLowerCase(); if (!em) return;
-      go.disabled = true; err.textContent = ''; go.textContent = '送信中…';
+      go.disabled = true; go.classList.add('busy'); err.textContent = ''; go.textContent = '送信中です…';
       run(FN.start, em).then(function () { ls(TOK + '_email', em); loginView(2, em); }).catch(function (e) { go.textContent = '確認コードを送る'; fail(e); });
     };
   } else {
@@ -730,7 +752,8 @@ function loginView(step, email) {
     $('cd').oninput = function () { if ($('cd').value.replace(/\D/g, '').length === 6) go.click(); };
     $('back').onclick = function () { loginView(1, email); };
     go.onclick = function () {
-      go.disabled = true; err.textContent = '';
+      if (go.disabled) return;
+      go.disabled = true; go.classList.add('busy'); $('cd').readOnly = true; err.textContent = ''; go.textContent = '確認中です…';
       run(FN.verify, email, $('cd').value.replace(/\D/g, '')).then(function (t) { var used = !!(D || B.k || B.admin); forget(); ls(TOK, t); if (used) location.replace(location.pathname + (B.admin ? '' : location.search) + location.hash); else load(); }).catch(fail);
     };
   }
