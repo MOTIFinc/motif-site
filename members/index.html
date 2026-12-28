@@ -651,7 +651,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='21c0f0b337',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='5cfd4c18da',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1440,7 +1440,7 @@ function ncThumb(id) {
 function prefetchMore() {
   if (!D || D.kind === 'client' || CL) return;
   if (D.cast && !CS) CS_Q.then(function () { return csRun('csList'); }).then(function (r) {
-    if (!CS) CS = r; var ids = [];
+    if (!CS) CS = r; csKeep('cs', r); var ids = [];
     r.people.forEach(function (p) { var f = csPics(p)[0]; if (f && !CS_IMG[f.s]) { CS_IMG[f.s] = csSs(f.s); if (!CS_IMG[f.s]) { delete CS_IMG[f.s]; ids.push(f.s); } } });
     csFetch(ids);   // 全員分を、4枚ずつ、いくつも同時に読む
   }).catch(function () {});
@@ -1783,8 +1783,9 @@ function castView(tab) {
   $('bk').onclick = function () { home(D); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { castView(b.dataset.tab); }; });
   var draw = function () { if (OPEN && OPEN.cast === tab && $('csb')) { (tab === 'jobs' ? csJobs : boss ? csPeople : csLite)(); if (tab === 'people') { if (mk) { csTalent(); csAgLink(); } csHow(); } } };
+  if (!CS) CS = csKeep('cs'); if (!TL) TL = csKeep('tl'); if (!AG) AG = csKeep('ag');   // 前に開いたときの一覧を、すぐ出す。新しい一覧は裏で読んで差し替える（2026-12-28 Akiさん：ラグをなくす）
   if (CS) draw();
-  CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; if (boss || D.cast === 'call') D.castWait = r.wait.length; if (!same) draw(); })
+  CS_Q.then(function () { return csRun('csList'); }).then(function (r) { var same = CS && JSON.stringify(CS) === JSON.stringify(r); CS = r; csKeep('cs', r); if (boss || D.cast === 'call') D.castWait = r.wait.length; if (!same) draw(); })
     .catch(function (e) { if (!CS && OPEN && OPEN.cast === tab && $('csb')) $('csb').innerHTML = '<div class="empty">' + esc(csErr(e)) + '</div>'; });
 }
 /* 新しいメンバーに「モデルはこう登録している」と見せる見本。入れても保存や送信はしない */
@@ -1800,11 +1801,25 @@ function csAgLink() {
   if (!$('csb') || $('agopen')) return;
   $('csb').insertAdjacentHTML('beforeend', '<button class="pill" id="agopen" style="display:block;width:100%;max-width:560px;margin:28px 0 0;text-align:left;padding:0 18px">モデル事務所リスト　›</button>');
   $('agopen').onclick = function () { csAgOpen(); };
+  csRun('apAgList').then(function (r) { var same = AG && JSON.stringify(AG) === JSON.stringify(r); AG = r; csKeep('ag', r); if (!same) Array.prototype.forEach.call(document.querySelectorAll('[data-agg]'), function (el) { el.outerHTML = csAgGo(CS && CS.people.filter(function (p) { return p.id === el.dataset.agg; })[0] || {}); }); }).catch(function () {});
+}
+/* 事務所に入っている登録モデル：カードの下に、事務所のページとInstagramへのリンク（2026-12-28 Akiさん） */
+function csAgGo(p) {
+  if (!p || p.j !== 1) return '';
+  var k = agKey(p.agn), a = k && (AG || []).filter(function (x) { return agKey(x.n) === k || agKey(agName(x.n)) === agKey(agName(p.agn)); })[0], ig = String(p.sns || '').match(/(?:instagram\.com\/|@)?([A-Za-z0-9._]{2,30})/), h = '';
+  if (a && /^https?:\/\//.test(a.url || '')) h += '<a class="tl-go" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">事務所のページ ↗</a>';
+  if (ig && p.sns !== 'なし') h += '<a class="tl-go" href="https://www.instagram.com/' + ig[1] + '/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>';
+  return '<span data-agg="' + esc(p.id) + '" style="display:contents">' + h + '</span>';
+}
+/* 一覧を、この端末に覚えておく。ログアウトすると消す */
+function csKeep(k, v) {
+  var key = 'mx_k_' + k + '_' + (B && B.k || '') + (B && B.as ? '_as_' + B.as : '');
+  try { if (v === undefined) { var x = localStorage.getItem(key); return x ? JSON.parse(x) : null; } localStorage.setItem(key, JSON.stringify(v)); } catch (e) { if (v === undefined) return null; }
 }
 function csAgOpen(edit) {
   var show = function () {
     sheet('<h3>モデル事務所リスト</h3>' + (AG.length ? AG.slice().sort(function (a, b) { return a.n.localeCompare(b.n, 'ja'); }).map(function (x) {
-      return '<div style="display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.2)"><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0;color:inherit"><b>' + esc(x.n) + ' ↗</b>' + (x.memo ? '<div style="color:var(--sub);font-size:12.5px">' + esc(x.memo) + '</div>' : '') + '</a><button class="act" data-age="' + esc(x.id) + '" style="flex:0 0 auto">直す</button></div>';
+      return '<div style="display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.2)"><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0;color:inherit"><b>' + esc(x.n) + ' ↗</b>' + (x.memo ? '<div style="color:var(--sub);font-size:12.5px">' + esc(x.memo) + '</div>' : '') + '</a>' + (/^https:\/\/(www\.)?instagram\.com\//.test(x.ig || '') ? '<a class="act" href="' + esc(x.ig) + '" target="_blank" rel="noopener noreferrer">Instagram ↗</a>' : '') + '<button class="act" data-age="' + esc(x.id) + '" style="flex:0 0 auto">直す</button></div>';
     }).join('') : '<p style="color:var(--sub)">まだ入っていません。</p>') + '<button class="pill" id="agadd" style="display:block;width:100%;margin-top:18px">事務所を足す</button><div id="msg" role="alert"></div>');
     Array.prototype.forEach.call(document.querySelectorAll('[data-age]'), function (b) { b.onclick = function () { form(AG.filter(function (x) { return x.id === b.dataset.age; })[0]); }; });
     $('agadd').onclick = function () { form(); };
@@ -1822,7 +1837,8 @@ function csAgOpen(edit) {
       csRun('apAgDel', x.id).then(function (r) { AG = r; show(); }).catch(function (e) { $('msg').textContent = csErr(e); });
     };
   };
-  csRun('apAgList').then(function (r) { AG = r; show(); }).catch(alertBox);
+  if (AG) show();
+  csRun('apAgList').then(function (r) { AG = r; csKeep('ag', r); show(); }).catch(function (e) { if (!AG) alertBox(e); });
 }
 /* 事務所に所属している人：一般の登録者の下に、枠と「事務所」の札で分けて並べる */
 var TL = null;
@@ -1830,7 +1846,7 @@ function csTalent() {
   if (!$('csb') || $('tlmark')) return;
   $('csb').insertAdjacentHTML('beforeend', '<span id="tlmark" hidden></span>');
   csTlDraw();
-  csRun('apTlList').then(function (r) { TL = r; csTlDraw(); csTlAuto(); }).catch(function (e) { if ($('tlmark')) $('tlmark').insertAdjacentHTML('afterend', '<p role="alert" style="color:var(--sub)">事務所の人を読み込めませんでした。' + esc(csErr(e)) + '</p>'); });
+  csRun('apTlList').then(function (r) { var same = TL && JSON.stringify(TL) === JSON.stringify(r); TL = r; csKeep('tl', r); if (!same) csTlDraw(); csTlAuto(); }).catch(function (e) { if ($('tlmark')) $('tlmark').insertAdjacentHTML('afterend', '<p role="alert" style="color:var(--sub)">事務所の人を読み込めませんでした。' + esc(csErr(e)) + '</p>'); });
 }
 function csTlDraw() { if ($('csg') && CS_DRAW) CS_DRAW(); else csTlMix(); }
 /* 事務所の人で写真がない人は、プロフィールページから写真を読み取って入れる（社内のキャスティングでだけ使う。2026-12-28 Akiさん）。
@@ -1975,7 +1991,7 @@ function csPeople() {
     L = L.map(function (p, i) { return [rank(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });   // 星、ふつう、×の順
     var can = CS.people.filter(csCan).length; $('cn').textContent = CS.people.length + '人' + (can < CS.people.length ? '（案件に呼べる人 ' + can + '人）' : '');   // 呼べない人：×をつけた人と、本登録がまだの人
     $('csg').innerHTML = L.length ? L.map(function (p) {
-      return '<div class="cs-w1' + (p.mute ? ' off' : '') + (p.j === 1 ? ' ag' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.j === 1 ? csAgBar(p.agn) : '') + (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button></div>';
+      return '<div class="cs-w1' + (p.mute ? ' off' : '') + (p.j === 1 ? ' ag' : '') + '">' + csMk(p) + '<button class="cs-c" data-p="' + esc(p.id) + '">' + csPh(p, false, (p.j === 1 ? csAgBar(p.agn) : '') + (p.pr || csAgain(p) ? '<i class="cs-b" style="font-style:normal">' + (p.pr ? '本登録を待っています' : 'また呼びたい') + '</i>' : '') + '<span class="cs-n">' + csTop(p) + '<b>' + esc(p.n) + '</b>' + esc([csWork(p), csArea(p), csHt(p)].filter(Boolean).join('・')) + '</span>') + (p.one ? '<span class="cs-o">' + esc(p.one) + '</span>' : '') + '</button>' + csAgGo(p) + '</div>';
     }).join('') : '<div class="empty" style="grid-column:1/-1;text-align:center">条件に合う人は、まだリストにいません。</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { el.onclick = function () { castPerson(csP(el.dataset.p)); }; });
     csMkBind(function () { if ($('csg')) draw(); }); csTlMix(); csImgs();
@@ -3853,6 +3869,7 @@ function adminView() {
     $('pml').innerHTML = L.length ? L.map(function (p, i) {
       return '<div class="it' + (p === cur ? ' sel' : '') + '" data-p="' + i + '"><span class="av" style="width:36px;height:36px">' + esc(initial(p.name || p.email)) + '</span><span class="tx"><b>' + esc(p.name || p.email) + '</b><small>' + esc(pmSees(p)) + '</small></span>' + (p.preview ? '<a class="pm-ey" href="' + esc(p.preview) + '" target="_blank" rel="noopener" title="この人の画面を見る" aria-label="' + esc(p.name || p.email) + 'さんの画面を見る">' + SV.eye + '</a>' : '') + goMark('in') + '</div>';
     }).join('') : '<div class="empty">' + (q ? '見つかりませんでした。' : 'まだいません。') + '</div>';
+    if (PM.tab === 'friend') { $('pml').insertAdjacentHTML('afterbegin', '<div class="it" id="pm-frl" role="button" tabindex="0"><span class="ic f">' + IC.eye2 + '</span><span class="tx"><b>TOMODACHIの画面を見る</b><small>友達に見えている画面です。押しても何も変わりません</small></span></div>'); $('pm-frl').onclick = function () { frHome(D, 1); }; }   // 友達の見え方を、代表がすぐ見られるように（2026-12-28 Akiさん）
     var r = PEOPLE;
     $('pmf').innerHTML = !r ? '' : '<button data-copy="' + esc(r.link) + '">' + SV.copy + '送るリンクを<span class="act">コピー</span></button>';
     copyBind();
@@ -3973,7 +3990,7 @@ function pvModel() {   // 代表がメンバーの画面を見ているとき、
   try { sessionStorage.setItem('mx_k', B.k || ''); sessionStorage.setItem('mx_m', (D && D.email) || ''); } catch (e) {}
   location.href = '/invite/?model'; return false;
 }
-function forget() { ls(TOK, ''); ls('motif_me', ''); ls('motif_dock', ''); try { sessionStorage.removeItem('mx_k'); } catch (e) {} B.k = ''; }
+function forget() { ls(TOK, ''); ls('motif_me', ''); ls('motif_dock', ''); try { sessionStorage.removeItem('mx_k'); Object.keys(localStorage).forEach(function (k) { if (/^mx_k_/.test(k)) localStorage.removeItem(k); }); } catch (e) {} B.k = ''; }
 function signOut() {
   try { Object.keys(localStorage).filter(function (k) { return /^(csph_|motif_cases_|mx_me$)/.test(k); }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}   // ログアウトしたら、端末に覚えた写真と一覧も消す
   var t = ls(TOK), end = 0, go = function () { if (end) return; end = 1; location.replace(location.pathname); };
