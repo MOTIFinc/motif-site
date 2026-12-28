@@ -45,7 +45,7 @@ def _text_only(chunk):
     parts = re.split(r'(<[^>]+>)', chunk)
     return ''.join(p if p.startswith('<') else mark(p) for p in parts)
 
-for name in ('index.html', 'contact.html'):
+for name in ('index.html', 'contact.html', 'privacy.html'):
     f = ROOT / name
     f.write_text(process(f.read_text(encoding='utf-8')), encoding='utf-8')
     print('wbr', name)
