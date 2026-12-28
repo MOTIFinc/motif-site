@@ -4,7 +4,8 @@
 import hashlib, json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {'/': 'index.html', '/contact.html': 'contact.html', '/privacy.html': 'privacy.html',
-         '/en/': 'en/index.html', '/en/contact.html': 'en/contact.html', '/en/privacy.html': 'en/privacy.html'}
+         '/en/': 'en/index.html', '/en/contact.html': 'en/contact.html', '/en/privacy.html': 'en/privacy.html',
+         '/members/': 'members/index.html', '/members/card/': 'members/card/index.html', '/invite/': 'invite/index.html'}
 MARK = '<script id="fresh">'
 JS = ("(function(){var v='%s',p=location.pathname.replace(/index\\.html$/,''),k='fresh:'+p;"
       "if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}"
