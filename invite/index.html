@@ -78,6 +78,49 @@ function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="s
       .then(function (r) { return r.json(); }, function () { throw new Error('通信できませんでした。電波を確認して、もう一度お試しください。'); })
       .then(function (j) { if (j.error) throw new Error(String(j.error).replace(/^(Error|Exception):\s*/, '')); return j.result; });
   }
+  /* ---- 英語で見る（モデル向けの画面だけ）。日本語の文を、サーバーで英語に訳して置きかえる。訳は端末に覚える 2026-12-28 ---- */
+  (function () {
+    var KEY = 'motif_lang', TRK = 'motif_tr_en', JP = /[\u3040-\u30ff\u4e00-\u9fff]/, INL = /^(WBR|BR|B|I|EM|STRONG|SMALL|SPAN|A|LABEL|U|SUP|SUB)$/;
+    var en = ls(KEY) === 'en', M = {}; try { M = JSON.parse(localStorage.getItem(TRK) || '{}'); } catch (e) {}
+    var sw = document.createElement('button'); sw.type = 'button'; sw.id = 'lgsw'; sw.textContent = en ? '日本語' : 'English';
+    sw.style.cssText = 'position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:998;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.92);color:#111;font:12px/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;padding:9px 12px;border-radius:0;cursor:pointer';
+    sw.onclick = function () { ls(KEY, en ? 'ja' : 'en'); location.reload(); };
+    document.body.appendChild(sw);
+    if (!en) return;
+    document.documentElement.lang = 'en';
+    var want = {}, tried = {}, timer = 0, busyTr = 0;
+    function txt(el) { var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').trim(); }
+    function leaf(el) { for (var i = 0; i < el.children.length; i++) { var k = el.children[i]; if (!INL.test(k.tagName) || k.children.length && !leaf(k)) return false; } return true; }
+    function skip(n) { return !n || n.closest && n.closest('input,textarea,select,[contenteditable],script,style,#lgsw,[data-no-tr]'); }
+    function put(el, s) { var v = M[s]; if (v == null) { want[s] = 1; return false; } if (el.nodeType === 3) el.nodeValue = el.nodeValue.replace(el.nodeValue.trim(), v); else { el.textContent = v; } return true; }
+    function scan(root) {
+      if (!root || root.nodeType !== 1 && root.nodeType !== 3) return;
+      if (root.nodeType === 3) { var p = root.parentNode; if (p && !skip(p) && JP.test(root.nodeValue)) { if (leaf(p) && JP.test(p.textContent)) put(p, txt(p)); else put(root, root.nodeValue.trim()); } return; }
+      if (skip(root)) return;
+      ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (a) { var v = root.getAttribute && root.getAttribute(a); if (v && JP.test(v)) { if (M[v] != null) root.setAttribute(a, M[v]); else want[v] = 1; } });
+      if (root.tagName === 'OPTION' || root.tagName === 'SELECT') { Array.prototype.forEach.call(root.tagName === 'SELECT' ? root.options : [root], function (o) { if (JP.test(o.text)) { if (M[o.text] != null) o.text = M[o.text]; else want[o.text] = 1; } }); return; }
+      if (JP.test(root.textContent) && root.children.length && leaf(root) && !/^(BODY|HTML|MAIN|SECTION|DIV|FORM|UL|OL)$/.test(root.tagName)) { put(root, txt(root)); return; }
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n, L = [];
+      while ((n = w.nextNode())) L.push(n);
+      L.forEach(function (x) {
+        if (x.nodeType === 1) { if (skip(x)) return; ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (a) { var v = x.getAttribute(a); if (v && JP.test(v)) { if (M[v] != null) x.setAttribute(a, M[v]); else want[v] = 1; } }); if (x.tagName === 'SELECT') scan(x); return; }
+        var p = x.parentNode; if (!p || skip(p) || !JP.test(x.nodeValue) || !p.isConnected) return;
+        if (leaf(p) && p !== root && !/^(BODY|DIV|SECTION|MAIN|FORM|UL|OL)$/.test(p.tagName)) { if (JP.test(p.textContent)) put(p, txt(p)); } else put(x, x.nodeValue.trim());
+      });
+    }
+    function fetchTr() {
+      var L = Object.keys(want).filter(function (s) { return M[s] == null && !tried[s]; }).slice(0, 60); want = {}; L.forEach(function (s) { tried[s] = 1; });
+      if (!L.length || busyTr) return; busyTr = 1;
+      fetch(API, { method: 'POST', body: JSON.stringify({ fn: 'apTr', args: [L] }) }).then(function (r) { return r.json(); }).then(function (j) {
+        var r = j && j.result || {}; Object.keys(r).forEach(function (k) { M[k] = r[k]; });
+        try { localStorage.setItem(TRK, JSON.stringify(M)); } catch (e) { try { localStorage.removeItem(TRK); } catch (er) {} }
+      }).catch(function () {}).then(function () { busyTr = 0; scan(document.body); if (Object.keys(want).some(function (s) { return !tried[s]; })) setTimeout(fetchTr, 50); });
+    }
+    function tick() { clearTimeout(timer); timer = setTimeout(function () { scan(document.body); if (Object.keys(want).some(function (s) { return !tried[s]; })) fetchTr(); }, 40); }
+    new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (!(t.id === 'lgsw' || t.closest && t.closest('#lgsw'))) { tick(); return; } } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    var A = window.alert; window.alert = function (m) { var s = String(m == null ? '' : m); return A.call(window, M[s] != null ? M[s] : s); };
+    tick();
+  })();
   var wait = $('wait'), ld = $('ld');
   function busy(t) { ld.innerHTML = ML(t || '読み込んでいます', 1); }
   function fade() { wait.hidden = true; if (ld.firstChild) ld.firstChild.classList.add('out'); setTimeout(function () { ld.textContent = ''; }, 600); }
