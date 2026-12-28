@@ -766,7 +766,7 @@ function dockItems(d, client) {
   (d.tools || []).forEach(function (t) { A.push(t.url ? '<a class="app" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + cIcon('card') + '<b>' + esc(t.name) + '</b></a>' : app('', cIcon('card'), t.name, 'mcard')); });
   if (!client && tmMay('case', d)) A.push(app('', '<span class="ic c" style="background:#af52de">' + IC.cases + '</span>', 'Case Book', 'cases'));
   if (d.cast) A.push(app('', '<span class="ic c" style="background:#0f8a7e;position:relative">' + IC.cast + csDot(d) + '</span>', 'Casting', 'cast'));
-  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="alertBox(&#39;本人がログインすると、ここから本人のページが開きます。&#39;);return false"' : '') + '><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
+  if (!client && d.model) A.push('<a class="app" id="mpage" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="return pvModel()" target="_self"' : '') + '><span class="ic c" style="background:#c2577a">' + IC.cast + '</span><b style="font-size:10.5px;letter-spacing:-.02em;overflow:visible;max-width:none">Model Account</b></a>');
   if (!client && pmBoss(d)) A.push(app('', '<span class="ic c" style="background:#34435e;position:relative">' + IC.share + dqDot(d) + '</span>', 'Members', 'ppl'));
   if (!client && tmAdd(d)) A.push('<div class="app plus" id="plusapp" role="button" aria-label="やりたいこと"><span class="ic c">' + SV.plus + '</span><b>Add</b></div>');
   return A;
@@ -883,7 +883,7 @@ function sideHtml(d, active) {
   var it = function (k, label, ic, extra) { return '<div class="sd-it' + (active === k ? ' on' : '') + '" data-nav="' + k + '" role="button" tabindex="0">' + ic + '<span>' + esc(label) + '</span>' + (extra || '') + '</div>'; };
   var h = '<aside class="sd"><img class="sd-lg" src="' + LOGO + '" alt="MOTIF" data-nav="home"><nav>' + it('home', 'Home', ico.home) + (tmMay('case', d) ? it('cases', 'Case Book', ico.cases) : '') + (d.cast ? it('cast', 'Casting', IC.cast, csDot(d)) : '');
   (d.tools || []).forEach(function (t) { h += t.url ? '<a class="sd-it" href="' + esc(t.url) + '" target="_top" onclick="goingTo(\'' + esc(t.name) + '\', \'#ff9500\')">' + ico.card + '<span>' + esc(t.name) + '</span></a>' : it('mcard', t.name, ico.card); });
-  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="alertBox(&#39;本人がログインすると、ここから本人のページが開きます。&#39;);return false"' : '') + '>' + IC.cast + '<span>Model Account</span></a>';
+  if (d.model) h += '<a class="sd-it" href="/invite/#my" target="_blank" rel="noopener" ' + (d.preview ? 'onclick="return pvModel()" target="_self"' : '') + '>' + IC.cast + '<span>Model Account</span></a>';
   if (pmBoss(d)) h += it('ppl', 'Members', IC.share, dqDot(d));
   if (d.driveUrl || d.slackUrl) h += '<div class="sd-h">Links</div>';
   if (d.driveUrl) h += '<a class="sd-it" href="' + esc(d.driveUrl) + '" target="_blank" rel="noopener">' + ico.drive + '<span>Drive</span>' + x + '</a>';
@@ -3476,7 +3476,7 @@ function adminView() {
     '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
     '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div><div class="pm-x" id="pmx"></div></div><div class="pm-d" id="pmd"></div></div></div>' + dockHtml(D, 'ppl')); document.body.classList.add('dock'); bindDock(); markDock('ppl');
   $('bk').onclick = function () { home(D); }; if ($('pm-dq')) $('pm-dq').onclick = dqView;
-  var extra = function () { $('pmx').innerHTML = pmExtra(); $('pm-slk').onclick = slackSetup; $('pm-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); } catch (e) {} }; }; extra();
+  var extra = function () { $('pmx').innerHTML = pmExtra(); $('pm-slk').onclick = slackSetup; $('pm-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); sessionStorage.removeItem('mx_m'); } catch (e) {} }; }; extra();
   $('pmi').onclick = function () { jobInvite('', PM.tab === 'staff' ? 'team' : PM.tab); };
   var err = {}, draw = function () {
     if (OPEN !== me || !$('pml')) return;
@@ -3596,6 +3596,10 @@ function paint(h) {
 
 /* 速く開く：前回の画面をすぐ出して、裏で最新に入れ替える（変わっていなければ何もしない） */
 /* 人が変わるとき：前の人の鍵、名刺、Casting の中身がメモリに残らないように、ページごと開き直す */
+function pvModel() {   // 代表がメンバーの画面を見ているとき、本人のページも見るだけで開く 2026-12-28
+  try { sessionStorage.setItem('mx_k', B.k || ''); sessionStorage.setItem('mx_m', (D && D.email) || ''); } catch (e) {}
+  location.href = '/invite/?model'; return false;
+}
 function forget() { ls(TOK, ''); ls('motif_me', ''); ls('motif_dock', ''); try { sessionStorage.removeItem('mx_k'); } catch (e) {} B.k = ''; }
 function signOut() {
   try { Object.keys(localStorage).filter(function (k) { return /^(csph_|motif_cases_)/.test(k); }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}   // ログアウトしたら、端末に覚えた写真と一覧も消す
