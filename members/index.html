@@ -177,7 +177,7 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .lgw .lg .hero .k{color:#8e8e93;letter-spacing:.2em;font-weight:700;font-size:11px}
 .lgw .lg .hero h1{color:#111113;font-weight:700;font-size:20px;letter-spacing:0;line-height:1.35}
 .lgw .lg input{margin-top:0;color:#111113;border-bottom-color:#e0e0e2;caret-color:#111113}
-.lgw .lg p + input,.lgw .lg h1 ~ input{margin-top:28px}
+.lgw .lg p + input,.lgw .lg h1 ~ input{margin-top:20px}.lgw .lg .go{margin-top:20px}.lgw .lg .back{margin-top:14px}
 .lgw .lg input:focus{border-color:#111113}
 .lgw .lg input::placeholder{color:#b0b0b5;letter-spacing:.04em}
 .lgw .lg input.code::placeholder{letter-spacing:.04em;font-size:16px}
@@ -193,7 +193,7 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .lgw .lg .err{text-align:center}
 .lgw{align-items:flex-start}
 .lgw .lg{padding-top:calc(50vh - 9px);padding-top:calc(50dvh - 9px)}
-.lgw .lgm{height:18px;margin-bottom:56px}
+.lgw .lgm{height:18px;margin-bottom:28px}
 .lgw .hero{animation:lg-in .3s cubic-bezier(.3,.8,.3,1) .05s both}
 @keyframes lg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .lgw.out{transition:opacity .2s;opacity:.0}
@@ -651,7 +651,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='3d7f1c32a2',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='7d570da372',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -2013,7 +2013,7 @@ function castPerson(p, from) {
     (p.pr ? '<div class="cs-w" style="margin:0 0 12px">招待のメールを送りました。本人が本登録を終えると、案件の候補に入れられます。</div><button class="pill" id="csre" style="margin:0 0 10px;width:100%">招待のメールをもう一度送る</button>' : p.mute ? '<div class="cs-w" style="margin:0 0 12px">×をつけた人です。案件の候補には入れられません。</div>' : '<button class="primary" id="csj" style="margin:0 0 8px">' + SV.plus + '案件の候補に入れる</button>') +
     '<div class="acts"><button class="pill" id="cse">' + (p.self && !p.pr ? 'カルテを直す' : '編集する') + '</button><button class="pill" id="csr">記録を足す</button></div>' +
     sec('連絡先', dl((p.j === 1   // 事務所の人は、事務所の連絡先だけ。本人の電話とメールは出さない（2026-12-28 Akiさん）
-      ? row('事務所', p.agn || '未記入') + (p.agp ? row('担当', p.agp) : '') + row('電話', p.agt && '<a href="tel:' + esc(String(p.agt).replace(/[^\d+]/g, '')) + '">' + esc(p.agt) + '</a>', 1) + row('メール', p.agm && '<a href="mailto:' + esc(p.agm) + '">' + esc(p.agm) + '</a>', 1)
+      ? row('事務所', agName(p.agn) || '未記入') + (p.agp ? row('担当', p.agp) : '') + row('電話', p.agt && '<a href="tel:' + esc(String(p.agt).replace(/[^\d+]/g, '')) + '">' + esc(p.agt) + '</a>', 1) + row('メール', p.agm && '<a href="mailto:' + esc(p.agm) + '">' + esc(p.agm) + '</a>', 1)
       : row('電話', p.tel && '<a href="tel:' + esc(tel) + '">' + esc(p.tel) + '</a>', 1) + row('メール', p.mail && '<a href="mailto:' + esc(p.mail) + '">' + esc(p.mail) + '</a>', 1)) + '<div><dt>見せる同意</dt><dd>' + (p.ok ? 'クライアントに見せてよい' : '<em>まだもらっていません</em>') + '</dd></div>'), (p.j === 1 ? '事務所に入っている人です。連絡は事務所にします' : '電話とメールが見えるのは、Akiさんとカンナさんだけです')) +
     sec('この人のこと', about) + sec('お願いするとき', cond) + csMood(p).replace('class="blk"', 'class="mp-s"').replace('（本人には見えません）', '<small>本人には見えません</small>') + sec('起用の記録', log) + (csShots(p) ? sec('案件で撮った全身の写真', csShots(p), 'ほかの案件のクライアントには見せません') : '') + sec('社内のこと', memo) + csInv(p).replace('class="blk"', 'class="mp-s"') +
     (p.appr && p.mail ? '<section class="mp-s"><h3>ログイン</h3><p class="mp-n" style="margin:0 0 8px">ログイン中の端末をすべて止めます。次に開くと、確認コードが必要になります。</p><button class="act" id="cskk" style="color:#e5484d">ログインを止める</button></section>' : '') +
@@ -2516,7 +2516,23 @@ function csInvBind(p, done) {
 /* 事務所に入っている人に付ける小さな表記。変えるときは、この1か所だけ */
 var CS_TOP = 'プレミアム';
 function csTop(p) { return ''; }
-function csAgBar(n) { return '<span class="cs-agb">事務所' + (n ? '｜' + esc(n) : '') + '</span>'; }   // 事務所の人は全員、写真の上に黒い帯（2026-12-28 Akiさん）
+function csAgBar(n) { return '<span class="cs-agb">事務所' + (n ? '｜' + esc(agName(n)) : '') + '</span>'; }
+/* 同じ事務所は、表記を一つにそろえる。事務所のサイトに書いてある名前（サーバーが読む agc）を使い、読めないときは一番多い書き方にする（2026-12-28 Akiさん） */
+function agKey(n) { return String(n || '').normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]/g, ''); }
+var AGN_ = { src: null, ppl: null, m: {} };
+function agName(n) {
+  if (!n) return n;
+  var tl = (typeof TL !== 'undefined' && TL) || [], pp = (typeof PEOPLE !== 'undefined' && PEOPLE) || [];
+  if (AGN_.src !== tl || AGN_.ppl !== pp) {
+    var m = {}, cnt = {};
+    var add = function (v) { var k = agKey(v); if (!k) return; (cnt[k] = cnt[k] || {})[v] = (cnt[k][v] || 0) + 1; };
+    tl.forEach(function (x) { add(x.ag); }); (Array.isArray(pp) ? pp : []).forEach(function (p) { if (p && p.j === 1) add(p.agn); });
+    Object.keys(cnt).forEach(function (k) { var best = '', bn = -1; Object.keys(cnt[k]).forEach(function (v) { if (cnt[k][v] > bn) { bn = cnt[k][v]; best = v; } }); m[k] = best; });
+    tl.forEach(function (x) { if (x.agc) { m[agKey(x.ag)] = x.agc; m[agKey(x.agc)] = x.agc; } });
+    AGN_ = { src: tl, ppl: pp, m: m };
+  }
+  return AGN_.m[agKey(n)] || n;
+}   // 事務所の人は全員、写真の上に黒い帯（2026-12-28 Akiさん）
 /* 年齢。誕生月が過ぎたか、まだかで1つに決まる。誕生月の間と、月を聞いていない人だけ「26-27歳」のように幅で出す */
 function csAge(p) {
   if (!p.b) return ''; var t = new Date(), y = t.getFullYear() - p.b, m = t.getMonth() + 1;
