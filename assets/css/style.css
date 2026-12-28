@@ -185,7 +185,15 @@ img, video { display: block; width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; width: 115px; height: 39px; margin-top: 32px;
   background: #000; color: #fff; font-size: 12px; letter-spacing: .08em; }
 
-.site-footer { display: flex; justify-content: flex-end; padding-bottom: 40px; }
+.site-footer { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 40px; }
+.site-footer .policy-link { color: var(--gray); }   /* フッターの左に小さく。右はロゴ */
+.form-policy { margin-bottom: 16px; }
+.form-policy a { text-decoration: underline; text-underline-offset: 3px; }
+.policy .col-right .r-sub { margin-top: 40px; }
+.policy .col-right .r-sub:first-child { margin-top: 0; }
+.policy .col-right .r-body { margin-top: 10px; }
+.policy .col-right a { text-decoration: underline; text-underline-offset: 3px; }
+.policy-date { margin-top: 56px; }
 .site-footer .logo { font-size: 20px; }
 
 /* ---------- contact page ---------- */
