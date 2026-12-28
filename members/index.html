@@ -606,14 +606,14 @@ body.dark .cs-ps .wt{background:rgba(255,159,10,.16)}body.dark .cs-ps .ok{backgr
 .fr .fr-h{font-size:24px;font-weight:700;margin:8px 0 6px}.fr-s{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 12px}
 .fr .sec h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:12px;margin-left:8px}
 .fr-n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 8px}.fr-n div{background:var(--soft);border-radius:12px;padding:14px 14px 12px}.fr-n b{display:block;font-size:26px;font-weight:700;line-height:1.2}.fr-n small{color:var(--sub);font-size:12px}
-.fr-w{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fr-c{padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.fr-w{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fr-w .empty{grid-column:1/-1}.fr-c{padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
 .fr-c canvas,.fr-big canvas{display:block;width:100%;height:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 .fr-big{width:150px;aspect-ratio:3/4;margin:4px auto 16px;border-radius:10px;overflow:hidden;background:var(--soft)}.fr-kv dd i{display:block;height:10px;width:60%;border-radius:5px;background:var(--soft);margin-top:6px}
 .qr{width:min(76vw,300px);margin:8px auto 10px;background:#fff;padding:10px;border-radius:12px}.qr svg{display:block;width:100%;height:auto}.qr-w{text-align:center;font-size:14px;margin:0 0 8px}.qr-w b{font-size:22px;letter-spacing:.12em;margin-left:6px}
 table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.rf th:first-child,.rf td:first-child{text-align:left}.rf th{font-weight:600;color:var(--sub);font-size:12px}.rf td small{display:block;color:var(--sub);font-size:11px}
 .tl-go{display:block;margin:8px 2px 0;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
-<script id="fresh">(function(){var v='57690e129c',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='b829b65cf1',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1145,7 +1145,9 @@ function pvFix(d) {
 }
 /* ---------- MOTIF友達：メンバーとは別枠。できるのは、モデルの招待（合言葉・QR）と、登録モデルの顔写真の見本だけ（2026-12-28 Akiさん）。
    見せてよいかはサーバー（team.gs の ptFriendWall、apply.gs の apInvUser_）が決める。顔写真の一覧は小さい写真だけで、名前やプロフィールは届かない ---------- */
+var FRLOOK = 0;
 function frHome(d, look) {
+  FRLOOK = look ? 1 : 0;
   if (!look) { D = d; OPEN = null; NAV = ''; }
   paint('<div class="wrap fr"><div class="top"><img src="' + LOGO + '" alt="MOTIF"' + (look ? ' id="frbk" role="button" style="cursor:pointer"' : '') + '></div>' +
     (look ? '<div class="pv">MOTIF友達の画面（見本）。<a href="#" id="frbk2" style="color:inherit;text-decoration:underline">戻る</a></div>' : '') +
@@ -1153,8 +1155,8 @@ function frHome(d, look) {
     '<div class="fr-n" id="frn2"><div><b id="frn-a">–</b><small>紹介した人数</small></div><div><b id="frn-d">–</b><small>本登録まで済んだ人数</small></div></div>' + '<div class="sec"><h2>モデルを紹介する</h2><div id="iv">' + ML('読み込み中') + '</div></div>' +
     '<div class="sec"><h2>MOTIFに登録しているモデル<em>見本</em></h2><p class="fr-s" style="margin-top:-4px">紹介した方が登録すると、ここに並びます。</p><div class="fr-w" id="frw">' + ML('読み込み中') + '</div></div>' +
     (look ? '' : '<div class="sec"><button class="act" id="frout">ログアウト</button></div>') + '</div>');
-  if ($('frbk')) $('frbk').onclick = function () { home(D); };
-  if ($('frbk2')) $('frbk2').onclick = function (e) { e.preventDefault(); home(D); };
+  if ($('frbk')) $('frbk').onclick = function () { FRLOOK = 0; home(D); };
+  if ($('frbk2')) $('frbk2').onclick = function (e) { e.preventDefault(); FRLOOK = 0; home(D); };
   if ($('frout')) $('frout').onclick = function () { signOut(); };
   castInvite(1); frWall();
   run('ptFriendStats', tok(), B.as, B.k).then(function (r) { if ($('frn-a')) { $('frn-a').textContent = r.all + '人'; $('frn-d').textContent = r.done + '人'; } }).catch(function () { if ($('frn2')) $('frn2').remove(); });
@@ -2219,7 +2221,7 @@ function castInvite(here) {   // here：「人を招待」の中に出すとき
     var me = R.list.filter(function (x) { return x.key === R.mine; })[0], rest = R.list.filter(function (x) { return x !== me && (!x.no || x.w); });
     $('iv').innerHTML = '<div class="cs-bx">' + (me.off ? '<p>招待は、いま止められています。</p>' : me.w ? '<p>いまの合言葉</p><div class="cs-cd">' + esc(me.w) + '</div><p>' + csTime(me.exp) + 'まで使えます。同じ合言葉で、何人でも応募できます。</p><button class="primary" id="ivc">' + SV.link + 'リンクと合言葉をコピー</button><button class="pill" id="ivq" style="display:block;width:100%;margin-top:10px">QRコードを見せる</button><button class="act" id="ivn" style="margin-top:10px">新しい合言葉に変える（前のものは使えなくなります）</button>' :
       '<p>6文字の合言葉ができます。登録ページのリンクといっしょに渡してください。作ってから24時間使えます。</p><button class="primary" id="ivn">合言葉を作る</button>') + '<p style="color:var(--sub);font-size:12px;margin:10px 0 0">※事務所に所属している方には、事務所の連絡先も登録するようお伝えください。</p><div class="msg" id="ivm"></div></div>' +
-      (D.cast === 'all' ? '<span class="cs-l">ほかの人の合言葉（登録した人は、Castingのその人の画面で「知り合いの紹介」を選ぶと出ます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
+      (D.cast === 'all' && !FRLOOK ? '<span class="cs-l">ほかの人の合言葉（登録した人は、Castingのその人の画面で「知り合いの紹介」を選ぶと出ます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
     if ($('ivn')) $('ivn').onclick = function () { $('ivn').disabled = true; $('ivn').textContent = '作っています…'; csRun('csWordNew').then(put).catch(err); };
     if ($('ivq')) $('ivq').onclick = function () { qrShow(me.w, me.exp); };
     if ($('ivc')) $('ivc').onclick = function () { csCopy('MOTIFのメンバー登録のご案内です。\nhttps://motif-tokyo.com/invite/\n\n合言葉：' + me.w + '\n' + csTime(me.exp) + 'までにご登録ください。\n\n※事務所に所属している方は、事務所の連絡先もご登録ください。', $('ivc')); };
