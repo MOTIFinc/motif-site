@@ -603,9 +603,17 @@ body.dark .cs-ps .wt{background:rgba(255,159,10,.16)}body.dark .cs-ps .ok{backgr
 /* ボタンは黒にそろえる（公開サイトと同じ。暗い表示では白） 2026-12-28 Akiさん */
 .fab,.primary,.sd-add,.sheet .seg button.on,.cs-st .now .pill:first-child{background:var(--ink)!important;color:var(--bg)!important}
 .app.plus .ic{background:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}.app.plus .ic svg{stroke:var(--bg)!important;color:var(--bg)!important}
+.fr .fr-h{font-size:24px;font-weight:700;margin:8px 0 6px}.fr-s{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 12px}
+.fr .sec h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:12px;margin-left:8px}
+.fr-n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 8px}.fr-n div{background:var(--soft);border-radius:12px;padding:14px 14px 12px}.fr-n b{display:block;font-size:26px;font-weight:700;line-height:1.2}.fr-n small{color:var(--sub);font-size:12px}
+.fr-w{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fr-c{padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.fr-c canvas,.fr-big canvas{display:block;width:100%;height:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.fr-big{width:150px;aspect-ratio:3/4;margin:4px auto 16px;border-radius:10px;overflow:hidden;background:var(--soft)}.fr-kv dd i{display:block;height:10px;width:60%;border-radius:5px;background:var(--soft);margin-top:6px}
+.qr{width:min(76vw,300px);margin:8px auto 10px;background:#fff;padding:10px;border-radius:12px}.qr svg{display:block;width:100%;height:auto}.qr-w{text-align:center;font-size:14px;margin:0 0 8px}.qr-w b{font-size:22px;letter-spacing:.12em;margin-left:6px}
+table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.rf th:first-child,.rf td:first-child{text-align:left}.rf th{font-weight:600;color:var(--sub);font-size:12px}.rf td small{display:block;color:var(--sub);font-size:11px}
 .tl-go{display:block;margin:8px 2px 0;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
-<script id="fresh">(function(){var v='0c17bdcb61',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='57690e129c',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1135,7 +1143,82 @@ function pvFix(d) {
   if (!d || location.pathname.indexOf('/members/preview/') !== 0) return;
   (d.tools || []).forEach(function (t) { if (t.url) t.url = String(t.url).replace(/\/members\/card\//, '/members/preview/card/'); });
 }
+/* ---------- MOTIF友達：メンバーとは別枠。できるのは、モデルの招待（合言葉・QR）と、登録モデルの顔写真の見本だけ（2026-12-28 Akiさん）。
+   見せてよいかはサーバー（team.gs の ptFriendWall、apply.gs の apInvUser_）が決める。顔写真の一覧は小さい写真だけで、名前やプロフィールは届かない ---------- */
+function frHome(d, look) {
+  if (!look) { D = d; OPEN = null; NAV = ''; }
+  paint('<div class="wrap fr"><div class="top"><img src="' + LOGO + '" alt="MOTIF"' + (look ? ' id="frbk" role="button" style="cursor:pointer"' : '') + '></div>' +
+    (look ? '<div class="pv">MOTIF友達の画面（見本）。<a href="#" id="frbk2" style="color:inherit;text-decoration:underline">戻る</a></div>' : '') +
+    '<h1 class="fr-h">MOTIF友達</h1><p class="fr-s">' + (look ? 'MOTIF友達' : esc(d.name || d.email)) + 'さんのページです。モデルさんをMOTIFに紹介できます。</p>' +
+    '<div class="fr-n" id="frn2"><div><b id="frn-a">–</b><small>紹介した人数</small></div><div><b id="frn-d">–</b><small>本登録まで済んだ人数</small></div></div>' + '<div class="sec"><h2>モデルを紹介する</h2><div id="iv">' + ML('読み込み中') + '</div></div>' +
+    '<div class="sec"><h2>MOTIFに登録しているモデル<em>見本</em></h2><p class="fr-s" style="margin-top:-4px">紹介した方が登録すると、ここに並びます。</p><div class="fr-w" id="frw">' + ML('読み込み中') + '</div></div>' +
+    (look ? '' : '<div class="sec"><button class="act" id="frout">ログアウト</button></div>') + '</div>');
+  if ($('frbk')) $('frbk').onclick = function () { home(D); };
+  if ($('frbk2')) $('frbk2').onclick = function (e) { e.preventDefault(); home(D); };
+  if ($('frout')) $('frout').onclick = function () { signOut(); };
+  castInvite(1); frWall();
+  run('ptFriendStats', tok(), B.as, B.k).then(function (r) { if ($('frn-a')) { $('frn-a').textContent = r.all + '人'; $('frn-d').textContent = r.done + '人'; } }).catch(function () { if ($('frn2')) $('frn2').remove(); });
+}
+/* 写真は、小さくしてから絵として描く（画像として保存しにくくする。完全には防げない） */
+function frWall() {
+  run('ptFriendWall', tok(), B.as, B.k).then(function (L) {
+    var w = $('frw'); if (!w) return;
+    if (!L || !L.length) { w.innerHTML = '<div class="empty">まだいません。</div>'; return; }
+    w.innerHTML = '';
+    L.forEach(function (u, i) {
+      var b = document.createElement('button'); b.className = 'fr-c'; b.setAttribute('aria-label', '見本の画面を開く'); var cv = document.createElement('canvas'); b.appendChild(cv); w.appendChild(b);
+      var im = new Image(); im.onload = function () {
+        var W = 150, H = Math.round(W * 4 / 3), s = Math.max(W / im.width, H / im.height), x = cv.getContext('2d'); cv.width = W; cv.height = H;
+        x.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s);
+      }; im.src = u;
+      b.onclick = function () { frSample(cv); };
+    });
+  }).catch(function (e) { if ($('frw')) $('frw').innerHTML = '<div class="empty">' + esc(String(e && e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
+}
+/* 押したときの見本：本人のことは何も出さない。こういう画面がある、と分かる枠だけ */
+function frSample(cv) {
+  var s = sheet('<h3>見本の画面</h3><p class="fr-s">登録すると、このようなページができます。中身は、MOTIFのメンバーだけが見られます。</p><div class="fr-big"><canvas id="frbig"></canvas></div><dl class="cs-kv fr-kv">' + ['名前', '身長', '拠点', '好きな案件', 'できること', 'ひとこと'].map(function (t) { return '<dt>' + t + '</dt><dd><i></i></dd>'; }).join('') + '</dl>');
+  s.classList.add('tall');
+  var b = $('frbig'); if (b && cv) { b.width = cv.width; b.height = cv.height; b.getContext('2d').drawImage(cv, 0, 0); }
+}
+/* QRコード：登録ページのリンクに合言葉を付ける。読み取ると、合言葉が入った登録ページが開く */
+var QRLIB = null;
+function qrLib() {
+  if (window.qrcode) return Promise.resolve(window.qrcode);
+  return QRLIB || (QRLIB = new Promise(function (ok, ng) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = function () { ok(window.qrcode); }; s.onerror = function () { QRLIB = null; ng(new Error('QRコードを作れませんでした。電波のよいところで、もう一度押してください。')); }; document.head.appendChild(s); }));
+}
+function qrShow(w, exp) {
+  var url = 'https://motif-tokyo.com/invite/?w=' + encodeURIComponent(w);
+  var s = sheet('<h3>QRコード</h3><div class="qr" id="qrb">' + ML('作っています') + '</div><p class="qr-w">合言葉 <b>' + esc(w) + '</b></p><p class="fr-s" style="text-align:center">カメラで読み取ると、合言葉が入った登録ページが開きます。' + (exp ? csTime(exp) + 'まで使えます。' : '') + '</p>');
+  s.classList.add('tall');
+  qrLib().then(function (Q) { var q = Q(0, 'M'); q.addData(url); q.make(); if ($('qrb')) $('qrb').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); }).catch(function (e) { if ($('qrb')) $('qrb').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+}
+/* ---------- 代表：MOTIF友達の付け外しと、紹介した人数 ---------- */
+function frAdmin() {
+  var s = sheet('<h3>MOTIF友達</h3><p class="fr-s">メンバーとは別枠です。できるのは、モデルの招待（合言葉とQRコード）と、登録モデルの顔写真の見本を見ることだけです。</p><div id="fra">' + ML('読み込み中') + '</div>' +
+    '<span class="cs-l">新しく加える</span><input class="in" id="frn" placeholder="名前" maxlength="40"><input class="in" id="fre" type="email" inputmode="email" autocapitalize="none" placeholder="メールアドレス" maxlength="200" style="margin-top:8px"><button class="primary" id="frgo">加えて、招待のメールを送る</button><button class="act" id="frlook" style="display:block;margin:14px auto 0">友達の画面を見る</button><div class="msg" id="frm" role="alert"></div>');
+  s.classList.add('tall');
+  var L = [], msg = function (t) { $('frm').textContent = t || ''; }, draw = function () {
+    $('fra').innerHTML = L.length ? '<div class="list">' + L.map(function (x, i) { return '<div class="it" style="cursor:default"><span class="av" style="width:36px;height:36px">' + esc(initial(x.name || x.email)) + '</span><span class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.email) + (x.off ? '・止めています' : x.j ? '' : '・まだログインしていません') + '</small></span><button class="act" data-fo="' + i + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') + '</div>' : '<div class="empty">まだいません。</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fo]'), function (b) { b.onclick = function () { var x = L[+b.dataset.fo]; b.disabled = true; tmRun('ptFriendOff', x.email, x.off ? 0 : 1).then(function (r) { L = r; draw(); }).catch(function (e) { b.disabled = false; msg(tmErr(e)); }); }; });
+  };
+  tmRun('ptFriends').then(function (r) { L = r; draw(); }).catch(function (e) { $('fra').innerHTML = ''; msg(tmErr(e)); });
+  $('frgo').onclick = function () {
+    var b = this; b.disabled = true; msg('');
+    tmRun('ptFriendAdd', { name: $('frn').value, email: $('fre').value }).then(function (r) { L = r.list; draw(); b.disabled = false; $('frn').value = $('fre').value = ''; msg(r.sent ? '加えて、招待のメールを送りました。' : '加えました。メールは送れませんでした。'); }).catch(function (e) { b.disabled = false; msg(tmErr(e)); });
+  };
+  $('frlook').onclick = function () { closeSheet(); frHome(D, 1); };
+}
+function refStats() {
+  var s = sheet('<h3>紹介した人数</h3><p class="fr-s">紹介した人ごとに、登録が済んだモデルの数です。合言葉で記録しています。</p><div id="rfs">' + ML('読み込み中') + '</div>');
+  s.classList.add('tall');
+  tmRun('ptRefStats').then(function (L) {
+    if (!$('rfs')) return;
+    $('rfs').innerHTML = L.length ? '<table class="rf"><thead><tr><th>紹介した人</th><th>本登録<br><small>無所属</small></th><th>登録<br><small>事務所</small></th><th>途中</th></tr></thead><tbody>' + L.map(function (r) { return '<tr><td>' + esc(r.name) + (r.friend ? '<small>MOTIF友達</small>' : '') + '</td><td>' + r.free + '</td><td>' + r.agency + '</td><td>' + (r.pre + r.wait) + '</td></tr>'; }).join('') + '</tbody></table><p class="fr-s" style="margin-top:12px">途中：仮登録の承認待ちと、承認したあとの本登録待ちを合わせた数です。</p>' : '<div class="empty">まだいません。</div>';
+  }).catch(function (e) { if ($('rfs')) $('rfs').innerHTML = '<div class="empty">' + esc(tmErr(e)) + '</div>'; });
+}
 function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinView(d);
+  if (d.friend && !d.preview) return frHome(d);
   D = d; OPEN = null;
   var client = CL || d.kind === 'client';
   var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
@@ -2134,10 +2217,11 @@ function castInvite(here) {   // here：「人を招待」の中に出すとき
   var put = function (x) { R.list = R.list.map(function (y) { return y.key === x.key ? x : y; }); if ($('iv')) draw(); };
   var draw = function () {
     var me = R.list.filter(function (x) { return x.key === R.mine; })[0], rest = R.list.filter(function (x) { return x !== me && (!x.no || x.w); });
-    $('iv').innerHTML = '<div class="cs-bx">' + (me.off ? '<p>招待は、いま止められています。</p>' : me.w ? '<p>いまの合言葉</p><div class="cs-cd">' + esc(me.w) + '</div><p>' + csTime(me.exp) + 'まで使えます。同じ合言葉で、何人でも応募できます。</p><button class="primary" id="ivc">' + SV.link + 'リンクと合言葉をコピー</button><button class="act" id="ivn" style="margin-top:10px">新しい合言葉に変える（前のものは使えなくなります）</button>' :
+    $('iv').innerHTML = '<div class="cs-bx">' + (me.off ? '<p>招待は、いま止められています。</p>' : me.w ? '<p>いまの合言葉</p><div class="cs-cd">' + esc(me.w) + '</div><p>' + csTime(me.exp) + 'まで使えます。同じ合言葉で、何人でも応募できます。</p><button class="primary" id="ivc">' + SV.link + 'リンクと合言葉をコピー</button><button class="pill" id="ivq" style="display:block;width:100%;margin-top:10px">QRコードを見せる</button><button class="act" id="ivn" style="margin-top:10px">新しい合言葉に変える（前のものは使えなくなります）</button>' :
       '<p>6文字の合言葉ができます。登録ページのリンクといっしょに渡してください。作ってから24時間使えます。</p><button class="primary" id="ivn">合言葉を作る</button>') + '<p style="color:var(--sub);font-size:12px;margin:10px 0 0">※事務所に所属している方には、事務所の連絡先も登録するようお伝えください。</p><div class="msg" id="ivm"></div></div>' +
       (D.cast === 'all' ? '<span class="cs-l">ほかの人の合言葉（登録した人は、Castingのその人の画面で「知り合いの紹介」を選ぶと出ます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
     if ($('ivn')) $('ivn').onclick = function () { $('ivn').disabled = true; $('ivn').textContent = '作っています…'; csRun('csWordNew').then(put).catch(err); };
+    if ($('ivq')) $('ivq').onclick = function () { qrShow(me.w, me.exp); };
     if ($('ivc')) $('ivc').onclick = function () { csCopy('MOTIFのメンバー登録のご案内です。\nhttps://motif-tokyo.com/invite/\n\n合言葉：' + me.w + '\n' + csTime(me.exp) + 'までにご登録ください。\n\n※事務所に所属している方は、事務所の連絡先もご登録ください。', $('ivc')); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) { b.onclick = function () { var x = rest.filter(function (y) { return y.key === b.dataset.st; })[0]; b.disabled = true; b.textContent = '変えています…'; csRun('csWordStop', x.key, x.off ? 0 : 1).then(put).catch(err); }; });
   };
@@ -3460,7 +3544,7 @@ function pmExtra() {
   var mv = V.filter(function (v) { return /^(社員|チーム)の画面/.test(v[0]); });   // 社員とチームは分けない。実在の社員の画面があれば、それを出す
   if (mv.length) V = [['メンバーの画面', (mv.filter(function (v) { return /^社員/.test(v[0]); })[0] || mv[0])[1]]].concat(V.filter(function (v) { return mv.indexOf(v) < 0; }));
   var L = D.adminLinks || {}, ext = ' target="_blank" rel="noopener"';
-  return '<div class="sec"><h2>画面の見本</h2><div class="list">' + V.map(function (v) { return it('a', 'href="' + esc(v[1]) + '"' + ext, SV.eye, v[0], '', 'ext'); }).join('') + it('a', 'id="pm-model" href="/invite/?model"', SV.eye, 'モデルの画面', '登録の前から、お声がけまで', 'in') + '</div></div>' +
+  return '<div class="sec"><h2>MOTIF友達と紹介</h2><div class="list">' + it('div', 'id="pm-fr" role="button" tabindex="0"', SV.person, 'MOTIF友達', '招待とQRコードだけ使える人', 'in') + it('div', 'id="pm-rf" role="button" tabindex="0"', SV.info, '紹介した人数', '紹介した人ごとの、本登録が済んだモデルの数', 'in') + '</div></div>' + '<div class="sec"><h2>画面の見本</h2><div class="list">' + V.map(function (v) { return it('a', 'href="' + esc(v[1]) + '"' + ext, SV.eye, v[0], '', 'ext'); }).join('') + it('a', 'id="pm-model" href="/invite/?model"', SV.eye, 'モデルの画面', '登録の前から、お声がけまで', 'in') + '</div></div>' +
     '<div class="sec"><h2>設定</h2><div class="list">' + it('div', 'id="pm-slk" role="button" tabindex="0"', IC.chat, 'Slackの連携', D.slackOn ? 'つながっています' : 'まだつながっていません', 'in') +
     (L.share ? it('a', 'href="' + esc(L.share) + '"' + ext, IC.share, '共有管理', '案件と共有の細かい設定', 'ext') : '') + (L.system ? it('a', 'href="' + esc(L.system) + '"' + ext, IC.gear, 'システムのドライブ', 'プログラム、名簿、リンクの控え', 'ext') : '') + '</div></div>';
 }
@@ -3483,7 +3567,7 @@ function adminView() {
     '<div class="cs-seg pm-t">' + kinds.map(function (k) { return '<button data-kd="' + k + '">' + KIND[k] + '<em></em></button>'; }).join('') + '</div>' +
     '<div class="pm"><div><label class="srch">' + SV.find + '<input id="pmq" type="search" placeholder="名前で探す" autocomplete="off" value="' + esc(PM.q) + '"></label><div class="list" id="pml"></div><div class="pm-f" id="pmf"></div><div class="pm-x" id="pmx"></div></div><div class="pm-d" id="pmd"></div></div></div>' + dockHtml(D, 'ppl')); document.body.classList.add('dock'); bindDock(); markDock('ppl');
   $('bk').onclick = function () { home(D); }; if ($('pm-dq')) $('pm-dq').onclick = dqView;
-  var extra = function () { $('pmx').innerHTML = pmExtra(); $('pm-slk').onclick = slackSetup; $('pm-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); sessionStorage.removeItem('mx_m'); } catch (e) {} }; }; extra();
+  var extra = function () { $('pmx').innerHTML = pmExtra(); if ($('pm-fr')) $('pm-fr').onclick = frAdmin; if ($('pm-rf')) $('pm-rf').onclick = refStats; $('pm-slk').onclick = slackSetup; $('pm-model').onclick = function () { try { sessionStorage.setItem('mx_k', B.k || ''); sessionStorage.removeItem('mx_m'); } catch (e) {} }; }; extra();
   $('pmi').onclick = function () { jobInvite('', PM.tab === 'staff' ? 'team' : PM.tab); };
   var err = {}, draw = function () {
     if (OPEN !== me || !$('pml')) return;
