@@ -71,9 +71,9 @@ img, video { display: block; width: 100%; }
 .hero-text { padding-top: 66px; }
 /* 写真の上のキャッチコピー（PCとスマホ）。Akiさんの指示でルールのサイズを超えて大きく、太字(700)で写真の真ん中に 2026-12-28
    スマホは2行 */
-.hero-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(40px, 5.2vw, 100px); line-height: 1.2; letter-spacing: .04em; font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.3); pointer-events: none; }
+.hero-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(28px, 3.4vw, 64px); line-height: 1.2; letter-spacing: .04em; font-weight: 700; color: #fff; white-space: nowrap; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.3); pointer-events: none; }
 .hero-copy br { display: none; }
-@media (max-width: 760px) { .hero-copy { font-size: 11vw; line-height: 1.1; } .hero-copy br { display: inline; } }
+@media (max-width: 760px) { .hero-copy { font-size: 8vw; line-height: 1.1; } .hero-copy br { display: inline; } }
 /* キャッチコピーは写真のど真ん中。ポスターのロゴ(ssstein)が文字の少し上に来るよう、写真の切り取り位置で調整する 2026-12-28 Akiさん
    PC：写真を横幅いっぱいにして、写真の高さ56.5%の位置を枠の真ん中に。スマホ：写真を枠の135%の高さにして、左右37.5%・上下58.5%の位置を真ん中に */
 .hero-img { overflow: hidden; }
@@ -87,7 +87,7 @@ img, video { display: block; width: 100%; }
 
 /* ---------- 2列(左に見出し・写真、右に本文) ---------- */
 .two-col { display: grid; grid-template-columns: var(--right) 1fr; }
-.story { padding-top: clamp(100px, 17vw, 220px); }
+.story { padding-top: clamp(80px, 11vw, 150px); }   /* 余白を詰めた（2026-12-28 Akiさん） */
 .portrait { width: 69%; max-width: 300px; aspect-ratio: 221 / 272; }
 .story .name { margin-top: 10px; }
 .block + .block { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -95,9 +95,9 @@ img, video { display: block; width: 100%; }
 .block h2 { margin-bottom: 32px; }
 .body { max-width: 44em; }
 
-.list-section { padding-top: clamp(140px, 27vw, 320px); }
+.list-section { padding-top: clamp(100px, 15vw, 200px); }
 .list-section .col-left .r-h { margin-top: 10px; }
-.list-section .col-right { padding-top: 62px; }
+.list-section .col-right { padding-top: 48px; }
 .item { padding-bottom: 56px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
 .item .r-sub { margin: 6px 0 10px; }
 .item .r-body { max-width: 657px; }
@@ -158,7 +158,7 @@ img, video { display: block; width: 100%; }
 .logo-item img { height: var(--h, 32px); width: auto; max-width: 90%; object-fit: contain; }  /* 黒い部分の見た目の大きさで揃えた高さ(--h) */
 
 /* ---------- cases ---------- */
-.cases { padding-top: clamp(140px, 22vw, 260px); }
+.cases { padding-top: clamp(110px, 15vw, 200px); }
 .cases > .wrap .r-h { margin-top: 10px; }
 .case { margin-top: 40px; }
 .case-main { aspect-ratio: 1104 / 622; margin-top: 30px; }
@@ -172,9 +172,9 @@ img, video { display: block; width: 100%; }
 .case-pair.right { grid-template-columns: 200fr 398fr 487fr; }   /* 動画・写真・写真(Wixと同じ並び) */
 .case-pair.left { grid-template-columns: 213fr 258fr 575fr; }    /* 写真・写真・動画 */
 .case-pair > .ph { aspect-ratio: auto !important; height: clamp(220px, 30vw, 420px); }
-.case + .case { margin-top: clamp(120px, 20vw, 240px); }
+.case + .case { margin-top: clamp(96px, 14vw, 180px); }
 /* 写真の帯:背景に写真を敷くだけ。スクロールすると写真がゆっくり動く(PC) */
-.photo-band { height: clamp(260px, 38vw, 520px); margin-top: clamp(140px, 19vw, 240px);
+.photo-band { height: clamp(260px, 38vw, 520px); margin-top: clamp(110px, 14vw, 180px);
   background-size: cover; background-position: center; background-attachment: fixed; }
 /* スマホ・タブレットは background-attachment: fixed が効かないので、
    帯の中に「画面に固定した写真」を置き、帯の形で切り抜いて同じ見え方にする */
@@ -188,14 +188,14 @@ img, video { display: block; width: 100%; }
 }
 
 /* ---------- more works ---------- */
-.more { padding-top: clamp(140px, 19vw, 240px); }
+.more { padding-top: clamp(110px, 14vw, 180px); }
 .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 3vw, 40px); margin-top: 40px; }
 .more-item .ph { aspect-ratio: 247 / 329; }
 .more-item { display: block; cursor: default; }   /* 押せない写真：指のマークにしない、乗せても動かない */
 .more-item span { display: block; text-align: center; margin-top: 9px; color: var(--ink); }
 
 /* ---------- contact ---------- */
-.contact { padding-top: clamp(140px, 19vw, 240px); padding-bottom: 120px; }
+.contact { padding-top: clamp(110px, 14vw, 180px); padding-bottom: 120px; }
 .contact .r-display { margin-top: 24px; }
 .contact .r-lead { margin-top: 18px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; width: 115px; height: 39px; margin-top: 32px;
@@ -313,10 +313,10 @@ img, video { display: block; width: 100%; }
   .two-col, .case-text { grid-template-columns: 1fr; }
 
   /* セクションの間 */
-  .story { padding-top: 112px; }
-  .list-section, .cases, .more, .contact { padding-top: 136px; }
+  .story { padding-top: 88px; }
+  .list-section, .cases, .more, .contact { padding-top: 104px; }
   .clients { padding-top: 88px; }
-  .story .col-left { margin-bottom: 64px; }
+  .story .col-left { margin-bottom: 52px; }
   .list-section .col-right { padding-top: 44px; }
   .item { padding-bottom: 44px; margin-bottom: 36px; }
   .block + .block { margin-top: 56px; padding-top: 20px; }
@@ -486,3 +486,7 @@ video::-webkit-media-controls { display: none !important; }
 
 /* PC:写真の帯のすぐ後の見出しまでの余白を詰める(帯そのものが区切りになるので、通常の320pxは空きすぎ) */
 @media (min-width: 761px) { .photo-band + .list-section { padding-top: clamp(96px, 11vw, 160px); } }
+
+/* WHY MOTIF（立つ場所が、違う。）は、STORY のプロフィールに寄せる（2026-12-28 Akiさん） */
+.story + .list-section { padding-top: clamp(72px, 9vw, 120px); }
+@media (max-width: 760px) { .story + .list-section { padding-top: 80px; } }
