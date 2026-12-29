@@ -385,7 +385,7 @@ body.dock .home[style*="--n:6"],body.dock .home[style*="--n:7"]{gap:2px}
 .ml-c svg{position:absolute;inset:-20%;width:140%;height:140%;animation:mlr 9s linear infinite}
 .ml-c circle{fill:currentColor;fill-opacity:.13;filter:blur(7px);animation:mlm 2.4s cubic-bezier(.45,0,.2,1) infinite alternate}
 .ml-c img{position:relative;height:17px!important;width:auto!important;margin:0!important;display:block;animation:mlf 3.6s linear .15s infinite}
-@keyframes mlr{to{transform:rotate(360deg)}}@keyframes mlm{to{transform:translate(var(--x),var(--y))}}@keyframes mll{from{opacity:.3}to{opacity:1}}@keyframes mlf{0%,100%{opacity:1}3%{opacity:.25}5%{opacity:1}8%{opacity:.4}10%{opacity:1}52%{opacity:1}54%{opacity:.5}56%{opacity:1}}@keyframes mlfd{0%,100%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}3%{opacity:.25;filter:invert(1)}5%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}8%{opacity:.4;filter:invert(1)}10%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}52%{opacity:1;filter:invert(1) drop-shadow(0 0 6px rgba(255,255,255,.35))}54%{opacity:.5;filter:invert(1)}56%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}}.ml.f .ml-c img,body.dark .ml:not(.f) .ml-c img{animation-name:mlfd}@media (prefers-reduced-motion:reduce){.ml-c img{animation:none!important}}
+@keyframes mlr{to{transform:rotate(360deg)}}@keyframes mlm{to{transform:translate(var(--x),var(--y))}}@keyframes mll{from{opacity:.3}to{opacity:1}}@keyframes mlf{0%,100%{opacity:1}3%{opacity:.25}5%{opacity:1}8%{opacity:.4}10%{opacity:1}52%{opacity:1}54%{opacity:.5}56%{opacity:1}}@keyframes mlfd{0%,100%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}3%{opacity:.25;filter:invert(1)}5%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}8%{opacity:.4;filter:invert(1)}10%{opacity:1;filter:invert(1) drop-shadow(0 0 10px rgba(255,255,255,.5))}52%{opacity:1;filter:invert(1) drop-shadow(0 0 6px rgba(255,255,255,.35))}54%{opacity:.5;filter:invert(1)}56%{opacity:1;filter:invert(1) drop-shadow(0 0 8px rgba(255,255,255,.45))}}.ml.f .ml-c img,body.dark .ml:not(.f) .ml-c img,body.frd .ml:not(.f) .ml-c img{animation-name:mlfd}@media (prefers-reduced-motion:reduce){.ml-c img{animation:none!important}}
 body.dark .ml:not(.f){color:#b9b9bd}body.dark .ml:not(.f) .ml-c img{filter:invert(1)}
 .ml.f{position:fixed;inset:0;z-index:200;background:#000;color:#d6d6d6;min-height:0;transition:opacity .6s}.ml.f .ml-c{width:auto;height:40px}.ml.f .ml-c img{height:25px!important;filter:invert(1)}
 .ml.out{opacity:0;pointer-events:none}
@@ -652,7 +652,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='17664c3b06',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='2cd46baaa7',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1225,7 +1225,7 @@ function mlg(h) { return h.replace(/MOTIF TOMODACHI/g, '<img class="mlg" src="' 
 /* MOTIF TOMODACHI：黒地に白。見せるのは名前・QRコード・リンクだけ。人数や写真は右上のメニューの中（2026-12-28 Akiさん） */
 function frHome(d, look) {
   FRLOOK = look || 0; FRW = null;   // 1：代表が MOTIF TOMODACHI の見え方を見る　2：メンバーが Casting の「QR / リンク」から使う
-  if (!look) { D = d; OPEN = null; NAV = ''; }
+  if (!look) { D = d; OPEN = null; NAV = ''; document.title = 'MOTIF TOMODACHI'; }   // TOMODACHIの人のタブ名（2026-12-29 Akiさん）
   var nv0 = NAV; if (look === 1) NAV = '';   // 代表が見え方を見るときは、左のメニューを出さず画面全体を友達の画面にする（2026-12-28 Akiさん）
   paint(mlg('<div class="frx">' +
     (look === 1 ? '<div class="frx-pv">MOTIF TOMODACHIの見え方です。<a href="#" id="frbk2">戻る</a></div>' : look === 2 ? '<div class="frx-pv"><a href="#" id="frbk2">戻る</a></div>' : '') +
@@ -1236,7 +1236,7 @@ function frHome(d, look) {
   document.body.classList.add('frd'); document.documentElement.style.background = '#0b0b0c';
   if (!document.getElementById('lgf')) { var lf = document.createElement('link'); lf.id = 'lgf'; lf.rel = 'stylesheet'; lf.href = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap'; document.head.appendChild(lf); }   // 公開サイトと同じ書体（英字はInter、日本語はNoto Sans JP）
   if (look !== 2) frOpen();
-  if ($('frbk2')) $('frbk2').onclick = function (e) { e.preventDefault(); var m = FRLOOK === 2; FRLOOK = 0; clearInterval(FRT); if (m) castView(); else home(D); };
+  if ($('frbk2')) $('frbk2').onclick = function (e) { e.preventDefault(); if (FRLOOK === 1 && D && D.friend && D.preview) { if (D.home) location.href = D.home; else history.back(); return; } var m = FRLOOK === 2; FRLOOK = 0; clearInterval(FRT); if (m) castView(); else home(D); };
   $('frmn').onclick = frMenu;
   frWord();
 }
@@ -1406,6 +1406,7 @@ function refStats() {
 }
 function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinView(d);
   if (d.friend && !d.preview) return frHome(d);
+  if (d.friend) { D = d; return frHome(d, 1); }   // 代表がTOMODACHIの人の画面を見るときも、QRの画面だけ（2026-12-29 Akiさん）
   D = d; OPEN = null;
   var client = CL || d.kind === 'client';
   var h = d.preview ? '<div class="pv" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(d.name || d.email) + (client ? ' 様' : ' さん') + 'の画面（見るだけ）</span>' + (d.home ? '<a href="' + esc(d.home) + '" style="color:inherit;text-decoration:underline;white-space:nowrap">自分の画面に戻る</a>' : '') + '</div>' : '';
@@ -1692,7 +1693,7 @@ function jobProject() {
 var CS_FAV = ['カフェ・食べもの', 'ホテル・旅', '音楽・イベント', 'スポーツ・体を動かす', '暮らし・日用品', '美容・健康', 'アート・展示', '地元のお店・街'];
 var CS_OKS = ['顔が写る', 'SNSに載る', 'Web広告に載る', '店頭やポスターに載る', '名前が出る'];
 /* ローディング。待つ画面はすべてこれを使う（ここと .ml を直せば全部変わる） */
-function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="status"><div class="ml-c"><img src="' + LOGO + '" alt="MOTIF"></div>' + (t || '') + '</div>'; }
+function ML(t, full) { return '<div class="ml' + (full ? ' f' : '') + '" role="status" aria-label="' + String(t || '読み込み中').replace(/"/g, '') + '"><div class="ml-c"><img src="' + LOGO + '" alt="MOTIF"></div></div>'; }   // 文字は出さず、ロゴの点滅だけ。白地でも黒地でも同じ（2026-12-29 Akiさん）
 function csDot(d) { return d.castWait ? '<i class="cs-dot" aria-label="仮登録が' + d.castWait + '件">' + d.castWait + '</i>' : ''; }
 function csHt(p) { return p.ht ? p.ht + 'cm' : ''; }
 function csIg(p) {   // プロフィールを開けるようにする。URLにする前の「@名前」の記録も同じ
@@ -1904,7 +1905,8 @@ function csTlMix() {
   var all = CS.people.length + (TL.length); $('cn').textContent = all ? all + '人' + (TL.length ? '（事務所 ' + TL.length + '人）' : '') : '';
   if (!T.length) return;
   var empty = g.querySelector('.empty'); if (empty) empty.remove();
-  T.slice().sort(function (a, b) { return when(b.id) - when(a.id); }).forEach(function (x) {
+  var bad = function (x) { return !x.img || csTlFix(x).length ? 1 : 0; };   // 写真がない・直すところがある人は一番下（2026-12-29 Akiさん）
+  T.slice().sort(function (a, b) { return bad(a) - bad(b) || when(b.id) - when(a.id); }).forEach(function (x) {
     var w = document.createElement('div'); w.className = 'cs-w1'; w.setAttribute('data-tlw', '1');
     var fx = csTlFix(x);
     w.innerHTML = '<button class="cs-c" data-tl="' + esc(x.id) + '" style="position:relative;width:100%"><span class="cs-p">' + (fx.length ? '<i class="tl-pin" title="' + esc(fx.join(' ')) + '">!</i>' : '') + (x.img ? '<img alt="" src="' + esc(x.img) + '">' : '') + '<span>' + esc(x.n.slice(0, 1)) + '</span><span class="cs-n"><b>' + esc(x.n) + '</b>' + (x.ht ? esc(x.ht) + 'cm' : '') + '</span>' + csAgBar(x.ag) + '</span></button>';
@@ -1914,6 +1916,7 @@ function csTlMix() {
     })[0];
     var next = Array.prototype.filter.call(g.querySelectorAll('[data-tlw]'), function (c) { return when(c.firstChild.dataset.tl) < when(x.id); })[0];
     if (next && before) before = (next.compareDocumentPosition(before) & 4) ? next : before; else if (next) before = next;
+    if (bad(x)) before = null;
     if (x.url && /^https?:\/\//.test(x.url)) w.insertAdjacentHTML('beforeend', '<a class="tl-go" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">プロフィールページ ↗</a>');
     if (/^https:\/\/(www\.)?instagram\.com\//.test(x.ig || '')) w.insertAdjacentHTML('beforeend', '<a class="tl-go" href="' + esc(x.ig) + '" target="_blank" rel="noopener noreferrer">Instagram ↗</a>');   // 事務所のページを通らずに開ける（2026-12-28 Akiさん）   // キャスティングする側がすぐ開けるように（2026-12-28 Akiさん）
     g.insertBefore(w, before || null);
@@ -2013,7 +2016,7 @@ function csPeople() {
     var L = CS.people.filter(function (p) {
       return (!F.star || p.st) && (F.sx < 0 || p.sx === F.sx) && (F.cn < 0 || (p.cn || []).indexOf(F.cn) >= 0) && (F.mo < 0 || (p.mo || []).indexOf(F.mo) >= 0) && (F.v < 0 || (p.v || []).indexOf(F.v) >= 0) && (F.k < 0 || p.k === F.k) && (!F.a || csArea(p) === F.a) && (!F.free || (p.g || []).some(function (g) { return g > 0 && g < 4; })) && (!F.again || csAgain(p)) && (!F.quick || p.l === 0 || p.l === 1) &&
         (!q || [p.n, p.w, p.a, p.one, p.day, p.memo, p.from, csFav(p), csWords(p)].join(' ').toLowerCase().indexOf(q) >= 0);
-    }), rank = function (p) { return p.mute ? 2 : p.st ? 0 : 1; };
+    }), rank = function (p) { return !csPics(p).length ? 3 : p.mute ? 2 : p.st ? 0 : 1; };   // 写真が出ない人は一番下（2026-12-29 Akiさん）
     L = L.map(function (p, i) { return [rank(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });   // 星、ふつう、×の順
     var can = CS.people.filter(csCan).length; $('cn').textContent = CS.people.length + '人' + (can < CS.people.length ? '（案件に呼べる人 ' + can + '人）' : '');   // 呼べない人：×をつけた人と、本登録がまだの人
     $('csg').innerHTML = L.length ? L.map(function (p) {
