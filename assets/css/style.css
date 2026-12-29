@@ -497,3 +497,7 @@ video::-webkit-media-controls { display: none !important; }
 
 /* 開くときの丸3つはやめた（2026-12-28 Akiさん） */
 .opening-lens { display: none !important; }
+
+/* 見出しの英字は、幅の狭いグロテスク（Archivo の幅75%）。日本語は Noto Sans JP のまま（2026-12-29 Akiさん「見出しにもつかって」） */
+.r-display, .r-h, .r-sub { font-family: "Archivo", "Inter Tight", "Noto Sans JP", sans-serif; font-stretch: 75%; font-weight: 500; }
+.r-display:lang(en), .r-h:lang(en), .r-sub:lang(en) { letter-spacing: 0; }
