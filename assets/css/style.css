@@ -4,7 +4,7 @@
   --gray: #757575;
   --line: #e2e2e2;
   --ph: #ececec;
-  --font: "Inter", "Noto Sans JP", sans-serif;
+  --font: "Inter Tight", "Noto Sans JP", sans-serif;
   --max: 1320px;                       /* 大きいモニターでの最大幅 */
   --gutter: clamp(20px, 4.5vw, 72px);   /* 左右の余白 */
   --right: 32.6%;                      /* 右の列の開始位置(Wix実測 319/980) */
