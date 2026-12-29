@@ -652,7 +652,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='2e5bc6bcd8',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='332b5486b8',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1298,7 +1298,7 @@ function frDraw() {
   var l = $('frl'), s = $('frls'); l.disabled = !FRL; s.textContent = 'LINK';
   l.onclick = function () {
     var x = FRL; if (!x) return;
-    var u = 'https://motif-tokyo.com/invite/?w=' + encodeURIComponent(x.w), t = 'MOTIFのモデル登録のご案内です。\n下のリンクから、' + csTime(x.exp) + 'までにご登録ください。\n※事務所に所属している方は、事務所の連絡先もご登録ください。';
+    var u = 'https://motif-tokyo.com/invite/?w=' + encodeURIComponent(x.w), t = 'MOTIFのモデル登録のご案内です。事務所への所属ではありません。\n下のリンクから、' + csTime(x.exp) + 'までにご登録ください。\n※事務所に所属中の方は、事務所の連絡先もご登録ください。';   // 事務所に入ると誤解されないように（2026-12-29 Akiさん）
     var next = function () {};   // リンクは何人でも使える。2日のあいだは同じリンクを送る
     if (navigator.share) navigator.share({ text: t, url: u }).then(next).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(t + '\n' + u).then(function () { next(); s.textContent = 'COPIED'; setTimeout(function () { if ($('frls')) s.textContent = 'LINK'; }, 1800); });
@@ -2521,7 +2521,7 @@ function castInvite(here) {   // here：「人を招待」の中に出すとき
       (D.cast === 'all' && !FRLOOK ? '<span class="cs-l">ほかの人の合言葉（登録した人は、Castingのその人の画面で「知り合いの紹介」を選ぶと出ます）</span><div class="cs-bx">' + (rest.length ? rest.map(function (x) { return '<div class="cs-ln"><span><b>' + esc(x.name) + '</b><small>' + (x.off ? '止めています' : x.w ? esc(x.w) + '・' + csTime(x.exp) + 'まで' : '使える合言葉はありません') + '・今月' + x.used + (x.max ? '/' + x.max : '') + '人</small></span><button class="act" data-st="' + esc(x.key) + '">' + (x.off ? '戻す' : '止める') + '</button></div>'; }).join('') : 'まだいません。') + '</div>' : '');
     if ($('ivn')) $('ivn').onclick = function () { $('ivn').disabled = true; $('ivn').textContent = '作っています…'; csRun('csWordNew').then(put).catch(err); };
     if ($('ivq')) $('ivq').onclick = function () { qrShow(me.w, me.exp); };
-    if ($('ivc')) $('ivc').onclick = function () { csCopy('MOTIFのメンバー登録のご案内です。\nhttps://motif-tokyo.com/invite/\n\n合言葉：' + me.w + '\n' + csTime(me.exp) + 'までにご登録ください。\n\n※事務所に所属している方は、事務所の連絡先もご登録ください。', $('ivc')); };
+    if ($('ivc')) $('ivc').onclick = function () { csCopy('MOTIFのメンバー登録のご案内です。\nhttps://motif-tokyo.com/invite/\n\n合言葉：' + me.w + '\n' + csTime(me.exp) + 'までにご登録ください。\n\n事務所への所属ではありません。\n※事務所に所属中の方は、事務所の連絡先もご登録ください。', $('ivc')); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) { b.onclick = function () { var x = rest.filter(function (y) { return y.key === b.dataset.st; })[0]; b.disabled = true; b.textContent = '変えています…'; csRun('csWordStop', x.key, x.off ? 0 : 1).then(put).catch(err); }; });
   };
   csRun('csWords').then(function (r) { R = r; if ($('iv')) draw(); }).catch(err);
