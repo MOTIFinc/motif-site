@@ -676,7 +676,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='7022b660d4',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='c057212852',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -2830,11 +2830,15 @@ function cardsView() {
   var draw = function () {
     var L0 = NC.cards || [], n = { all: L0.length, mine: L0.filter(ntMine).length, motif: 0, private: 0, pending: 0, dupes: ncDupes().length };
     L0.forEach(function (c) { n[ncStatus(c)]++; });
+    /* 「自分が会った人」の横に、「〇〇が会った人」を会った人ごとに自動で足す（名刺を入れた人が増えれば増える。2026-12-30 Akiさん） */
+    var W = {}; L0.forEach(function (c) { var w = String(c['会った人'] || '').trim(); if (!w || ntMine(c)) return; W[w] = (W[w] || 0) + 1; });
+    var WT = Object.keys(W).sort(function (a, b) { return W[b] - W[a]; }).map(function (w) { n['who:' + w] = W[w]; return ['who:' + w, w + 'が会った人']; });
+    var tabs2 = tabs.slice(0, 2).concat(WT, tabs.slice(2));
     // 選ぶ意味のある切り替えだけを出す（全部が社用なら「MOTIF（社用）」は「すべて」と同じなので出さない）
-    var T = tabs.filter(function (t) { var k = t[0]; return k === 'all' || n[k] && (k === 'dupes' || k === 'mine' && n.mine < n.all || k !== 'mine' && NC.owner && n[k] < n.all); });
+    var T = tabs2.filter(function (t) { var k = t[0]; return k === 'all' || n[k] && (k === 'dupes' || k.indexOf('who:') === 0 || k === 'mine' && n.mine < n.all || k !== 'mine' && NC.owner && n[k] < n.all); });
     if (!T.some(function (t) { return t[0] === NC.tab; })) NC.tab = 'all';
     $('ntab').parentNode.hidden = T.length < 2; $('ntab').innerHTML = T.map(function (t) {
-      return '<button class="chip' + (NC.tab === t[0] ? ' on' : '') + '" data-nt="' + t[0] + '">' + esc(t[1]) + ' ' + n[t[0]] + '</button>'; }).join('');
+      return '<button class="chip' + (NC.tab === t[0] ? ' on' : '') + '" data-nt="' + esc(t[0]) + '">' + esc(t[1]) + ' ' + n[t[0]] + '</button>'; }).join('');
     var each = function (q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); };
     each('[data-nt]', function (b) { b.onclick = function () { NC.tab = b.dataset.nt; draw(); }; });
     $('cn').textContent = L0.length ? L0.length + ' cards' : '';
@@ -3002,7 +3006,7 @@ function ntList(skip) {
   if (NC.ai) { var by = {}; (NC.cards || []).forEach(function (c) { by[String(c.id)] = c; }); return NC.ai.map(function (id) { return by[id]; }).filter(Boolean); }   // AI検索の結果は、合う順のまま
   var q = ntNorm(NC.q).split(/\s+/).filter(Boolean), s = ntSit();
   return (NC.cards || []).filter(function (c) {
-    if (NC.tab === 'mine' ? !ntMine(c) : NC.tab !== 'all' && ncStatus(c) !== NC.tab) return false;
+    if (NC.tab.indexOf('who:') === 0 ? String(c['会った人'] || '').trim() !== NC.tab.slice(4) || ntMine(c) : NC.tab === 'mine' ? !ntMine(c) : NC.tab !== 'all' && ncStatus(c) !== NC.tab) return false;
     var t = ntOf(c); return q.every(function (w) { return t.q.indexOf(w) >= 0; }) && ntPass(c, skip) && (!s || !(s.w && t.cat === 'fashion') && s.f(t) > 0);
   });
 }
