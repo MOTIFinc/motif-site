@@ -663,7 +663,12 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
   o.innerHTML = '<div class="hm-in-c"><div class="hm-in-sq" style="width:' + w + 'px;height:' + h + 'px"><span>THE PAST<br>KNOWS<br>EVERYTHING.</span></div></div>';
   try { if (localStorage.getItem('motif_dark') === '1') o.firstChild.style.background = '#0b0b0c'; } catch (e) {}
   document.body.appendChild(o); window.__hmT0 = Date.now();
-  setTimeout(function () { if (o.parentNode && !o.dataset.run) o.remove(); }, 12000); })();</script>
+  var t0 = Date.now(), iv = setInterval(function () {   // ホーム（絵）でない画面が出たら、すぐ消す
+    if (!o.parentNode || o.dataset.run) return clearInterval(iv);
+    var r = document.getElementById('root'), home = r && r.querySelector('#arts'), wait = r && r.querySelector('.loading');
+    if (home) return;
+    if (!wait || Date.now() - t0 > 12000) { clearInterval(iv); o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function () { o.remove(); }, 260); }
+  }, 80); })();</script>
 <script>
 /* 左にスライド → 赤いゴミ箱 → 「削除しますか？」 */
 var SWIPE_W = 76, SW_OPEN = null;
