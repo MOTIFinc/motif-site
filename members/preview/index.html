@@ -195,6 +195,18 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .lgw .lg input{padding:8px 0}
 .lgw .lg .go{height:42px}
 @media (min-width:761px){.lgw .lg input{font-size:15px}}
+/* 入口は、ロゴ・欄・ボタンのまとまりを画面のまん中に。スマホはアドレスバーが出ている高さで中心をとる。スマホはまとまりをもう一段小さく（2026-12-30 Akiさん） */
+.lgw .lg{padding-top:calc(50vh - 77px)}
+@supports (height:1svh){.lgw .lg{padding-top:calc(50svh - 77px)}}
+@media (max-width:760px){
+  .lgw .lg{max-width:260px;padding-top:calc(50vh - 60px)}
+  @supports (height:1svh){.lgw .lg{padding-top:calc(50svh - 60px)}}
+  .lgw .lgm{gap:10px;margin-bottom:22px}
+  .lgw .lgm img{height:15px}
+  .lgw .lgm span{font-size:9.2px}
+  .lgw .lg input{padding:4px 0;line-height:24px;transform:scale(.875);transform-origin:50% 50%;width:114.3%;margin-left:-7.15%}
+  .lgw .lg .go{height:36px;margin-top:14px;font-size:10px}
+}
 @media (prefers-reduced-motion:reduce){.lgw .lgm img{animation:none}}
 .lgw .lg{flex:0 1 380px;margin:0;padding:40px 22px;text-align:center}
 .lgw .lgm{justify-content:center;margin-bottom:48px}
