@@ -9,18 +9,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'members' / 'news.json'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 GN = 'https://news.google.com/rss/search?hl=ja&gl=JP&ceid=JP:ja&q='
+BN = 'https://www.bing.com/news/search?format=rss&mkt=ja-JP&setlang=ja&q='
+q = urllib.parse.quote
 # 名前, 出どころの候補（上から試す）, ホーム（候補がだめなときにフィードを探す）, 1日に出す上限
+# 記事の写真が取れないサイト（ロボットよけなど）は、Bing ニュースの同じサイトの記事で補う（2026-12-30）
 SRC = [
-    ('MarkeZine', ['https://markezine.jp/rss/new/20/index.xml'], 'https://markezine.jp/', 2),
+    ('MarkeZine', ['https://markezine.jp/rss/new/20/index.xml', BN + q('site:markezine.jp')], 'https://markezine.jp/', 2),
     ('DIGIDAY［日本版］', ['https://digiday.jp/feed/'], 'https://digiday.jp/', 2),
     ('Retail Technology Innovation Hub', ['https://retailtechinnovationhub.com/home?format=rss'], 'https://retailtechinnovationhub.com/', 1),
     ('RTB SQUARE', ['https://rtbsquare.work/feed/'], 'https://rtbsquare.work/', 1),
-    ('激しくウォルマートなアメリカ小売業ブログ', ['https://www.dfnt.net/t/atom.xml', 'https://www.dfnt.net/t/index.xml'], 'https://www.dfnt.net/t/', 1),
-    ('フリークアウト', ['https://www.fout.co.jp/feed/', 'https://www.fout.co.jp/news/feed/'], 'https://www.fout.co.jp/', 1),
-    ('生成AI マーケティング', [GN + urllib.parse.quote('"生成AI" マーケティング')], None, 2),
-    ('インバウンド 消費', [GN + urllib.parse.quote('インバウンド 消費')], None, 1),
-    ('地方創生', [GN + urllib.parse.quote('地方創生')], None, 1),
-    ('人材育成 研修', [GN + urllib.parse.quote('人材育成 研修')], None, 1),
+    ('激しくウォルマートなアメリカ小売業ブログ', ['https://www.dfnt.net/t/atom.xml', 'https://www.dfnt.net/t/index.xml', BN + q('激しくウォルマート')], 'https://www.dfnt.net/t/', 1),
+    ('フリークアウト', ['https://www.fout.co.jp/feed/', 'https://www.fout.co.jp/news/feed/', BN + q('フリークアウト 広告')], 'https://www.fout.co.jp/', 1),
+    ('生成AI マーケティング', [BN + q('生成AI マーケティング'), GN + q('"生成AI" マーケティング')], None, 2),
+    ('インバウンド 消費', [BN + q('インバウンド 消費'), GN + q('インバウンド 消費')], None, 1),
+    ('地方創生', [BN + q('地方創生'), GN + q('地方創生')], None, 1),
+    ('人材育成 研修', [BN + q('人材育成 研修'), GN + q('人材育成 研修')], None, 1),
 ]
 DAYS = 3   # これより古い記事は出さない
 
@@ -29,7 +32,7 @@ def get(url, data=None, ref=None, n=1500000):
     h = {'User-Agent': UA, 'Accept-Language': 'ja,en;q=0.8'}
     if ref: h['Referer'] = ref
     if data is not None: h['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8'
-    r = urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=15)
+    r = urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=25)
     b = r.read(n); cs = r.headers.get_content_charset()
     for c in [cs, 'utf-8', 'cp932', 'euc-jp']:
         if not c: continue
@@ -85,20 +88,27 @@ def items(xml):
             for c in it.iter():
                 if tag(c) in ('encoded', 'content', 'description', 'summary') and c.text: i = img_in(c.text)
                 if i: break
+        if not i:
+            for c in it.iter():
+                if tag(c) == 'image' and (c.text or '').strip().startswith('http'): i = c.text.strip(); break
         src = text(it, 'source')
+        if 'bing.com' in u and 'url=' in u:
+            u = urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get('url', [u])[0]
         if t and u: out.append({'t': t, 'u': u.strip(), 'd': d, 'i': i, 'src': src})
     return out
 
 
 def feed(cands, home):
+    out = []
     for u in cands:
         try:
             x, _ = get(u)
             L = items(x)
-            if L: return L
+            print('  feed', u[:70], len(L), 'items')
+            if L: out.append(L)
         except Exception as e:
-            print('  feed failed', u, e)
-    if home:
+            print('  feed failed', u[:70], e)
+    if not out and home:
         try:
             h, base = get(home)
             for m in re.finditer(r'<link[^>]+>', h, re.I):
@@ -107,10 +117,10 @@ def feed(cands, home):
                     hr = re.search(r'href=["\']([^"\']+)', s)
                     if hr and 'comment' not in hr.group(1):
                         L = items(get(urllib.parse.urljoin(base, html.unescape(hr.group(1))))[0])
-                        if L: return L
+                        if L: out.append(L); break
         except Exception as e:
             print('  home failed', home, e)
-    return []
+    return out
 
 
 def og(url):
@@ -148,22 +158,27 @@ def main():
     seen, L = set(), []
     for name, cands, home, k in SRC:
         print(name)
-        got = 0
-        for x in sorted(feed(cands, home), key=lambda x: x['d'] or now, reverse=True):
+        got, why = 0, {}
+        for F in feed(cands, home):
+            for x in sorted(F, key=lambda x: x['d'] or now, reverse=True):
+                if got >= k: break
+                if x['d'] and x['d'] < old: why['old'] = why.get('old', 0) + 1; continue
+                u, s = x['u'], name
+                if 'news.google.com' in u:
+                    u = gnews(u)
+                    if not u: why['gnews'] = why.get('gnews', 0) + 1; continue
+                if x['src'] or 'bing.com' in x['u'] or 'news.google.com' in x['u']:
+                    s = x['src'] or urllib.parse.urlparse(u).hostname
+                    if x['src']: x['t'] = re.sub(r'\s+-\s+' + re.escape(x['src']) + r'$', '', x['t'])
+                i0 = x['i']; u2, i = og(u)
+                if i: u = u2
+                else: i = i0
+                if not i or not i.startswith('http'): why['nophoto'] = why.get('nophoto', 0) + 1; continue
+                if u in seen: continue
+                seen.add(u); got += 1
+                L.append({'u': u, 't': x['t'][:140], 's': s[:40], 'i': i, 'd': (x['d'] or now).strftime('%Y-%m-%d')})
             if got >= k: break
-            if x['d'] and x['d'] < old: continue
-            u, s = x['u'], name
-            if 'news.google.com' in u:
-                u = gnews(u)
-                if not u: continue
-                s = x['src'] or urllib.parse.urlparse(u).hostname
-                x['t'] = re.sub(r'\s+-\s+' + re.escape(x['src']) + r'$', '', x['t']) if x['src'] else x['t']
-            i = x['i']
-            if not i: u, i = og(u)
-            if not i or not i.startswith('http') or u in seen: continue
-            seen.add(u); got += 1
-            L.append({'u': u, 't': x['t'][:140], 's': s[:40], 'i': i, 'd': (x['d'] or now).strftime('%Y-%m-%d')})
-        print('  ->', got)
+        print('  ->', got, why)
     day = (now + dt.timedelta(hours=9)).strftime('%Y-%m-%d')
     if not L and OUT.exists(): return print('nothing new; keep the old file')
     OUT.write_text(json.dumps({'day': day, 'L': L}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
