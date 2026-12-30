@@ -187,6 +187,15 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .lgw .lg .err{color:#b4361f}
 /* 入口は画面の真ん中に。ロゴは公開サイトと同じく、黒地ではネオンのようにちらつく（2026-12-28 Akiさん） */
 .lgw{align-items:center;justify-content:center}
+/* 入口のロゴは、スマホのメニューと同じように点滅する。トップに埋め込まれているときは、動いてきたロゴが代わりに出る（2026-12-30 Akiさん） */
+.lgw .lgm img{animation:mlf 3.6s linear .5s infinite}
+.emb .lgw .lgm{visibility:hidden}
+/* メールの欄と SEND CODE を少し小さく（2026-12-30 Akiさん）。スマホで拡大されないよう、文字は16pxのまま */
+.lgw .lg{max-width:320px}
+.lgw .lg input{padding:8px 0}
+.lgw .lg .go{height:42px}
+@media (min-width:761px){.lgw .lg input{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.lgw .lgm img{animation:none}}
 .lgw .lg{flex:0 1 380px;margin:0;padding:40px 22px;text-align:center}
 .lgw .lgm{justify-content:center;margin-bottom:48px}
 .lgw .lgm img{opacity:1}
@@ -797,12 +806,14 @@ function lgBack() {
   /* トップのいちばん上に埋め込まれているとき：指やホイールの動きを、そのままトップのスクロールに渡す（1対1。跳ね返りもページの切り替えもない） */
   var P = null; try { if (window.parent !== window && window.parent.location.pathname.replace(/index\.html$/, '').match(/^\/(en\/)?$/)) P = window.parent; } catch (x) {}
   if (P) {
-    var py = null, ps = 0;
+    var py = null, ps = 0, hand = false;
+    document.documentElement.classList.add('emb');   // 真ん中のロゴは、トップから動いてきたロゴが代わりに出る
     var pto = function (y) { try { P.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (x) { P.scrollTo(0, y); } };
     addEventListener('wheel', function (e) { if (/input|textarea/i.test(e.target.tagName) && e.deltaX) return; e.preventDefault(); pto(P.scrollY + e.deltaY); }, { passive: false });
-    addEventListener('touchstart', function (e) { py = e.touches[0].clientY; ps = P.scrollY; }, { passive: true });
-    addEventListener('touchmove', function (e) { if (py === null) return; var d = py - e.touches[0].clientY; if (d > 0 || P.scrollY > 0) { e.preventDefault(); pto(ps + d); } }, { passive: false });
-    addEventListener('touchend', function () { py = null; }, { passive: true });
+    /* 指は、端末のふつうのスクロールにまかせる（なめらかで、位置が揺れない）。端末がトップへ渡さないときだけ、こちらで動かす */
+    addEventListener('touchstart', function (e) { py = e.touches[0].clientY; ps = P.scrollY; hand = false; }, { passive: true });
+    addEventListener('touchmove', function (e) { if (py === null) return; var d = py - e.touches[0].clientY; if (!hand && Math.abs(d) > 14 && Math.abs(P.scrollY - ps) < 1) hand = true; if (hand && (d > 0 || P.scrollY > 0)) { e.preventDefault(); pto(ps + d); } }, { passive: false });
+    addEventListener('touchend', function () { py = null; hand = false; }, { passive: true });
     return;
   }
   var acc = 0, t = null, y0 = null, done = false, el = function () { return document.querySelector('.lgw .lg'); };
