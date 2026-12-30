@@ -676,7 +676,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='4aa956e655',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='18bc7c74e6',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -2784,7 +2784,7 @@ function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）�
   (d.tools || []).forEach(function (t) { if (!NC.k && t._k) { NC.k = t._k; NC.url = t._u || ''; } });
 }
 /* 名刺のAI検索（Gemini・無料の範囲だけ）。別の Apps Script（motif-ai.gs）が鍵を持つ。ここが空のあいだはボタンを出さない（2026-12-30 Akiさん） */
-var NC_AI = '';
+var NC_AI = 'https://script.google.com/macros/s/AKfycbwT0T8_TaMj2LMFxk_8YLeFjrVI4LjOiXC_XtaXpRZXVb9epevLLljG3WF3lyy6MSRDvg/exec';
 function ncAi(q, draw) {
   q = String(q || '').trim(); if (!q || !NC_AI) return;
   var b = $('nai'); if (b) { b.disabled = true; b.classList.add('wait'); }
@@ -2793,7 +2793,7 @@ function ncAi(q, draw) {
     if (j.error) throw new Error(j.error);
     var x = j.result || {}; if (x.limit) { NC.ai = null; alertBox(x.msg || 'いまはAI検索が使えません'); return; }
     NC.ai = (x.ids || []).map(String); draw();
-  }).catch(function (e) { if (b) { b.disabled = false; b.classList.remove('wait'); } alertBox(/LOGIN/.test(String(e && e.message || e)) ? 'ページを読み込み直してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
+  }).catch(function (e) { if (b) { b.disabled = false; b.classList.remove('wait'); } var em = String(e && e.message || e).replace(/^Error:\s*/, ''); alertBox(/LOGIN/.test(em) ? 'ページを読み込み直してください' : /準備/.test(em) ? 'AI検索はまだ準備中です。いまはふつうの検索で探してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
 }
 function ncRun(fn) {   // 名刺の鍵が古くなっていたら、メンバーページのログインで取り直して一度だけやり直す（別のログインはさせない）
   var a = Array.prototype.slice.call(arguments, 1), go = function () { return run.apply(null, [fn, NC.k].concat(a)); };
