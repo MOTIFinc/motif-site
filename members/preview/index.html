@@ -653,9 +653,17 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='a838649240',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='40f57624b2',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
+<script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
+(function () { try { if (!localStorage.getItem('motif_portal_token') || /[?&](client|c)=/.test(location.search)) return; } catch (e) { return; }
+  var o = document.createElement('div'); o.id = 'hmld'; o.className = 'hm-in'; o.setAttribute('aria-hidden', 'true'); o.lang = 'en'; o.style.cssText = 'inset:0';
+  var h = Math.round(Math.min(innerHeight * .74, innerWidth * .86 * 4 / 3)), w = Math.round(h * 3 / 4);
+  o.innerHTML = '<div class="hm-in-c"><div class="hm-in-sq" style="width:' + w + 'px;height:' + h + 'px"><span>THE PAST<br>KNOWS<br>EVERYTHING.</span></div></div>';
+  try { if (localStorage.getItem('motif_dark') === '1') o.firstChild.style.background = '#0b0b0c'; } catch (e) {}
+  document.body.appendChild(o); window.__hmT0 = Date.now();
+  setTimeout(function () { if (o.parentNode && !o.dataset.run) o.remove(); }, 12000); })();</script>
 <script>
 /* 左にスライド → 赤いゴミ箱 → 「削除しますか？」 */
 var SWIPE_W = 76, SW_OPEN = null;
@@ -778,15 +786,15 @@ var TY = function (m) {
 };
 function ymd(t) { if (!t) return ''; var d = new Date(t); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 
-/* ログインの画面で上へスクロール（指なら下へ引く）すると、トップに戻る。トップは下から上へずれて戻ってくる（2026-12-28 Akiさん） */
+/* ログインの画面から、公開サイトに戻る。下から来た道を戻るように、上へなぞる（ホイールは下へ）と戻る。前と同じ下へ引く操作でも戻る（2026-12-30 Akiさん） */
 function lgBack() {
   if (lgBack.on) return; lgBack.on = 1;
-  var pull = 0, t = null, y0 = null, done = false, el = function () { return document.querySelector('.lgw .lg'); };
-  var set = function (v) { pull = Math.max(0, v); var e = el(); if (e) { e.style.transition = ''; e.style.transform = pull ? 'translateY(' + pull * 0.35 + 'px)' : ''; } };
-  var end = function () { var e = el(); if (!e || done) return; if (pull > 90) { done = true; try { sessionStorage.setItem('mx_back', '1'); } catch (x) {} location.href = '/'; } else { e.style.transition = 'transform .22s cubic-bezier(.3,.8,.3,1)'; e.style.transform = ''; pull = 0; } };
-  addEventListener('wheel', function (e) { if (!el() || done) return; if (e.deltaY < 0 || pull > 0) { set(pull - e.deltaY * 0.8); clearTimeout(t); t = setTimeout(end, 120); } }, { passive: true });
-  addEventListener('touchstart', function (e) { y0 = el() && !done && !/input|button/i.test(e.target.tagName) ? e.touches[0].clientY : null; }, { passive: true });
-  addEventListener('touchmove', function (e) { if (y0 === null || !el()) return; var d = e.touches[0].clientY - y0; if (d > 0) { set(d * 0.6); e.preventDefault(); } }, { passive: false });
+  var acc = 0, t = null, y0 = null, done = false, el = function () { return document.querySelector('.lgw .lg'); };
+  var set = function (v) { acc = v; var e = el(); if (e) { e.style.transition = ''; e.style.transform = acc ? 'translateY(' + acc * 0.35 + 'px)' : ''; } };
+  var end = function () { var e = el(); if (!e || done) return; if (Math.abs(acc) > 90) { done = true; try { sessionStorage.setItem('mx_back', acc < 0 ? 'up' : '1'); } catch (x) {} e.style.transition = 'transform .22s ease-in,opacity .22s ease-in'; e.style.transform = 'translateY(' + (acc < 0 ? -40 : 40) + 'vh)'; e.style.opacity = '0'; setTimeout(function () { location.href = '/'; }, 200); } else { e.style.transition = 'transform .22s cubic-bezier(.3,.8,.3,1)'; e.style.transform = ''; acc = 0; } };
+  addEventListener('wheel', function (e) { if (!el() || done) return; if (document.scrollingElement && document.scrollingElement.scrollHeight > innerHeight + 4 && e.deltaY > 0 && !acc) return; set(acc - e.deltaY * 0.8); clearTimeout(t); t = setTimeout(end, 120); }, { passive: true });
+  addEventListener('touchstart', function (e) { y0 = el() && !done && !/input|button|textarea|select/i.test(e.target.tagName) ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener('touchmove', function (e) { if (y0 === null || !el()) return; var d = e.touches[0].clientY - y0; if (d) { set(d * 0.6); e.preventDefault(); } }, { passive: false });
   addEventListener('touchend', function () { if (y0 !== null) end(); y0 = null; }, { passive: true });
 }
 function loginView(step, email) {
@@ -1426,23 +1434,30 @@ function refStats() {
 }
 /* ホームの入り：最初に、絵と同じ置き方で黒い四角に THE PAST KNOWS EVERYTHING.。すぐに下から絵が上がってきて、絵の画面になる（縦に送れると分かるように） */
 function hmIntro() {
-  var box = $('arts'); if (!box) return;
-  var r = box.getBoundingClientRect(); if (!r.width || !r.height) return;
-  var o = document.createElement('div'); o.className = 'hm-in'; o.setAttribute('aria-hidden', 'true'); o.lang = 'en';
-  o.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-  var hh = Math.round(Math.min(r.height * .86, r.width * .86 * 4 / 3)), ww = Math.round(hh * 3 / 4);   // 写真と同じ 3:4
-  o.innerHTML = '<div class="hm-in-c"><div class="hm-in-sq" style="width:' + ww + 'px;height:' + hh + 'px"><span>THE PAST<br>KNOWS<br>EVERYTHING.</span></div></div>';   // 後ろは Akiさんの花の写真（公開サイトと同じ画像）
+  var box = $('arts'), ld = $('hmld'); if (!box) { if (ld) ld.remove(); return; }
+  var r = box.getBoundingClientRect(); if (!r.width || !r.height) { if (ld) ld.remove(); return; }
+  var o = ld;
+  if (!o) {
+    o = document.createElement('div'); o.className = 'hm-in'; o.setAttribute('aria-hidden', 'true'); o.lang = 'en';
+    o.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    var hh = Math.round(Math.min(r.height * .86, r.width * .86 * 4 / 3)), ww = Math.round(hh * 3 / 4);   // 写真と同じ 3:4
+    o.innerHTML = '<div class="hm-in-c"><div class="hm-in-sq" style="width:' + ww + 'px;height:' + hh + 'px"><span>THE PAST<br>KNOWS<br>EVERYTHING.</span></div></div>';
+    document.body.appendChild(o);
+  }
+  o.dataset.run = 1;
   var bg = getComputedStyle(document.body).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) o.firstChild.style.background = bg;
-  document.body.appendChild(o);
-  var H = r.height + 'px';
-  box.style.transition = 'none'; box.style.transform = 'translateY(' + H + ')'; box.style.clipPath = 'inset(0 0 ' + H + ' 0)';
+  var H = (innerHeight - r.top) + 'px';
+  box.style.transition = 'none'; box.style.transform = 'translateY(' + H + ')'; box.style.clipPath = 'inset(0 0 ' + r.height + 'px 0)';
   var go = function () {
-    if (!o.parentNode) return;
+    if (!o.parentNode || o.classList.contains('go')) return;
     box.style.transition = 'transform .9s cubic-bezier(.65,0,.25,1),clip-path .9s cubic-bezier(.65,0,.25,1)'; box.style.transform = ''; box.style.clipPath = 'inset(0 0 0 0)';
     o.classList.add('go');
     setTimeout(function () { o.remove(); box.style.transition = ''; box.style.clipPath = ''; }, 950);
   };
-  void box.offsetHeight; o.onclick = go; setTimeout(go, 1400);
+  void box.offsetHeight; o.onclick = go;
+  /* 花は少なくとも1.2秒は見せる。写真の読み込みが遅いときも、3秒で先へ進む */
+  var wait = Math.max(0, 1200 - (Date.now() - (ld ? window.__hmT0 || Date.now() : Date.now())));
+  setTimeout(go, ld ? Math.min(wait, 3000) : 1400);
 }
 function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinView(d);
   if (d.friend && !d.preview) return frHome(d);
@@ -1463,7 +1478,7 @@ function home(d) { pvFix(d); ncSetup(d); if (d.fresh && !d.preview) return joinV
   document.documentElement.classList.toggle('homev', !client);   // ホームはスクロールしない（1画面にぴったり）
   document.body.classList.toggle('gallery', !client && document.body.classList.contains('dark'));   // 黒はダークモードにしている人だけ
   homeTab(); if ($('arts')) showArt();
-  if (!client && !d.preview && location.pathname.indexOf('/members/preview/') === 0) hmIntro();   // 見比べ用：プレビューだけで出す（2026-12-29 Akiさん）
+  if (!client && !d.preview) { var pv = location.pathname.indexOf('/members/preview/') === 0, seen = ''; try { seen = sessionStorage.getItem('mx_past'); sessionStorage.setItem('mx_past', '1'); } catch (e) {} if (pv || seen !== '1' || $('hmld')) hmIntro(); }   // 本番は同じタブで最初の1回だけ。見本は毎回（2026-12-30 Akiさん）
   bindDock(); setTimeout(prefetchCases, 600); setTimeout(prefetchMore, 1200); pickLoad();
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (el) { el.onclick = { cases: casesView, cast: function () { castView(); }, slack: openSlack, mcard: mcardInfo, add: function () { jobs(el); } }[el.dataset.q]; });
   try { ls('motif_dock', JSON.stringify({ items: dockItems(d, client), css: '' })); } catch (e) {}
@@ -4050,6 +4065,7 @@ function paint(h) {
   document.body.classList.toggle('side', !!(side || h.indexOf('<aside class="sd"') >= 0));
   $('root').innerHTML = side ? sideHtml(D, NAV) + '<main class="mn">' + h + '</main>' : h; bindSide(); opReady();
   window.scrollTo(0, 0);
+  if ($('hmld')) setTimeout(function () { var o = $('hmld'); if (o && !o.dataset.run) { o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function () { o.remove(); }, 260); } }, 0);   // ホームでなければ花を消す
   copyBind();
   if ($('lo')) $('lo').onclick = function () { signOut(); };
 }
