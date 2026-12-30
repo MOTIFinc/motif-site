@@ -798,7 +798,8 @@ function lgBack() {
   var set = function (v) { acc = v; var e = el(); if (e) { e.style.transition = ''; e.style.transform = acc ? 'translateY(' + acc * 0.35 + 'px)' : ''; } };
   var end = function () { var e = el(); if (!e || done) return; if (Math.abs(acc) > 90) { done = true; try { sessionStorage.setItem('mx_back', acc < 0 ? 'up' : '1'); } catch (x) {} e.style.transition = 'transform .18s ease-out'; e.style.transform = '';   // 入口の形のまま戻ると、トップの裏の入口と重なり、そこから下へ流れる
     setTimeout(function () { location.href = '/'; }, 140); } else { e.style.transition = 'transform .22s cubic-bezier(.3,.8,.3,1)'; e.style.transform = ''; acc = 0; } };
-  addEventListener('wheel', function (e) { if (!el() || done) return; if (document.scrollingElement && document.scrollingElement.scrollHeight > innerHeight + 4 && e.deltaY > 0 && !acc) return; set(acc - e.deltaY * 0.8); clearTimeout(t); t = setTimeout(end, 120); }, { passive: true });
+  var lw = Date.now(), armed = false;   // 来たときのスクロールの勢いで、すぐトップに戻らないように。ひと息おいてからの操作だけを見る
+  addEventListener('wheel', function (e) { var n = Date.now(); if (n - lw > 260) armed = true; lw = n; if (!armed || !el() || done) return; if (document.scrollingElement && document.scrollingElement.scrollHeight > innerHeight + 4 && e.deltaY > 0 && !acc) return; set(acc - e.deltaY * 0.8); clearTimeout(t); t = setTimeout(end, 120); }, { passive: true });
   addEventListener('touchstart', function (e) { y0 = el() && !done && !/input|button|textarea|select/i.test(e.target.tagName) ? e.touches[0].clientY : null; }, { passive: true });
   addEventListener('touchmove', function (e) { if (y0 === null || !el()) return; var d = e.touches[0].clientY - y0; if (d) { set(d * 0.6); e.preventDefault(); } }, { passive: false });
   addEventListener('touchend', function () { if (y0 !== null) end(); y0 = null; }, { passive: true });
