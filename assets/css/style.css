@@ -517,5 +517,5 @@ video::-webkit-media-controls { display: none !important; }
 @media (min-width: 1024px) {
   .header-inner { height: 78px; }
   .site-header .logo-img { height: 18px; }
-  .site-header .logo-block { margin-left: calc(26px - var(--gutter)); }
+  .site-header .logo-block { margin-left: calc(26px - max(var(--gutter), (100vw - var(--max)) / 2)); }
 }
