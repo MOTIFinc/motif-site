@@ -475,7 +475,7 @@ body{font-size:14px}.cb-h b{font-size:22px}.cv-t,.ptitle{font-size:20px}.hello b
 .jn{max-width:460px!important;margin:0 auto}.jn h1{font-size:22px;line-height:1.5;margin:34px 0 8px;font-weight:700}.jn>p{color:var(--sub);font-size:14px;margin:0 0 16px}.jn-l{background:var(--card);border-radius:18px;padding:4px 18px;margin-bottom:22px}.jn-l div{padding:13px 0;border-top:1px solid var(--line)}.jn-l div:first-child{border-top:0}.jn-l b{display:block;font-size:15px}.jn-l small,.jn-p small{display:block;font-size:12.5px;color:var(--sub);font-weight:400}.jn-p{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:6px 2px 20px;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}.jn-p .av{width:56px;height:56px;flex:none;background:var(--card)}.jn-p .av svg{width:22px;height:22px;stroke:currentColor;fill:none}
 .jn h1{word-break:keep-all}.jn .fld{width:100%;box-sizing:border-box;border:0;border-radius:12px;background:var(--card);color:inherit;padding:14px 16px;font:inherit;font-size:16px;margin-bottom:12px}#tmp .notice{margin:0 0 10px}
 /* ---------- PCのホーム：左に絵、右に今日の記事 ---------- */
-.pcx{display:none}
+.pcx{display:none}.pkg{display:none}
 .dq-i{position:static;display:inline-block;margin-left:auto;flex:none}
 .av-w{position:relative;display:inline-block;cursor:pointer}
 .dq-r{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.dq-r:first-child{border-top:0}.dq-r>span{flex:1;min-width:0}.dq-r b{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}.dq-r small{font-size:12px;color:var(--sub)}.dq-r .pill{flex:none;padding:0 14px}
@@ -524,6 +524,12 @@ body.dock .home[style*="--n:4"] .app .ic{width:58px;height:58px;border-radius:16
   body.side .pcx{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(28px,5vh,52px);align-self:stretch;height:100vh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:32px 0;min-width:0;scrollbar-width:none}
   body.side .pcx::-webkit-scrollbar{display:none}
   .pcx>div{flex:none}
+  /* PC：今日の記事を一覧で（3列）。Index で切り替え、Art で戻す（2026-12-30 Akiさん） */
+  .pcx h2 .pkg{display:inline-block;flex:none;margin-left:auto;height:24px;padding:0 10px;border:1px solid var(--ink);background:none;color:var(--ink);font:700 10px/22px "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0}.pcx h2 .pkg:hover{background:var(--ink);color:var(--bg)}.pcx h2 em{flex:1;min-width:0}
+  body.side.pkgrid .hw{grid-template-columns:minmax(0,1fr)}body.side.pkgrid .hw>.arts{display:none}
+  body.side.pkgrid .pcx{justify-content:flex-start;padding:30px 0 40px}body.side.pkgrid .pcx h2{font-size:13px;margin-bottom:18px}body.side.pkgrid .pcx h2 em{font-size:11.5px}
+  body.side.pkgrid .pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 22px}body.side.pkgrid .pk h3{margin:10px 0 -8px}
+  body.side.pkgrid .pk-c .ph{aspect-ratio:16/9!important;border-radius:0}body.side.pkgrid .pk-c .ph img.fit{object-fit:cover}body.side.pkgrid .pk-c b{-webkit-line-clamp:2;font-size:12.5px}body.side.pkgrid .pk-c small{font-size:10px;margin:7px 0 2px}
   .pcx h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:700;color:var(--ink);margin:0 0 12px}
   .pcx h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px}
   .pcx .sk{aspect-ratio:16/9;border-radius:8px;background:var(--soft);margin-bottom:54px}
@@ -676,7 +682,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='b50aceba03',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='ecb49b6fa6',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -1092,7 +1098,7 @@ window.cbShot = cbShot;
 var PICK = null;
 function pcxHtml(d) {
   var sk = function (n) { return new Array(n + 1).join('<div class="sk"></div>'); };
-  return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の記事<em id="pkn"></em></h2><div class="pk" id="pk">' + sk(4) + '</div></div></section>';
+  return !tmMay('case', d) ? '' : '<section class="pcx" id="pcx"><div id="pkw"><h2>今日の記事<em id="pkn"></em><button type="button" class="pkg" id="pkg" lang="en" aria-pressed="false">Index</button></h2><div class="pk" id="pk">' + sk(4) + '</div></div></section>';
 }
 /* スマホのホーム：アートと事例を切り替える。選んだほうを、この端末で覚えておく */
 function pickOn() { return ls('motif_home') === 'pick'; }
@@ -1124,7 +1130,7 @@ document.addEventListener('touchend', function (e) {
 document.addEventListener('click', function (e) { if (HSWT && Date.now() - HSWT < 400) { e.preventDefault(); e.stopPropagation(); } HSWT = 0; }, true);   // なぞった直後のクリックで、記事や絵を開かない
 function pickNone() { if (!$('pkw')) return; if (pickWide()) $('pkw').remove(); else { $('pkn').textContent = ''; $('pk').innerHTML = '<p class="empty">いまは記事を読めませんでした。少し待ってから、もう一度「Commerce」を押してください。</p>'; } }
 function pickLoad() {
-  if (!$('pk') || !pickWide() && !pickOn()) return;
+  pkgSet(); if (!$('pk') || !pickWide() && !pickOn()) return;
   var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (PICK && PICK.day === day) return pickDraw();
   /* 社内のニュース一覧（Slack の #news-*）から毎朝集めた記事を、今日の分に混ぜる（2026-12-30 Akiさん） */
@@ -1246,8 +1252,13 @@ function artPlus(a, el) {
   };
 }
 function artMarks() { if ($('arts')) Array.prototype.forEach.call($('arts').children, function (el, i) { if (ARTS[i] && !ARTS[i].fl && el.querySelector('.cap .pk-a')) artPlus(ARTS[i], el); }); }   // Case Book を読み終えたら、印を直す
+function pkgSet() {   // PC：今日の記事を3列の一覧にする。この端末で覚えておく
+  var b = $('pkg'), on = ls('motif_pkg') === '1' && pickWide() && !!$('pcx'); document.body.classList.toggle('pkgrid', on);
+  if (b) { b.textContent = on ? 'Art' : 'Index'; b.setAttribute('aria-pressed', String(on)); b.title = on ? 'アートと並べた表示に戻す' : '今日の記事を一覧で見る'; b.onclick = function () { ls('motif_pkg', on ? '' : '1'); pkgSet(); if ($('pcx')) $('pcx').scrollTop = 0; }; }
+}
 function pickDraw() {
   var el = $('pk'); if (!el || !PICK) return;
+  pkgSet();
   if (!PICK.L.length) { PICK.day = ''; pickNone(); return; }   // 外の記事を読めなかった日は、欄ごと出さない
   if (!PICK.sh) {   // 並びはランダム。今日の分と、これまでの分を、それぞれの中で混ぜる（2026-12-28 Akiさん）
     PICK.sh = 1; var mx = function (A) { for (var i = A.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = A[i]; A[i] = A[j]; A[j] = t; } return A; }, m = PICK.m || PICK.L.length;
