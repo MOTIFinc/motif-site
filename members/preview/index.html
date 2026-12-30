@@ -794,6 +794,17 @@ function ymd(t) { if (!t) return ''; var d = new Date(t); return (d.getMonth() +
 /* ログインの画面から、公開サイトに戻る。下から来た道を戻るように、上へなぞる（ホイールは下へ）と戻る。前と同じ下へ引く操作でも戻る（2026-12-30 Akiさん） */
 function lgBack() {
   if (lgBack.on) return; lgBack.on = 1;
+  /* トップのいちばん上に埋め込まれているとき：指やホイールの動きを、そのままトップのスクロールに渡す（1対1。跳ね返りもページの切り替えもない） */
+  var P = null; try { if (window.parent !== window && window.parent.location.pathname.replace(/index\.html$/, '').match(/^\/(en\/)?$/)) P = window.parent; } catch (x) {}
+  if (P) {
+    var py = null, ps = 0;
+    var pto = function (y) { try { P.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (x) { P.scrollTo(0, y); } };
+    addEventListener('wheel', function (e) { if (/input|textarea/i.test(e.target.tagName) && e.deltaX) return; e.preventDefault(); pto(P.scrollY + e.deltaY); }, { passive: false });
+    addEventListener('touchstart', function (e) { py = e.touches[0].clientY; ps = P.scrollY; }, { passive: true });
+    addEventListener('touchmove', function (e) { if (py === null) return; var d = py - e.touches[0].clientY; if (d > 0 || P.scrollY > 0) { e.preventDefault(); pto(ps + d); } }, { passive: false });
+    addEventListener('touchend', function () { py = null; }, { passive: true });
+    return;
+  }
   var acc = 0, t = null, y0 = null, done = false, el = function () { return document.querySelector('.lgw .lg'); };
   var set = function (v) { acc = v; var e = el(); if (e) { e.style.transition = ''; e.style.transform = acc ? 'translateY(' + acc * 0.35 + 'px)' : ''; } };
   var end = function () { var e = el(); if (!e || done) return; if (Math.abs(acc) > 90) { done = true; try { sessionStorage.setItem('mx_back', acc < 0 ? 'up' : '1'); } catch (x) {} e.style.transition = 'transform .18s ease-out'; e.style.transform = '';   // 入口の形のまま戻ると、トップの裏の入口と重なり、そこから下へ流れる
