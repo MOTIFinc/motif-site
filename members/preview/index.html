@@ -683,7 +683,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='8e3807edaa',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='af3828ba79',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -1626,8 +1626,11 @@ function casesView() {
   OPEN = { cases: 1 }; NAV = 'cases';
   var TAG = '', KD = ls('motif_cbkind'), FR = '', kd = function (x) { return (!KD || (KD === 'art') === !!x.art) && (!FR || (FR === '1') === !!x.free); };
   var VIEW = ls('motif_cbview') || 'grid';
+  var CBAI = null;   // AI検索の結果（事例のidの並び）。文字を打ち直すと消える（2026-12-30 Akiさん）
+  var cbGen = function (x) { var g = (x.genre || '').split(/[｜|]/); return (g[1] || g[0] || '').trim(); };
+  var cbDoc = function (x) { return [x.title, cbGen(x), x.summary, String(x.story || '').slice(0, 200), x.note, (x.tags || []).join(' ')].filter(Boolean).join(' / '); };
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
-    '<div class="cb-h"><b>Case Book<small class="cb-d">これまでの事例を見る・入れる</small></b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉で探す" autocomplete="off"></label>' +
+    '<div class="cb-h"><b>Case Book<small class="cb-d">これまでの事例を見る・入れる</small></b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small><span class="vt"><button data-v="grid" aria-label="画像で見る"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button data-v="list" aria-label="文字で見る"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div><label class="srch">' + SV.find + '<input id="cq" type="search" placeholder="ブランド・言葉、「冬の旅の広告」など" autocomplete="off"><button type="button" class="nai" id="cai" lang="en" title="AIで探す（例：冬の旅の広告）">AI</button></label>' +
     '<div class="cbk" id="cbk"></div><div class="tagrow" id="chips"></div><div id="cl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'cases')); document.body.classList.add('dock'); bindDock(); markDock('cases');
   $('bk').onclick = function () { home(D); };
@@ -1643,7 +1646,8 @@ function casesView() {
   };
   var draw = function () {
     var q = ($('cq').value || '').trim().toLowerCase();
-    var L = (CASES || []).filter(function (x) { return kd(x) && (!TAG || (x.tags || []).indexOf(TAG) >= 0) && (!q || [x.title, x.genre, x.summary, x.story, x.note, x.url].join(' ').toLowerCase().indexOf(q) >= 0); });
+    var L = CBAI ? CBAI.map(function (id) { return (CASES || []).filter(function (y) { return y.id === id; })[0]; }).filter(function (x) { return x && kd(x) && (!TAG || (x.tags || []).indexOf(TAG) >= 0); })
+      : (CASES || []).filter(function (x) { return kd(x) && (!TAG || (x.tags || []).indexOf(TAG) >= 0) && (!q || [x.title, x.genre, x.summary, x.story, x.note, x.url].join(' ').toLowerCase().indexOf(q) >= 0); });
     $('cn').textContent = L.length ? L.length + '件' : '';
     Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('on', b.dataset.v === VIEW); b.onclick = function () { VIEW = b.dataset.v; ls('motif_cbview', VIEW); draw(); }; });
     var gen = function (x) { var g = (x.genre || '').split(/[｜|]/); return (g[1] || g[0] || '').trim(); };
@@ -1662,7 +1666,20 @@ function casesView() {
     }).join('') + '</div>' : '<div class="empty">' + (q || TAG ? '見つかりませんでした' : KD === 'art' ? 'ホームの絵の＋で、ここに入ります。' : 'Add から、リンク・画像・PDFを入れられます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { el.onclick = function () { caseView(CASES.filter(function (y) { return y.id === el.dataset.c; })[0]); }; });
   };
-  $('cq').oninput = draw;
+  var cbBand = function () { aiBand('cai', 'caion', !!CBAI, 'AI検索の結果です。意味の近い順に' + (CBAI ? CBAI.length : 0) + '件', function () { CBAI = null; draw(); cbBand(); }); };
+  $('cq').oninput = function () { CBAI = null; draw(); cbBand(); };
+  var cbAi = function () {
+    var q = ($('cq').value || '').trim(), b = $('cai'); if (!q || NCX.busy) return;
+    var L = (CASES || []).slice(); if (!L.length) { alertBox('Case Book を読み込んでいます。少し待ってから、もう一度押してください'); return; }
+    var nt = aiNote('cq', 'caim'); NCX.busy = 1; b.disabled = true; b.classList.add('wait');
+    var end = function () { NCX.busy = 0; b.disabled = false; b.classList.remove('wait'); nt(''); };
+    aiRank(q, L, cbDoc, function (x) { return [x.title, x.genre, x.summary, x.story, x.note, x.url, (x.tags || []).join(' ')].join(' '); }, nt).then(function (R) {
+      end(); if (!R.length) { CBAI = null; cbBand(); alertBox('AIでも見つかりませんでした。言葉を変えてみてください'); return; }
+      CBAI = R.map(function (x) { return L[x[1]].id; }); draw(); cbBand();
+    }).catch(function (e) { end(); CBAI = null; cbBand(); alertBox(/AI_SLOW/.test(String(e && e.message || e)) ? 'AI検索に時間がかかりすぎました。少し待ってから、もう一度押してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
+  };
+  $('cai').onclick = function (e) { e.preventDefault(); cbAi(); };
+  $('cq').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); cbAi(); } };
   if (!CASES && !B.as) CASES = cbLs();
   if (CASES) { chips(); draw(); }
   OPEN.redraw = function () { chips(); draw(); };
@@ -2819,13 +2836,14 @@ function ncAiDb(mode, fn) { return new Promise(function (ok) { try { var r = ind
 function ncAiWait(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('AI_SLOW')); }, ms); })]); }
 function ncAiNote(t) { var m = $('naim'); if (!m && t && $('nq')) { m = document.createElement('p'); m.id = 'naim'; m.className = 'naim'; $('nq').closest('.srch').insertAdjacentElement('afterend', m); } if (m) { if (t) m.textContent = t; else m.remove(); } }
 function ncAiEmb(T) { return ncAiWait(NCX.ex(T, { pooling: 'mean', normalize: true }), 60000).then(function (o) { var d = o.data, out = T.map(function (_, k) { return d.slice(k * 384, (k + 1) * 384); }); if (o.dispose) o.dispose(); return out; }); }
-function ncAiPrep() {
-  var first = !NCX.ex;
-  return (NCX.ex ? Promise.resolve() : (ncAiNote('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), import(NC_AI_LIB).then(function (m) { m.env.allowLocalModels = false; return m.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8', device: 'wasm' }); }).then(function (ex) { NCX.ex = ex; })))
+function ncAiPrep() { return aiPrep((NC.cards || []).map(ncAiDoc), ncAiNote); }
+function aiPrep(TX, note) {   // 名刺・Case Book 共通：文章ごとの数値を用意する（この端末に保存）
+  var first = !NCX.ex; note = note || function () {};
+  return (NCX.ex ? Promise.resolve() : (note('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), import(NC_AI_LIB).then(function (m) { m.env.allowLocalModels = false; return m.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8', device: 'wasm' }); }).then(function (ex) { NCX.ex = ex; })))
     .then(function () { if (NCX.v) return; NCX.v = {}; return ncAiDb('readonly', function (st) { var rq = st.openCursor(); rq.onsuccess = function () { var c = rq.result; if (c) { NCX.v[c.key] = c.value; c.continue(); } }; }); })
     .then(function () {
-      var need = {}, L = NC.cards || [];
-      L.forEach(function (c) { var t = ncAiDoc(c), k = ncAiKey(t); if (t && !NCX.v[k]) need[k] = t; });
+      var need = {};
+      TX.forEach(function (t) { var k = ncAiKey(t); if (t && !NCX.v[k]) need[k] = t; });
       var K = Object.keys(need).sort(function (a, b) { return need[a].length - need[b].length; }), done = 0, put = {};
       if (!K.length) return;
       var step = function (i) {
@@ -2833,7 +2851,7 @@ function ncAiPrep() {
         var ch = K.slice(i, i + 8);
         return ncAiEmb(ch.map(function (k) { return 'passage: ' + need[k]; })).then(function (E) {
           ch.forEach(function (k, n) { NCX.v[k] = put[k] = E[n]; }); done += ch.length;
-          ncAiNote('AI検索の準備をしています' + (first || K.length > 40 ? '（この端末で初回だけ）' : '') + '… ' + Math.round(done / K.length * 100) + '%');
+          note('AI検索の準備をしています' + (first || K.length > 40 ? '（この端末で初回だけ）' : '') + '… ' + Math.round(done / K.length * 100) + '%');
           return new Promise(function (r) { var mc = new MessageChannel(); mc.port1.onmessage = function () { r(); }; mc.port2.postMessage(0); }).then(function () { return step(i + 8); });   // 画面を止めないよう、合間に一息つく（タイマーは裏で遅くなるので使わない）
         });
       };
@@ -2852,6 +2870,24 @@ function ncPlaceOf(q) {   // 例：「北海道」「札幌」「大阪」「パ
   var t = String(q || '').toLowerCase().replace(/東京都/g, '東京'), hit = [];
   NC_PLACE.forEach(function (x) { var w = x[0].toLowerCase(); if (w === '京都' && !/(^|[^東])京都/.test(t)) return; if (t.indexOf(w) > -1 && !hit.some(function (h) { return h[0] === x[0]; })) hit.push(x); });
   return hit;
+}
+function aiNote(inp, id) { return function (t) { var m = $(id); if (!m && t && $(inp)) { m = document.createElement('p'); m.id = id; m.className = 'naim'; $(inp).closest('.srch').insertAdjacentElement('afterend', m); } if (m) { if (t) m.textContent = t; else m.remove(); } }; }
+function aiTerms(q) { return String(q || '').toLowerCase().split(/[\s、,。・／\/]+|やっている|している|やってる|をしている|って|の人|関係|まわり|周り|さん|会社|の|で|を|に|が|と|や|系|人$/).filter(function (t) { return t && t.length >= 2; }); }
+function aiRank(q, L, docOf, txtOf, note) {   // 意味の近さ＋言葉の一致で並べる。返すのは [点, 番号] の並び
+  return aiPrep(L.map(docOf), note).then(function () { return ncAiEmb(['query: ' + q]); }).then(function (E) {
+    var qv = E[0], terms = aiTerms(q);
+    var sem = L.map(function (x) { var v = NCX.v[ncAiKey(docOf(x))], a = 0, j; if (!v) return -1; for (j = 0; j < 384; j++) a += v[j] * qv[j]; return a; });
+    var so = sem.filter(function (x) { return x > -1; }).sort(function (a, b) { return b - a; }), top = so[0] || 1, mid = so[Math.floor(so.length / 2)] || 0;
+    var sc = L.map(function (x, i) { var tx = txtOf(x).toLowerCase(), k = terms.length ? terms.filter(function (t) { return tx.indexOf(t) > -1 || (NC_AI_SYN[t] || []).some(function (y) { return tx.indexOf(y) > -1; }); }).length / terms.length : 0; return [0.6 * Math.max(0, (sem[i] - mid) / ((top - mid) || 1)) + k, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+    var best = sc.length ? sc[0][0] : 0;
+    return sc.filter(function (x, i) { return x[0] >= Math.max(0.3, best * 0.55) || i < 5 && x[0] > 0.25; }).slice(0, 40);
+  });
+}
+function aiBand(btn, id, on, text, back) {   // AIの結果を見ているときの帯（名刺と同じ見た目）
+  var b = $(btn), w = $(id); if (!b) return; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  if (!on) { if (w) w.remove(); return; }
+  if (!w) { w = document.createElement('div'); w.id = id; w.className = 'naion'; b.closest('.srch').insertAdjacentElement('afterend', w); }
+  w.innerHTML = '<b lang="en">AI</b><span>' + esc(text) + '</span><button type="button">ふつうの検索に戻す</button>'; w.querySelector('button').onclick = back;
 }
 function ncAiMode(draw) {   // いまAIの結果を見ているかを、ボタンの色と帯ではっきり見せる（2026-12-30 Akiさん）
   var b = $('nai'), on = !!NC.ai, w = $('naion'); if (!b) return;
