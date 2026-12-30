@@ -80,7 +80,7 @@
 
   // ---- ヘッダー:少しスクロールしたら下に細い線 ----
   var header = document.querySelector('.site-header');
-  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > (window.__mtop || 0) + 8);   // トップは上にメンバーの入口の分だけ余白がある }
+  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > (window.__mtop || 0) + 8); }   // トップは上にメンバーの入口の分だけ余白がある
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // ---- スクロールで、要素が少しだけ浮かび上がる ----
