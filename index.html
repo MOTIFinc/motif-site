@@ -24,12 +24,13 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MOTIF", "url": "https://motif-tokyo.com/", "logo": "https://motif-tokyo.com/assets/img/logo-motif.png?v=5520a973", "email": "contact@motif-tokyo.com", "description": "パリと東京を拠点に活動するクリエイティブチーム。ビジュアル制作・SNS運用・イベント企画。", "areaServed": ["JP", "FR"]}</script>
   <link rel="alternate" hreflang="ja" href="https://motif-tokyo.com/">
   <link rel="alternate" hreflang="en" href="https://motif-tokyo.com/en/">
-<script id="fresh">(function(){var v='786065b407',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='21453f37f5',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head>
 <body>
 
 <div class="opening" aria-hidden="true"><img class="intro-logo" src="assets/img/logo-motif.png?v=5520a973" alt="" width="401" height="96"></div>
 
+<div class="mtop" id="mtop" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="#top" class="logo-block">
@@ -289,29 +290,46 @@
   <a class="to-top" href="#" aria-label="ページの先頭へ戻る"><img class="logo-img footer-logo" src="assets/img/logo-motif.png?v=5520a973" alt="MOTIF" width="401" height="96" loading="lazy"></a>
 </footer>
 
-<!-- いちばん上でさらに上へ引くと、ページが下にずれて、裏からメンバーの入口が見えてくる。半分ほど引いて離すと入口へ、足りなければ戻る（2026-12-28 Akiさん） -->
-<div class="pull-members" id="pullm" aria-hidden="true"><div><img src="assets/img/logo-motif.png?v=5520a973" alt="MOTIF"><span lang="en">MEMBERS</span></div></div>
-<style>.pull-members{position:fixed;inset:0;z-index:-1;background:#fff;display:flex;align-items:center;justify-content:center;visibility:hidden}
-body.pulling .pull-members{visibility:visible}
-.pull-members div{position:absolute;left:50%;top:calc(var(--pull,0px) / 2);transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-.pull-members img{height:16px;width:auto}
-.pull-members span{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:18.75px;font-weight:400;letter-spacing:.14em;color:#8e8e93;line-height:1;position:relative;bottom:1px}
-body.pulling .site-header{box-shadow:0 -1px 0 #e5e5e5,0 -14px 28px rgba(0,0,0,.06)}
-body.pulling>:not(.pull-members):not(script):not(style){transform:translateY(var(--pull,0px))}
-body.pull-back>:not(.pull-members):not(script):not(style){transition:transform .26s cubic-bezier(.3,.8,.3,1)}
+<!-- いちばん上からさらに上へスクロールすると、裏からメンバーの入口が出てくる。ふつうのスクロールなので、上へも下へも同じなめらかさで行き来できる。上まで行ききるとメンバーのページへ（2026-12-30 Akiさん） -->
+<div class="mpan" id="mpan" aria-hidden="true"></div>
+<style>
+.mtop{display:block}
+.mpan{position:fixed;inset:0;z-index:-1;background:#fff;display:flex;align-items:center;justify-content:center;visibility:hidden;color:#8e8e93}
+.mpan.on{visibility:visible}
+body>main,body>.site-footer{background:#fff}
+.mpan .lg{width:100%;max-width:380px;margin:0 auto;padding:18vh 22px 40px;box-sizing:border-box;font-family:"Inter Tight","Noto Sans JP",sans-serif}
+.mpan .lgm{display:flex;align-items:center;gap:12px;margin-bottom:64px}
+.mpan .lgm img{height:18px;width:auto;display:block}
+.mpan .lgm span{font-size:11px;font-weight:700;letter-spacing:.28em;color:#8e8e93;line-height:1}
+.mpan .em{display:block;width:100%;border-bottom:1px solid #e0e0e2;padding:10px 0;font-size:16px;line-height:1.8;color:#111113;min-height:1.8em}
+.mpan .em:empty::before{content:"Email address";color:#b0b0b5;letter-spacing:.04em}
+.mpan .go{display:flex;align-items:center;justify-content:center;margin-top:20px;height:48px;border:1px solid #111113;color:#111113;font-weight:700;font-size:11px;letter-spacing:.24em}
+.mpan .fl{background:#d9cfc9 url(/assets/img/more-photography.webp) center/cover no-repeat;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.18);display:flex;align-items:flex-end;padding:7%;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.mpan .fl span{font-family:"Archivo","Inter Tight",sans-serif;font-stretch:75%;font-weight:500;font-size:clamp(22px,3.4vw,44px);line-height:1}
 </style>
-<script>(function(){var b=document.body,pull=0,t=null,y0=null,done=false,H=function(){return innerHeight;};
-function set(v){pull=Math.max(0,v);b.style.setProperty('--pull',pull+'px');b.classList.toggle('pulling',pull>0);}
-function go(){done=true;try{sessionStorage.setItem('mx_top','1');}catch(e){}b.classList.add('pull-back');set(H());setTimeout(function(){location.href='/members/';},270);}
-function back(){b.classList.add('pull-back');set(0);setTimeout(function(){b.classList.remove('pull-back');},280);}
-function end(){if(done)return;if(pull>H()*.2)go();else if(pull>0)back();}
-addEventListener('wheel',function(e){if(done||scrollY>0)return;if(e.deltaY<0||pull>0){b.classList.remove('pull-back');set(pull-e.deltaY*.8);clearTimeout(t);t=setTimeout(end,120);if(pull>0)e.preventDefault();}},{passive:false});
-addEventListener('touchstart',function(e){y0=!done&&scrollY<=0?e.touches[0].clientY:null;b.classList.remove('pull-back');},{passive:true});
-addEventListener('touchmove',function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;if(d>0&&scrollY<=0){set(d*.8);e.preventDefault();}else if(pull>0){set(0);}},{passive:false});
-addEventListener('touchend',function(){if(y0!==null)end();y0=null;},{passive:true});
-addEventListener('pageshow',function(){done=false;b.classList.remove('pull-back');set(0);});
+<script>(function(){var de=document.documentElement,sp=document.getElementById('mtop'),pn=document.getElementById('mpan');if(!sp||!pn||!window.requestAnimationFrame)return;
+try{history.scrollRestoration='manual';}catch(e){}
+var H=0,W=innerWidth,touch=false,t=null,auto=false,gone=false,me=false,em='';
+try{me=!!localStorage.getItem('motif_portal_token');em=localStorage.getItem('motif_portal_token_email')||'';}catch(e){}
+var lg=pn.innerHTML;
+function draw(){if(me){var h=Math.round(Math.min(innerHeight*.74,innerWidth*.86*4/3)),w=Math.round(h*3/4);pn.innerHTML='<div class="fl" lang="en" style="width:'+w+'px;height:'+h+'px"><span>THE PAST<br>KNOWS<br>EVERYTHING.</span></div>';}
+else{pn.innerHTML='<div class="lg" lang="en"><div class="lgm"><img src="/assets/img/logo-motif.png" alt=""><span>MEMBERS</span></div><div class="em"></div><div class="go">SEND CODE</div></div>';pn.querySelector('.em').textContent=em;}}
+function size(){H=Math.round(innerHeight);sp.style.height=H+'px';window.__mtop=H;}
+function to(y){try{scrollTo({top:y,left:0,behavior:'instant'});}catch(e){scrollTo(0,y);}}
+function show(){pn.classList.toggle('on',scrollY<H-1);}
+function enter(){if(gone)return;gone=true;try{sessionStorage.setItem('mx_top','1');}catch(e){}location.href='/members/';}
+function glide(y,ms){auto=true;var y0=scrollY,s=0;function f(n){if(!s)s=n;var k=Math.min(1,(n-s)/ms),e=1-Math.pow(1-k,3);to(Math.round(y0+(y-y0)*e));show();if(k<1)requestAnimationFrame(f);else{auto=false;if(y<=0)enter();}}requestAnimationFrame(f);}
+function settle(){if(auto||touch||gone)return;var y=scrollY;if(y<=1)return enter();if(y<H)glide(y<H*.5?0:H,y<H*.5?320:420);}
+draw();size();
 var bk=false;try{bk=!!sessionStorage.getItem('mx_back');sessionStorage.removeItem('mx_back');}catch(e){}
-if(bk){document.documentElement.classList.remove('intro-on');set(H());requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('pull-back');set(0);setTimeout(function(){b.classList.remove('pull-back');},300);});});}})();</script>
-<script src="assets/js/main.js?v=b2867338"></script>
+if(bk){de.classList.remove('intro-on');to(0);show();setTimeout(function(){glide(H,750);},60);}
+else if(!(location.hash&&location.hash.length>1))to(H);
+show();
+addEventListener('scroll',function(){show();if(auto)return;clearTimeout(t);t=setTimeout(settle,150);},{passive:true});
+addEventListener('touchstart',function(){touch=true;},{passive:true});
+addEventListener('touchend',function(){touch=false;clearTimeout(t);t=setTimeout(settle,150);},{passive:true});
+addEventListener('resize',function(){if(innerWidth===W)return;W=innerWidth;var y=scrollY,o=H;size();draw();if(y>=o)to(y+H-o);show();});
+addEventListener('pageshow',function(e){if(e.persisted){gone=false;to(H);show();}});})();</script>
+<script src="assets/js/main.js?v=mtop1230"></script>
 </body>
 </html>
