@@ -683,7 +683,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='cc14dad224',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='9131482c59',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -2829,12 +2829,25 @@ function ncAiPrep() {
       return step(0);
     });
 }
+/* AI検索で場所の名前が入っていたら、その場所の人（住所）だけに絞る（2026-12-30 Akiさん） */
+var NC_PLACE = (function () {
+  var P = '北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' '), L = [], suf = { '北海道': '', '東京': '都', '京都': '府', '大阪': '府' };
+  P.forEach(function (n) { L.push([n, n === '北海道' ? /北海道|札幌|旭川|函館|小樽|帯広|釧路|苫小牧|北見|千歳/ : n === '京都' ? /京都府|京都市/ : new RegExp(n + (suf[n] !== undefined ? suf[n] : '県') + '|' + n + '市')]); });
+  [['札幌', /札幌/], ['仙台', /仙台/], ['横浜', /横浜/], ['川崎', /川崎/], ['名古屋', /名古屋/], ['神戸', /神戸/], ['博多', /博多|福岡/], ['那覇', /那覇/], ['渋谷', /渋谷/], ['港区', /港区/], ['新宿', /新宿/], ['銀座', /銀座|中央区銀座/],
+   ['パリ', /パリ|paris|france|フランス/i], ['paris', /パリ|paris|france|フランス/i], ['フランス', /パリ|paris|france|フランス/i], ['韓国', /韓国|korea|seoul|ソウル/i], ['ソウル', /韓国|korea|seoul|ソウル/i], ['台湾', /台湾|taiwan|taipei|台北/i], ['香港', /香港|hong kong/i], ['上海', /上海|shanghai/i], ['ニューヨーク', /ニューヨーク|new york|ny /i], ['ロンドン', /ロンドン|london/i]].forEach(function (x) { L.push(x); });
+  return L;
+})();
+function ncPlaceOf(q) {   // 例：「北海道」「札幌」「大阪」「パリ」。東京都の「京都」は数えない
+  var t = String(q || '').toLowerCase().replace(/東京都/g, '東京'), hit = [];
+  NC_PLACE.forEach(function (x) { var w = x[0].toLowerCase(); if (w === '京都' && !/(^|[^東])京都/.test(t)) return; if (t.indexOf(w) > -1 && !hit.some(function (h) { return h[0] === x[0]; })) hit.push(x); });
+  return hit;
+}
 function ncAiMode(draw) {   // いまAIの結果を見ているかを、ボタンの色と帯ではっきり見せる（2026-12-30 Akiさん）
   var b = $('nai'), on = !!NC.ai, w = $('naion'); if (!b) return;
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
   if (!on) { if (w) w.remove(); return; }
   if (!w) { w = document.createElement('div'); w.id = 'naion'; w.className = 'naion'; b.closest('.srch').insertAdjacentElement('afterend', w); }
-  w.innerHTML = '<b lang="en">AI</b><span>AI検索の結果です。意味の近い順に' + NC.ai.length + '人</span><button type="button">ふつうの検索に戻す</button>';
+  w.innerHTML = '<b lang="en">AI</b><span>AI検索の結果です。' + (NC.aiPlace ? esc(NC.aiPlace) + 'の人だけ、' : '') + '意味の近い順に' + NC.ai.length + '人</span><button type="button">ふつうの検索に戻す</button>';
   w.querySelector('button').onclick = function () { NC.ai = null; draw(); ncAiMode(draw); };
 }
 function ncAi(q, draw) {
@@ -2852,9 +2865,11 @@ function ncAi(q, draw) {
       var k = terms.length ? terms.filter(function (t) { return tx.indexOf(t) > -1 || (NC_AI_SYN[t] || []).some(function (y) { return tx.indexOf(y) > -1; }); }).length / terms.length : 0;
       return [0.6 * Math.max(0, (sem[i] - mid) / ((top - mid) || 1)) + k, String(c.id)];
     }).sort(function (a, b) { return b[0] - a[0]; });
+    var pl = ncPlaceOf(q); NC.aiPlace = pl.map(function (x) { return x[0]; }).join('・');
+    if (pl.length) { var byId = {}; L.forEach(function (c) { byId[String(c.id)] = c; }); sc = sc.filter(function (x) { var c = byId[x[1]], ad = [c['住所'], c['会社名']].join(' '); return pl.some(function (p) { return p[1].test(ad); }); }); }
     var best = sc.length ? sc[0][0] : 0;
-    NC.ai = sc.filter(function (x, i) { return x[0] >= Math.max(0.3, best * 0.55) || i < 5 && x[0] > 0.25; }).slice(0, 40).map(function (x) { return x[1]; });
-    end(); if (!NC.ai.length) { NC.ai = null; ncAiMode(draw); alertBox('AIでも見つかりませんでした。言葉を変えてみてください'); return; } draw(); ncAiMode(draw);
+    NC.ai = (pl.length && sc.length <= 40 ? sc : sc.filter(function (x, i) { return x[0] >= Math.max(0.3, best * 0.55) || i < 5 && x[0] > 0.25; })).slice(0, 40).map(function (x) { return x[1]; });
+    end(); if (!NC.ai.length) { NC.ai = null; ncAiMode(draw); alertBox((NC.aiPlace ? NC.aiPlace + 'の名刺は見つかりませんでした' : 'AIでも見つかりませんでした。言葉を変えてみてください')); return; } draw(); ncAiMode(draw);
   }).catch(function (e) { end(); NC.ai = null; alertBox(/AI_SLOW/.test(String(e && e.message || e)) ? 'AI検索に時間がかかりすぎました。少し待ってから、もう一度押してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
 }
 function ncRun(fn) {   // 名刺の鍵が古くなっていたら、メンバーページのログインで取り直して一度だけやり直す（別のログインはさせない）
