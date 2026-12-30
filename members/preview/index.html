@@ -1075,7 +1075,17 @@ function pickLoad() {
   if (!$('pk') || !pickWide() && !pickOn()) return;
   var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (PICK && PICK.day === day) return pickDraw();
-  run('ptPick', tok(), B.as, B.k).then(function (r) { PICK = r; PICK.day = day; pickDraw(); }).catch(pickNone);
+  /* 社内のニュース一覧（Slack の #news-*）から毎朝集めた記事を、今日の分に混ぜる（2026-12-30 Akiさん） */
+  var nw = window.fetch ? fetch('/members/news.json?d=' + day).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([run('ptPick', tok(), B.as, B.k).catch(function () { return null; }), nw]).then(function (a) {
+    var r = a[0], n = a[1] && a[1].L || [];
+    if (!r && !n.length) return pickNone();
+    r = r || { L: [], n: 0 }; var L = r.L || [], m = r.m || L.length, u = {};
+    L.forEach(function (o) { u[o.u] = 1; });
+    n = n.filter(function (o) { return o.u && o.i && !u[o.u] && (u[o.u] = 1); });
+    r.L = L.slice(0, m).concat(n, L.slice(m)); r.m = m + n.length; r.n = r.n || 0;
+    PICK = r; PICK.day = day; pickDraw();
+  });
 }
 function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
