@@ -505,3 +505,17 @@ video::-webkit-media-controls { display: none !important; }
 .r-sub:lang(en) { line-height: 1.3; }
 /* 小さい英字のラベルも、見出しと同じ幅の狭いグロテスク（2026-12-29 Akiさん「かえて」） */
 .r-note { font-family: "Archivo", "Inter Tight", "Noto Sans JP", sans-serif; font-stretch: 75%; font-weight: 500; letter-spacing: .1em; }
+
+/* ヘッダーのMOTIFロゴを、メンバーのページのロゴと同じ位置・同じ大きさにそろえる（2026-12-30 Akiさん）
+   スマホ：左20px・上29.5px・高さ17px（メンバーのホームの上のロゴ）／PC：左26px・上30px・高さ18px（メンバーの左の列のロゴ） */
+@media (max-width: 760px) {
+  .header-inner { height: 76px; }
+  .site-header .logo-img { height: 17px; }
+  .site-header .logo-block { margin-left: -8px; }
+  .menu { inset: 76px 0 0 0; }
+}
+@media (min-width: 1024px) {
+  .header-inner { height: 78px; }
+  .site-header .logo-img { height: 18px; }
+  .site-header .logo-block { margin-left: calc(26px - var(--gutter)); }
+}
