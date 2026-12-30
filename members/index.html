@@ -653,7 +653,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='545bc2bace',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='40f57624b2',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>
@@ -1075,7 +1075,17 @@ function pickLoad() {
   if (!$('pk') || !pickWide() && !pickOn()) return;
   var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (PICK && PICK.day === day) return pickDraw();
-  run('ptPick', tok(), B.as, B.k).then(function (r) { PICK = r; PICK.day = day; pickDraw(); }).catch(pickNone);
+  /* 社内のニュース一覧（Slack の #news-*）から毎朝集めた記事を、今日の分に混ぜる（2026-12-30 Akiさん） */
+  var nw = window.fetch ? fetch('/members/news.json?d=' + day).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([run('ptPick', tok(), B.as, B.k).catch(function () { return null; }), nw]).then(function (a) {
+    var r = a[0], n = a[1] && a[1].L || [];
+    if (!r && !n.length) return pickNone();
+    r = r || { L: [], n: 0 }; var L = r.L || [], m = r.m || L.length, u = {};
+    L.forEach(function (o) { u[o.u] = 1; });
+    n = n.filter(function (o) { return o.u && o.i && !u[o.u] && (u[o.u] = 1); });
+    r.L = L.slice(0, m).concat(n, L.slice(m)); r.m = m + n.length; r.n = r.n || 0;
+    PICK = r; PICK.day = day; pickDraw();
+  });
 }
 function pickHas(u) { return (CASES || []).some(function (x) { return (x.links || []).indexOf(u) >= 0; }); }
 function plusSvg(has) { return '<svg viewBox="0 0 24 24"><path d="' + (has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14') + '"/></svg>'; }
