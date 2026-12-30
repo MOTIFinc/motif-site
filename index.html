@@ -24,7 +24,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MOTIF", "url": "https://motif-tokyo.com/", "logo": "https://motif-tokyo.com/assets/img/logo-motif.png?v=5520a973", "email": "contact@motif-tokyo.com", "description": "パリと東京を拠点に活動するクリエイティブチーム。ビジュアル制作・SNS運用・イベント企画。", "areaServed": ["JP", "FR"]}</script>
   <link rel="alternate" hreflang="ja" href="https://motif-tokyo.com/">
   <link rel="alternate" hreflang="en" href="https://motif-tokyo.com/en/">
-<script id="fresh">(function(){var v='2a11cabeb1',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='289b7bbd40',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head>
 <body>
 
@@ -336,9 +336,9 @@ try{history.scrollRestoration='manual';}catch(e){}
 var H=0,W=innerWidth,me=false,em='',fr=null;
 try{me=!!localStorage.getItem('motif_portal_token');em=localStorage.getItem('motif_portal_token_email')||'';}catch(e){}
 function draw(){var k=pn.querySelector('.ph');if(k)k.remove();k=document.createElement('div');k.className='ph';
-if(me){var h=Math.round(Math.min(innerHeight*.74,innerWidth*.86*4/3)),w=Math.round(h*3/4);k.innerHTML='<div class="fl" lang="en" style="width:'+w+'px;height:'+h+'px"><span style="white-space:nowrap">THE PAST KNOWS EVERYTHING.</span></div>';}
+if(me){var h=Math.round(Math.min(innerHeight*.74,innerWidth*.86*927/581)),w=Math.round(h*581/927);k.innerHTML='<div class="fl" lang="en" style="width:'+w+'px;height:'+h+'px"><span style="white-space:nowrap">THE PAST KNOWS EVERYTHING.</span></div>';}
 else{k.innerHTML='<div class="lg" lang="en"><div class="lgm"><img src="/assets/img/logo-motif.png?v=5520a973" alt=""><span>MEMBERS</span></div><div class="em"></div><div class="go">SEND CODE</div></div>';k.querySelector('.em').textContent=em;}
-pn.insertBefore(k,pn.firstChild);if(me){var t=k.querySelector('.fl span'),fit=function(){var b=t.parentNode,W=b.offsetWidth;b.style.padding='0';t.style.position='absolute';t.style.left=t.style.right='0';t.style.top=(W*.07)+'px';t.style.textAlign='center';t.style.fontSize=(W*.042)+'px';t.style.letterSpacing='.02em';t.style.opacity='.92';};fit();}}
+pn.insertBefore(k,pn.firstChild);if(me){var t=k.querySelector('.fl span'),fit=function(){var b=t.parentNode,W=b.offsetWidth;b.style.padding='0';t.style.position='absolute';t.style.left=t.style.right='0';t.style.top=(W*.05)+'px';t.style.textAlign='center';t.style.fontSize=(W*.042)+'px';t.style.letterSpacing='.02em';t.style.opacity='.92';};fit();}}
 function size(){H=Math.round(innerHeight);sp.style.height=H+'px';window.__mtop=H;}
 function to(y){try{scrollTo({top:y,left:0,behavior:'instant'});}catch(e){scrollTo(0,y);}}
 /* 入口に入りかけたら、メンバーのページを裏で読み込む（ふだんの来訪者には読み込まない） */
