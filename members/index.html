@@ -288,7 +288,7 @@ details ol{font-size:13px;color:var(--sub);margin:10px 0 0 18px;line-height:1.8}
 .art{display:block;margin:6px 0 0;color:inherit;text-decoration:none}
 .art .fr{height:clamp(220px,calc(100svh - 320px),640px);display:flex;align-items:center;justify-content:center}
 .art .fr img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0;box-shadow:0 12px 32px rgba(0,0,0,.14);opacity:0;transition:opacity .8s}
-.art-fl .fr{display:flex;align-items:center;justify-content:center;container-type:size}.flw{width:min(100cqw,75cqh);aspect-ratio:3/4;flex:none;background:#d9cfc9 url(/assets/img/more-photography.webp?v=042b97f7) center/cover no-repeat;position:relative;container-type:inline-size;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.18)}.flw span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Archivo","Inter Tight","Noto Sans JP",sans-serif;font-stretch:75%;font-weight:500;font-size:4.2cqw;line-height:1;letter-spacing:.02em;opacity:.92}
+.art-fl .fr{display:flex;align-items:center;justify-content:center;container-type:size}.flw{width:min(100cqw,75cqh);aspect-ratio:3/4;flex:none;background:#d9cfc9 url(/assets/img/more-photography.webp?v=042b97f7) center/cover no-repeat;position:relative;container-type:inline-size;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.18)}.nrow .ncp{flex:none;margin-left:auto;padding:4px 8px;border:1px solid var(--line);background:none;color:var(--sub);font-size:10px;line-height:1;cursor:pointer}.srch .nai{flex:none;height:26px;padding:0 10px;border:1px solid var(--ink);background:none;color:var(--ink);font:700 10px/1 "Inter Tight",sans-serif;letter-spacing:.14em;cursor:pointer}.srch .nai.wait{opacity:.4}.flw span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Archivo","Inter Tight","Noto Sans JP",sans-serif;font-stretch:75%;font-weight:500;font-size:4.2cqw;line-height:1;letter-spacing:.02em;opacity:.92}
 
 .art .fr img.on{opacity:1}
 .art .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:12px 2px 0;font-size:11px;color:var(--sub);opacity:.85;line-height:1.5}
@@ -676,7 +676,7 @@ table.rf{width:100%;border-collapse:collapse;font-size:13px}.rf th,.rf td{paddin
 .tl-pin{position:absolute;right:8px;top:38px;z-index:3;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tl-fix{border-left:3px solid #e5484d;background:rgba(229,72,77,.08);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6}.tl-fix b{display:block;color:#e5484d;font-weight:700;margin-bottom:2px}.tl-fix span{display:block}.tl-ph{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px}.tl-ph:empty{display:none}.tl-ph span{aspect-ratio:3/4;background:var(--soft);overflow:hidden;scroll-snap-align:start}.tl-ph img{width:100%;height:100%;object-fit:cover;display:block}.tl-go{display:block;margin:8px 2px 0;font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lgf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500&family=Inter+Tight:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
-<script id="fresh">(function(){var v='780927042e',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
+<script id="fresh">(function(){var v='6084d0d6ff',p=location.pathname.replace(/index\.html$/,''),k='fresh:'+p;if(/[?&]b=/.test(location.search)&&window.URL&&history.replaceState){var u=new URL(location.href);u.searchParams.delete('b');history.replaceState(null,'',u)}if(!window.fetch)return;fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var n=j[p];if(n&&n!==v&&sessionStorage.getItem(k)!==n){sessionStorage.setItem(k,n);var u=new URL(location.href);u.searchParams.set('b',n);location.replace(u)}})['catch'](function(){})})();</script>
 </head><body>
 <div id="root"><div class="loading"></div></div>
 <script>/* 読み込み中の表示は花の写真（THE PAST KNOWS EVERYTHING.）。ホームが出たら、上へ流れて消え、下から絵が上がってくる（2026-12-30 Akiさん） */
@@ -2776,6 +2776,18 @@ function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）�
   });
   (d.tools || []).forEach(function (t) { if (!NC.k && t._k) { NC.k = t._k; NC.url = t._u || ''; } });
 }
+/* 名刺のAI検索（Gemini・無料の範囲だけ）。別の Apps Script（motif-ai.gs）が鍵を持つ。ここが空のあいだはボタンを出さない（2026-12-30 Akiさん） */
+var NC_AI = '';
+function ncAi(q, draw) {
+  q = String(q || '').trim(); if (!q || !NC_AI) return;
+  var b = $('nai'); if (b) { b.disabled = true; b.classList.add('wait'); }
+  fetch(NC_AI, { method: 'POST', body: JSON.stringify({ k: NC.k, q: q }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (b) { b.disabled = false; b.classList.remove('wait'); }
+    if (j.error) throw new Error(j.error);
+    var x = j.result || {}; if (x.limit) { NC.ai = null; alertBox(x.msg || 'いまはAI検索が使えません'); return; }
+    NC.ai = (x.ids || []).map(String); draw();
+  }).catch(function (e) { if (b) { b.disabled = false; b.classList.remove('wait'); } alertBox(/LOGIN/.test(String(e && e.message || e)) ? 'ページを読み込み直してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
+}
 function ncRun(fn) {   // 名刺の鍵が古くなっていたら、メンバーページのログインで取り直して一度だけやり直す（別のログインはさせない）
   var a = Array.prototype.slice.call(arguments, 1), go = function () { return run.apply(null, [fn, NC.k].concat(a)); };
   return go().catch(function (e) { if (!/LOGIN/.test(String(e && e.message || e))) throw e; return ncRenew().then(go).catch(function (e2) { throw /LOGIN/.test(String(e2 && e2.message || e2)) ? new Error('名刺を開けませんでした。ページを読み込み直してください。') : e2; }); });
@@ -2802,7 +2814,7 @@ function cardsView() {
   var tabs = [['all', 'すべて'], ['mine', '自分が会った人'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け'], ['dupes', '重複かも']];
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Name Card<small class="cb-d">名刺を撮って、あとから探す</small></b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small>' + '' + '</span></div>' +
-    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off"></label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
+    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off">' + (NC_AI ? '<button type="button" class="nai" id="nai" lang="en" title="AIで探す（例：札幌でイベントをやっている人）">AI</button>' : '') + '</label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
     '<div id="nl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'mcard')); document.body.classList.add('dock'); bindDock(); markDock('mcard');
   $('bk').onclick = function () { home(D); };
@@ -2840,7 +2852,8 @@ function cardsView() {
     }).join('') + '</div>' : '<div class="empty">' + (any ? '合う人は、まだ見つかっていません。条件を減らすと見つかるかもしれません。' : 'まだ名刺がありません。Add から登録できます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-n]'), function (el) { el.onclick = function () { cardView(ncFind(el.dataset.n)); }; });
   };
-  $('nq').oninput = function () { NC.q = $('nq').value; draw(); };
+  $('nq').oninput = function () { NC.q = $('nq').value; NC.ai = null; draw(); };
+  if ($('nai')) { $('nai').onclick = function (e) { e.preventDefault(); ncAi($('nq').value, draw); }; $('nq').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ncAi($('nq').value, draw); } }; }
   if (NC.cards) draw();
   ncLoad().then(function () { if (OPEN && OPEN.cards) draw(); }).catch(function (e) { if ($('nl')) $('nl').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
 }
@@ -2849,6 +2862,8 @@ function cardView(c) {
   OPEN = { cardId: c.id }; NAV = 'mcard';
   var st = ncStatus(c), tel = c['携帯'] || c['電話'], url = c['URL'] ? (/^https?:/.test(c['URL']) ? c['URL'] : 'https://' + c['URL']) : '';
   var row = function (k, v, link) { return v ? '<div class="nrow"><span>' + esc(k) + '</span><b>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : esc(v)) + '</b></div>' : ''; };
+  /* 連絡先は、どれもタップひとつでコピーできる（2026-12-30 Akiさん） */
+  var rowc = function (k, v, link) { return v ? '<div class="nrow"><span>' + esc(k) + '</span><b>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : esc(v)) + '</b><button type="button" class="ncp" data-ncp="' + esc(v) + '">コピー</button></div>' : ''; };
   var grp = function (t, rows) { rows = rows.join(''); return rows ? '<div class="blk"><h3>' + t + '</h3>' + rows + '</div>' : ''; };
   var h = '<div class="wrap mid"><div class="top"><button class="back" id="bk">' + SV.back + 'Name Card</button><img src="' + LOGO + '" alt="MOTIF"></div>';
   h += c.hasFile ? '<div class="gal" id="nimg">' + (NC.thumbs[c.id] ? '<img src="' + NC.thumbs[c.id] + '" alt="">' : '<span class="nph">名刺の画像を読み込み中…</span>') + '</div>' : '';
@@ -2859,17 +2874,27 @@ function cardView(c) {
   if (c['メール']) A.push('<a class="pill" href="mailto:' + esc(c['メール']) + '">メール</a>');
   if (c['住所']) A.push('<a class="pill" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c['住所']) + '" target="_blank" rel="noopener">地図' + SV.ext + '</a>');
   if (url) A.push('<a class="pill" href="' + esc(url) + '" target="_blank" rel="noopener">サイト' + SV.ext + '</a>');
+  A.push('<button class="pill" id="nsl">Slack用にコピー</button>');
   A.push('<button class="pill pri" id="ned">編集</button>');
   h += '<div class="acts nc">' + A.join('') + '</div>';
   if (st === 'pending' && NC.owner) h += '<div class="blk key"><h3>どちらに振り分けますか？</h3><div class="acts" style="margin-top:6px"><button class="pill pri" data-r="motif">MOTIF（社用）</button></div></div>';
   h += ntBlock(c);
   h += grp('会ったときのこと', [row('会った日', String(c['会った日'] || '').replace(/-/g, '/')), row('会った人', c['会った人']), row('きっかけ・場所', c['きっかけ・場所']), row('交換方法', c['交換方法']), row('LINE・SNS', c['LINE・SNS']), row('メモ', c['メモ'])]);
-  h += grp('連絡先', [row('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), row('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), row('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), row('住所', c['住所']), row('URL', c['URL'], url)]);
+  h += grp('連絡先', [rowc('メール', c['メール'], c['メール'] ? 'mailto:' + c['メール'] : ''), rowc('電話', c['電話'], c['電話'] ? 'tel:' + String(c['電話']).replace(/[^\d+]/g, '') : ''), rowc('携帯', c['携帯'], c['携帯'] ? 'tel:' + String(c['携帯']).replace(/[^\d+]/g, '') : ''), rowc('住所', c['住所']), rowc('URL', c['URL'], url)]);
   h += grp('登録', [row('登録日', String(c['登録日'] || '').replace(/-/g, '/')), row('受け取った人', c['受け取った人'])]);
   h += (dqMay('card') ? '<button class="delc" id="ndel">この名刺を削除</button>' : B.as ? '' : dqBtn('dqn')) + '</div>';
   paint(h);
   $('bk').onclick = cardsView;
   $('ned').onclick = function () { cardEdit(c); };
+  var cp = function (t, b, done) { var ok = function () { var o = b.textContent; b.textContent = done || 'コピーしました'; setTimeout(function () { b.textContent = o; }, 1600); };
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok).catch(function () { prompt('コピーしてください', t); }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ncp]'), function (b) { b.onclick = function (e) { e.preventDefault(); cp(b.dataset.ncp, b); }; });
+  /* Slack に貼る用：名前と会社を太字の1行目に、あとは入っている項目だけ（自動で送ることはしない） */
+  $('nsl').onclick = function () {
+    var L = ['*' + ncName(c) + '*' + ([c['会社名'], c['部署・役職']].filter(Boolean).length ? '（' + [c['会社名'], c['部署・役職']].filter(Boolean).join(' / ') + '）' : '')];
+    [['サイト', url], ['メール', c['メール']], ['電話', c['携帯'] || c['電話']], ['住所', c['住所']], ['SNS', c['LINE・SNS']], ['会った場所', c['きっかけ・場所']], ['メモ', c['メモ']]].forEach(function (x) { if (x[1]) L.push(x[0] + '：' + String(x[1]).replace(/\s*\n\s*/g, ' ')); });
+    cp(L.join('\n'), $('nsl'), 'コピーしました。Slackに貼ってください');
+  };
   if ($('ntfix')) $('ntfix').onclick = function () { ntFix(c); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.onclick = function () {
     b.disabled = true; ncRun('appRoute', c.id, b.dataset.r).then(function (res) { ncSet(res); cardView(ncFind(c.id) || c); }).catch(function (e) { b.disabled = false; alertBox(e); }); }; });
@@ -2967,6 +2992,7 @@ function ntPass(c, skip) { var t = ntOf(c); return NF.every(function (g) { var v
 function ntOn() { return NF.reduce(function (n, g) { return n + (NC.f[g[0]] || []).length; }, 0); }
 /* skip：この項目の絞り込みだけ外して数える（選ぶ画面の人数） */
 function ntList(skip) {
+  if (NC.ai) { var by = {}; (NC.cards || []).forEach(function (c) { by[String(c.id)] = c; }); return NC.ai.map(function (id) { return by[id]; }).filter(Boolean); }   // AI検索の結果は、合う順のまま
   var q = ntNorm(NC.q).split(/\s+/).filter(Boolean), s = ntSit();
   return (NC.cards || []).filter(function (c) {
     if (NC.tab === 'mine' ? !ntMine(c) : NC.tab !== 'all' && ncStatus(c) !== NC.tab) return false;
