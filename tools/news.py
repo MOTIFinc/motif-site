@@ -167,12 +167,15 @@ def main():
                 if 'news.google.com' in u:
                     u = gnews(u)
                     if not u: why['gnews'] = why.get('gnews', 0) + 1; continue
-                if x['src'] or 'bing.com' in x['u'] or 'news.google.com' in x['u']:
-                    s = x['src'] or urllib.parse.urlparse(u).hostname
+                if x['src'] or 'bing.com' in x['u'] or 'news.google.com' in x['u']:   # そのサイトの記事ならサイトの名前、ほかのサイトの記事なら記事の出どころの名前
+                    hh = (urllib.parse.urlparse(u).hostname or '').replace('www.', '')
+                    if not (home and hh.endswith((urllib.parse.urlparse(home).hostname or '-').replace('www.', ''))):
+                        s = x['src'] or hh
                     if x['src']: x['t'] = re.sub(r'\s+-\s+' + re.escape(x['src']) + r'$', '', x['t'])
                 i0 = x['i']; u2, i = og(u)
                 if i: u = u2
                 else: i = i0
+                if i.startswith('http://'): i = 'https://' + i[7:]   # サイトは https なので、写真も https で読む
                 if not i or not i.startswith('http'): why['nophoto'] = why.get('nophoto', 0) + 1; continue
                 if u in seen: continue
                 seen.add(u); got += 1
