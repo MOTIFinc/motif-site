@@ -1613,7 +1613,7 @@ function prefetchMore() {
     r.people.forEach(function (p) { var f = csPics(p)[0]; if (f && !CS_IMG[f.s]) { CS_IMG[f.s] = csSs(f.s); if (!CS_IMG[f.s]) { delete CS_IMG[f.s]; ids.push(f.s); } } });
     csFetch(ids);   // 全員分を、4枚ずつ、いくつも同時に読む
   }).catch(function () {});
-  if (NC.k) (NC.cards ? Promise.resolve() : ncLoad()).then(function () { (NC.cards || []).filter(function (c) { return c.hasFile; }).slice(0, 40).forEach(function (c, i) { setTimeout(function () { ncThumb(c.id).catch(function () {}); }, i * 150); }); }).catch(function () {});
+  if (NC.k) (NC.cards ? Promise.resolve() : ncLoad()).then(function () { (NC.cards || []).filter(function (c) { return c.hasFile; }).slice(0, 40).forEach(function (c, i) { setTimeout(function () { ncThumb(c.id).catch(function () {}); }, i * 150); }); ncAiWarm(7000); }).catch(function () {});
 }
 /* Case Book はホームを開いた時点で裏で読んでおく（タップした瞬間に出る） */
 function prefetchCases() {
@@ -2807,7 +2807,7 @@ function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）�
   (d.tools || []).forEach(function (t) { if (!NC.k && t._k) { NC.k = t._k; NC.url = t._u || ''; } });
 }
 /* 名刺のAI検索：この端末のブラウザの中で動く小さなAI（日本語向けの ruri-v3-30m）で、意味の近い名刺を探す。お金はかからない。
-   「AI」を押したときだけ読み込む（約45MB、初回だけ。あとはブラウザに残る）。名刺ごとの数値は、この端末の中（IndexedDB）にだけ置く。
+   AIは最初からオンで、名刺を読んだあと裏で準備する（約45MB、初回だけ。あとはブラウザに残る）。切れば何も読み込まない。名刺ごとの数値は、この端末の中（IndexedDB）にだけ置く。
    使うのは会社名、部署・役職、住所の市区町村まで、きっかけ、メモ。電話、メール、URLは使わない。言葉が合う名刺も足して並べる（2026-12-30 Akiさん） */
 var NC_AI = 'local';
 var NCX = { ex: null, v: null, busy: 0 };
@@ -2821,29 +2821,65 @@ function ncAiDb(mode, fn) { return new Promise(function (ok) { try { var r = ind
 function ncAiWait(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('AI_SLOW')); }, ms); })]); }
 function ncAiNote(t) { var m = $('naim'); if (!m && t && $('nq')) { m = document.createElement('p'); m.id = 'naim'; m.className = 'naim'; $('nq').closest('.srch').insertAdjacentElement('afterend', m); } if (m) { if (t) m.textContent = t; else m.remove(); } }
 function ncAiEmb(T) { return ncAiWait(NCX.ex(T), 60000).then(function (o) { var d = o.data, out = T.map(function (_, k) { return d.slice(k * NC_AI_DIM, (k + 1) * NC_AI_DIM); }); if (o.dispose) o.dispose(); return out; }); }
-function ncAiLoad() {   // 返すのは「文章の配列 → 数値（平均して長さ1にそろえたもの）」の関数
-  return import(NC_AI_LIB).then(function (m) {
-    m.env.allowLocalModels = false;
-    return Promise.all([m.AutoTokenizer.from_pretrained(NC_AI_TOK, { revision: NC_AI_TOK_REV }), m.AutoModel.from_pretrained(NC_AI_MODEL, { revision: NC_AI_MODEL_REV, dtype: 'q8', device: 'wasm' })]).then(function (r) {
-      return function (T) { var enc = r[0](T, { padding: true, truncation: true, max_length: 512 }); return r[1](enc).then(function (o) { var h = o.last_hidden_state, a = m.mean_pooling(h, enc.attention_mask), v = a.normalize(2, -1); if (h.dispose) h.dispose(); if (a.dispose) a.dispose(); return v; }); };
+function ncAiOn() { return !!NC_AI && ls('motif_ai_off') !== '1'; }   // 最初はオン。切ったことはこの端末に覚える（2026-12-31 Akiさん）
+function ncAiWorker() {   // ここは別のスレッドで動く（文字の入力やスクロールを止めない）
+  var ready = null;
+  self.onmessage = function (e) {
+    var d = e.data, C = d.cfg;
+    ready = ready || import(C.lib).then(function (m) {
+      m.env.allowLocalModels = false;
+      return Promise.all([m.AutoTokenizer.from_pretrained(C.tok, { revision: C.tokRev }), m.AutoModel.from_pretrained(C.model, { revision: C.modelRev, dtype: 'q8', device: 'wasm' })]).then(function (r) {
+        return function (T) { var enc = r[0](T, { padding: true, truncation: true, max_length: 512 }); return r[1](enc).then(function (o) { var h = o.last_hidden_state, a = m.mean_pooling(h, enc.attention_mask), v = a.normalize(2, -1), out = v.data.slice(); [h, a, v].forEach(function (t) { if (t.dispose) t.dispose(); }); return out; }); };
+      });
     });
+    ready.then(function (run) { return d.T.length ? run(d.T) : new Float32Array(0); })
+      .then(function (a) { self.postMessage({ id: d.id, data: a }, [a.buffer]); })
+      .catch(function (er) { ready = null; self.postMessage({ id: d.id, err: String(er && er.message || er) }); });
+  };
+}
+function ncAiLoad() {   // 返すのは「文章の配列 → 数値（平均して長さ1にそろえたもの）」の関数
+  return new Promise(function (ok, no) {
+    var url = URL.createObjectURL(new Blob(['(' + ncAiWorker.toString() + ')()'], { type: 'text/javascript' })), w = new Worker(url), wait = {}, n = 0;
+    var cfg = { lib: NC_AI_LIB, model: NC_AI_MODEL, modelRev: NC_AI_MODEL_REV, tok: NC_AI_TOK, tokRev: NC_AI_TOK_REV };
+    var fail = function (er) { Object.keys(wait).forEach(function (k) { wait[k][1](er); delete wait[k]; }); };
+    var ask = function (T) { return new Promise(function (ok2, no2) { var id = ++n; wait[id] = [ok2, no2]; w.postMessage({ id: id, T: T, cfg: cfg }); }); };
+    w.onmessage = function (e) { var d = e.data, p = wait[d.id]; if (!p) return; delete wait[d.id]; if (d.err) p[1](new Error(d.err)); else p[0]({ data: d.data }); };
+    w.onerror = function () { fail(new Error('AI_WORKER')); };
+    NCX.w = w; NCX.fail = fail;
+    ask([]).then(function () { ok(ask); }, function (er) { w.terminate(); no(er); });
   });
+}
+function ncAiStop() {   // AIを切ったら、準備も止めて手放す
+  if (NCX.w) { NCX.w.terminate(); NCX.w = null; } if (NCX.fail) { NCX.fail(new Error('AI_OFF')); NCX.fail = null; }
+  NCX.ex = null; NCX.loading = null; NCX.ready = 0;
 }
 function ncAiTidy() {   // 前のAI（multilingual-e5-small、約135MB）がこの端末に残っていれば消す
   try { indexedDB.deleteDatabase('motif_nc_ai'); if (window.caches) caches.open('transformers-cache').then(function (c) { return c.keys().then(function (K) { return Promise.all(K.filter(function (k) { return k.url.indexOf('/Xenova/multilingual-e5-small/') > -1; }).map(function (k) { return c.delete(k); })); }); })['catch'](function () {}); } catch (e) {}
 }
-function ncAiPrep() { return aiPrep((NC.cards || []).map(ncAiDoc), ncAiNote); }
+function ncAiPrep() {   // 同じ準備を二重に走らせない
+  if (!NCX.p) NCX.p = aiPrep((NC.cards || []).map(ncAiDoc), function (t) { if (NCX.show) ncAiNote(t); }).then(function () { NCX.p = null; NCX.ready = 1; }, function (e) { NCX.p = null; throw e; });
+  return NCX.p;
+}
+function ncAiWarm(ms) {   // AIがオンなら、画面が落ち着いてから裏で準備する（通信を節約する設定の端末ではしない）
+  if (!ncAiOn() || NCX.ready || NCX.warm || !NC.cards || !NC.cards.length || (navigator.connection && navigator.connection.saveData)) return;
+  NCX.warm = setTimeout(function () {
+    if (!ncAiOn()) { NCX.warm = 0; return; }
+    ncAiPrep().then(function () { NCX.warm = 0; if (NCX.after) NCX.after(); }, function () { NCX.warm = 0; });
+  }, ms);
+}
 function aiPrep(TX, note) {   // 名刺・Case Book 共通：文章ごとの数値を用意する（この端末に保存）
   var first = !NCX.ex; note = note || function () {};
-  return (NCX.ex ? Promise.resolve() : (note('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), ncAiLoad().then(function (ex) { NCX.ex = ex; ncAiTidy(); })))
+  return (NCX.ex ? Promise.resolve() : (note('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), NCX.loading || (NCX.loading = ncAiLoad().then(function (ex) { NCX.ex = ex; ncAiTidy(); }, function (e) { NCX.loading = null; throw e; }))))
     .then(function () { if (NCX.v) return; NCX.v = {}; return ncAiDb('readonly', function (st) { var rq = st.openCursor(); rq.onsuccess = function () { var c = rq.result; if (c) { NCX.v[c.key] = c.value; c.continue(); } }; }); })
     .then(function () {
       var need = {};
       TX.forEach(function (t) { var k = ncAiKey(t); if (t && !NCX.v[k]) need[k] = t; });
       var K = Object.keys(need).sort(function (a, b) { return need[a].length - need[b].length; }), done = 0, put = {};
       if (!K.length) return;
+      var save = function () { var P = put; put = {}; return ncAiDb('readwrite', function (st) { Object.keys(P).forEach(function (k) { st.put(P[k], k); }); }); };
       var step = function (i) {
-        if (i >= K.length) return ncAiDb('readwrite', function (st) { Object.keys(put).forEach(function (k) { st.put(put[k], k); }); });
+        if (i >= K.length) return save();
+        if (i && i % 80 === 0) save();   // 途中で閉じても、できた分は残す
         var ch = K.slice(i, i + 8);
         return ncAiEmb(ch.map(function (k) { return '検索文書: ' + need[k]; })).then(function (E) {
           ch.forEach(function (k, n) { NCX.v[k] = put[k] = E[n]; }); done += ch.length;
@@ -2885,20 +2921,24 @@ function aiBand(btn, id, on, text, back) {   // AIの結果を見ているとき
   if (!w) { w = document.createElement('div'); w.id = id; w.className = 'naion'; b.closest('.srch').insertAdjacentElement('afterend', w); }
   w.innerHTML = '<b lang="en">AI</b><span>' + esc(text) + '</span><button type="button">ふつうの検索に戻す</button>'; w.querySelector('button').onclick = back;
 }
-function ncAiMode(draw) {   // いまAIの結果を見ているかを、ボタンの色と帯ではっきり見せる（2026-12-30 Akiさん）
-  var b = $('nai'), on = !!NC.ai, w = $('naion'); if (!b) return;
-  b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
-  if (!on) { if (w) w.remove(); return; }
+function ncAiMode(draw) {   // ボタンはオン・オフ。AIの結果を見ているときは帯を出す（2026-12-31 Akiさん）
+  var b = $('nai'), w = $('naion'); if (!b) return;
+  var use = ncAiOn(); b.classList.toggle('on', use); b.setAttribute('aria-pressed', String(use)); b.title = use ? 'AI検索はオン（押すとオフ）' : 'AI検索はオフ（押すとオン）';
+  if (!NC.ai) { if (w) w.remove(); return; }
   if (!w) { w = document.createElement('div'); w.id = 'naion'; w.className = 'naion'; b.closest('.srch').insertAdjacentElement('afterend', w); }
   w.innerHTML = '<b lang="en">AI</b><span>AI検索の結果です。' + (NC.aiPlace ? esc(NC.aiPlace) + 'の人だけ、' : '') + '意味の近い順に' + NC.ai.length + '人</span><button type="button">ふつうの検索に戻す</button>';
   w.querySelector('button').onclick = function () { NC.ai = null; draw(); ncAiMode(draw); };
 }
-function ncAi(q, draw) {
-  q = String(q || '').trim(); if (!q || NCX.busy) return;
-  if (!NC.cards || !NC.cards.length) { alertBox('名刺を読み込んでいます。少し待ってから、もう一度押してください'); return; }
-  var b = $('nai'); NCX.busy = 1; if (b) { b.disabled = true; b.classList.add('wait'); }
-  var end = function () { NCX.busy = 0; if (b) { b.disabled = false; b.classList.remove('wait'); } ncAiNote(''); };
+function ncAi(q, draw, auto) {   // auto：打ち終わったら勝手に走る分。見つからなくても何も出さない
+  q = String(q || '').trim(); if (!q || !ncAiOn()) return;
+  if (!NC.cards || !NC.cards.length) { if (!auto) alertBox('名刺を読み込んでいます。少し待ってから、もう一度お試しください'); return; }
+  if (NCX.busy) { NCX.next = [q, draw, auto]; return; }
+  var b = $('nai'); NCX.busy = 1; NCX.show = !auto; if (b) b.classList.add('wait');
+  if (!auto && !NCX.ready) ncAiNote('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）');
+  var end = function () { NCX.busy = 0; NCX.show = 0; if (b) b.classList.remove('wait'); ncAiNote(''); var n = NCX.next; NCX.next = null; if (n) ncAi(n[0], n[1], n[2]); };
+  var stale = function () { return !ncAiOn() || !$('nq') || $('nq').value.trim() !== q; };   // 打ち直した・切った・画面を離れた
   ncAiPrep().then(function () { return ncAiEmb(['検索クエリ: ' + q]); }).then(function (E) {
+    if (stale()) return end();
     var qv = E[0], L = NC.cards || [], ql = q.toLowerCase();
     var terms = ql.split(/[\s、,。・／\/]+|やっている|している|やってる|をしている|って|の人|関係|まわり|周り|さん|会社|の|で|を|に|が|と|や|系|人$/).filter(function (t) { return t && t.length >= 2; });
     var sem = L.map(function (c) { var v = NCX.v[ncAiKey(ncAiDoc(c))], a = 0, j; if (!v) return -1; for (j = 0; j < NC_AI_DIM; j++) a += v[j] * qv[j]; return a; });
@@ -2911,9 +2951,10 @@ function ncAi(q, draw) {
     var pl = ncPlaceOf(q); NC.aiPlace = pl.map(function (x) { return x[0]; }).join('・');
     if (pl.length) { var byId = {}; L.forEach(function (c) { byId[String(c.id)] = c; }); sc = sc.filter(function (x) { var c = byId[x[1]], ad = [c['住所'], c['会社名']].join(' '); return pl.some(function (p) { return p[1].test(ad); }); }); }
     var best = sc.length ? sc[0][0] : 0;
-    NC.ai = (pl.length && sc.length <= 40 ? sc : sc.filter(function (x, i) { return x[0] >= Math.max(0.3, best * 0.55) || i < 5 && x[0] > 0.25; })).slice(0, 40).map(function (x) { return x[1]; });
-    end(); if (!NC.ai.length) { NC.ai = null; ncAiMode(draw); alertBox((NC.aiPlace ? NC.aiPlace + 'の名刺は見つかりませんでした' : 'AIでも見つかりませんでした。言葉を変えてみてください')); return; } draw(); ncAiMode(draw);
-  }).catch(function (e) { end(); NC.ai = null; alertBox(/AI_SLOW/.test(String(e && e.message || e)) ? 'AI検索に時間がかかりすぎました。少し待ってから、もう一度押してください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
+    var ids = (pl.length && sc.length <= 40 ? sc : sc.filter(function (x, i) { return x[0] >= Math.max(0.3, best * 0.55) || i < 5 && x[0] > 0.25; })).slice(0, 40).map(function (x) { return x[1]; });
+    if (!ids.length) { NC.ai = null; end(); ncAiMode(draw); if (!auto) alertBox((NC.aiPlace ? NC.aiPlace + 'の名刺は見つかりませんでした' : 'AIでも見つかりませんでした。言葉を変えてみてください')); return; }
+    NC.ai = ids; end(); draw(); ncAiMode(draw);
+  }).catch(function (e) { var old = stale(); end(); if (old || auto) return; NC.ai = null; alertBox(/AI_SLOW/.test(String(e && e.message || e)) ? 'AI検索に時間がかかりすぎました。少し待ってから、もう一度お試しください' : 'AI検索がうまく動きませんでした。ふつうの検索で探してください'); });
 }
 function ncRun(fn) {   // 名刺の鍵が古くなっていたら、メンバーページのログインで取り直して一度だけやり直す（別のログインはさせない）
   var a = Array.prototype.slice.call(arguments, 1), go = function () { return run.apply(null, [fn, NC.k].concat(a)); };
@@ -2941,7 +2982,7 @@ function cardsView() {
   var tabs = [['all', 'すべて'], ['mine', '自分が会った人'], ['motif', 'MOTIF（社用）'], ['private', '自分だけ'], ['pending', '未振り分け'], ['dupes', '重複かも']];
   var h = '<div class="wrap wide"><div class="top"><img src="' + LOGO + '" alt="MOTIF" id="bk" role="button" title="ホーム" style="cursor:pointer"></div>' +
     '<div class="cb-h"><b>Name Card<small class="cb-d">名刺を撮って、あとから探す</small></b><span style="display:flex;align-items:center;gap:10px"><small id="cn"></small>' + '' + '</span></div>' +
-    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off">' + (NC_AI ? '<button type="button" class="nai" id="nai" lang="en" title="AIで探す（例：札幌でイベントをやっている人）">AI</button>' : '') + '</label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
+    '<label class="srch">' + SV.find + '<input id="nq" type="search" placeholder="名前、会社、「ホテル 広報」など" autocomplete="off">' + (NC_AI ? '<button type="button" class="nai" id="nai" lang="en">AI</button>' : '') + '</label><div class="nbar"><div class="tagrow" id="ntab"></div></div><div id="ntf"></div>' +
     '<div id="nl">' + ML('読み込み中') + '</div></div>';
   paint(h + dockHtml(D, 'mcard')); document.body.classList.add('dock'); bindDock(); markDock('mcard');
   $('bk').onclick = function () { home(D); };
@@ -2983,11 +3024,16 @@ function cardsView() {
     }).join('') + '</div>' : '<div class="empty">' + (any ? '合う人は、まだ見つかっていません。条件を減らすと見つかるかもしれません。' : 'まだ名刺がありません。Add から登録できます。') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-n]'), function (el) { el.onclick = function () { cardView(ncFind(el.dataset.n)); }; });
   };
-  $('nq').oninput = function () { NC.q = $('nq').value; NC.ai = null; draw(); ncAiMode(draw); };
+  var aiT = 0;
+  $('nq').oninput = function () { NC.q = $('nq').value; NC.ai = null; draw(); ncAiMode(draw); clearTimeout(aiT); if (ncAiOn() && NCX.ready && NC.q.trim().length >= 2) aiT = setTimeout(function () { ncAi(NC.q, draw, true); }, 700); };
   ncAiMode(draw);
-  if ($('nai')) { $('nai').onclick = function (e) { e.preventDefault(); ncAi($('nq').value, draw); }; $('nq').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ncAi($('nq').value, draw); } }; }
+  if ($('nai')) {
+    $('nai').onclick = function (e) { e.preventDefault(); var use = !ncAiOn(); ls('motif_ai_off', use ? '0' : '1'); clearTimeout(aiT); if (!use) { ncAiStop(); NC.ai = null; draw(); ncAiMode(draw); return; } ncAiMode(draw); ncAiWarm(0); if (NC.q.trim()) ncAi(NC.q, draw); };
+    $('nq').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); clearTimeout(aiT); ncAi($('nq').value, draw); } };
+  }
+  NCX.after = function () { if (OPEN && OPEN.cards && !NC.ai && NC.q.trim().length >= 2) ncAi(NC.q, draw, true); };
   if (NC.cards) draw();
-  ncLoad().then(function () { if (OPEN && OPEN.cards) draw(); }).catch(function (e) { if ($('nl')) $('nl').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
+  ncLoad().then(function () { if (OPEN && OPEN.cards) draw(); ncAiWarm(1500); }).catch(function (e) { if ($('nl')) $('nl').innerHTML = '<div class="empty">' + esc(String(e.message || e).replace(/^Error:\s*/, '')) + '</div>'; });
 }
 function cardView(c) {
   if (!c) return; document.body.classList.remove('dock');
