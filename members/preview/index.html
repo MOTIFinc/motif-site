@@ -2806,23 +2806,36 @@ function ncSetup(d) {   // ホームのデータから、名刺の鍵（?k=）�
   });
   (d.tools || []).forEach(function (t) { if (!NC.k && t._k) { NC.k = t._k; NC.url = t._u || ''; } });
 }
-/* 名刺のAI検索：この端末のブラウザの中で動く小さなAI（multilingual-e5-small）で、意味の近い名刺を探す。お金はかからない。
-   「AI」を押したときだけ読み込む（約120MB、初回だけ。あとはブラウザに残る）。名刺ごとの数値は、この端末の中（IndexedDB）にだけ置く。
+/* 名刺のAI検索：この端末のブラウザの中で動く小さなAI（日本語向けの ruri-v3-30m）で、意味の近い名刺を探す。お金はかからない。
+   「AI」を押したときだけ読み込む（約45MB、初回だけ。あとはブラウザに残る）。名刺ごとの数値は、この端末の中（IndexedDB）にだけ置く。
    使うのは会社名、部署・役職、住所の市区町村まで、きっかけ、メモ。電話、メール、URLは使わない。言葉が合う名刺も足して並べる（2026-12-30 Akiさん） */
 var NC_AI = 'local';
 var NCX = { ex: null, v: null, busy: 0 };
 var NC_AI_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6';
+var NC_AI_MODEL = 'onnx-community/ruri-v3-30m-ONNX', NC_AI_MODEL_REV = '1b41a27f31213fc55a9c4653c067770e39406408';   // 版を固定する（勝手に中身が変わらないように）
+var NC_AI_TOK = 'cl-nagoya/ruri-v3-30m', NC_AI_TOK_REV = '24899e5de370b56d179604a007c0d727bf144504', NC_AI_DIM = 256;   // 言葉の区切り方は作者の版から読む
 var NC_AI_SYN = { 'ホテル': ['hotel'], 'イベント': ['event'], '広告': ['advertis', '代理店', 'agency'], '代理店': ['agency', '広告'], '写真': ['photo', 'フォト', 'カメラ'], 'カメラ': ['camera', 'photo', '写真', 'フォト'], 'アパレル': ['apparel', 'fashion', 'ファッション'], 'ファッション': ['fashion', 'apparel', 'アパレル'], '化粧品': ['cosme', 'beauty', 'コスメ', 'ビューティ'], '美容': ['beauty', 'ビューティ', 'コスメ', 'salon', 'サロン'], '不動産': ['estate', 'realty'], '広報': ['pr', 'press', 'プレス'], 'pr': ['広報', 'press', 'プレス'], '飲食': ['restaurant', 'レストラン', 'food', 'フード'], '音楽': ['music', 'ミュージック'], '映像': ['video', 'film', 'movie'], 'デザイン': ['design'], 'マーケティング': ['marketing'] };
 function ncAiDoc(c) { return [c['会社名'], c['部署・役職'], String(c['住所'] || '').replace(/^〒?\s*\d{3}-?\d{4}\s*/, '').slice(0, 8), c['きっかけ・場所'], String(c['メモ'] || '').slice(0, 100)].filter(Boolean).join(' / '); }
 function ncAiKey(t) { var h = 5381, i; for (i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0; return h.toString(36) + '.' + t.length; }
-function ncAiDb(mode, fn) { return new Promise(function (ok) { try { var r = indexedDB.open('motif_nc_ai', 1); r.onupgradeneeded = function () { r.result.createObjectStore('v'); }; r.onerror = function () { ok(null); }; r.onsuccess = function () { try { var x = r.result.transaction('v', mode), st = x.objectStore('v'), out = fn(st); x.oncomplete = function () { r.result.close(); ok(out && out.result !== undefined ? out : out); }; x.onerror = x.onabort = function () { r.result.close(); ok(null); }; } catch (e) { ok(null); } }; } catch (e) { ok(null); } }); }
+function ncAiDb(mode, fn) { return new Promise(function (ok) { try { var r = indexedDB.open('motif_nc_ai2', 1); r.onupgradeneeded = function () { r.result.createObjectStore('v'); }; r.onerror = function () { ok(null); }; r.onsuccess = function () { try { var x = r.result.transaction('v', mode), st = x.objectStore('v'), out = fn(st); x.oncomplete = function () { r.result.close(); ok(out && out.result !== undefined ? out : out); }; x.onerror = x.onabort = function () { r.result.close(); ok(null); }; } catch (e) { ok(null); } }; } catch (e) { ok(null); } }); }
 function ncAiWait(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('AI_SLOW')); }, ms); })]); }
 function ncAiNote(t) { var m = $('naim'); if (!m && t && $('nq')) { m = document.createElement('p'); m.id = 'naim'; m.className = 'naim'; $('nq').closest('.srch').insertAdjacentElement('afterend', m); } if (m) { if (t) m.textContent = t; else m.remove(); } }
-function ncAiEmb(T) { return ncAiWait(NCX.ex(T, { pooling: 'mean', normalize: true }), 60000).then(function (o) { var d = o.data, out = T.map(function (_, k) { return d.slice(k * 384, (k + 1) * 384); }); if (o.dispose) o.dispose(); return out; }); }
+function ncAiEmb(T) { return ncAiWait(NCX.ex(T), 60000).then(function (o) { var d = o.data, out = T.map(function (_, k) { return d.slice(k * NC_AI_DIM, (k + 1) * NC_AI_DIM); }); if (o.dispose) o.dispose(); return out; }); }
+function ncAiLoad() {   // 返すのは「文章の配列 → 数値（平均して長さ1にそろえたもの）」の関数
+  return import(NC_AI_LIB).then(function (m) {
+    m.env.allowLocalModels = false;
+    return Promise.all([m.AutoTokenizer.from_pretrained(NC_AI_TOK, { revision: NC_AI_TOK_REV }), m.AutoModel.from_pretrained(NC_AI_MODEL, { revision: NC_AI_MODEL_REV, dtype: 'q8', device: 'wasm' })]).then(function (r) {
+      return function (T) { var enc = r[0](T, { padding: true, truncation: true, max_length: 512 }); return r[1](enc).then(function (o) { var h = o.last_hidden_state, a = m.mean_pooling(h, enc.attention_mask), v = a.normalize(2, -1); if (h.dispose) h.dispose(); if (a.dispose) a.dispose(); return v; }); };
+    });
+  });
+}
+function ncAiTidy() {   // 前のAI（multilingual-e5-small、約135MB）がこの端末に残っていれば消す
+  try { indexedDB.deleteDatabase('motif_nc_ai'); if (window.caches) caches.open('transformers-cache').then(function (c) { return c.keys().then(function (K) { return Promise.all(K.filter(function (k) { return k.url.indexOf('/Xenova/multilingual-e5-small/') > -1; }).map(function (k) { return c.delete(k); })); }); })['catch'](function () {}); } catch (e) {}
+}
 function ncAiPrep() { return aiPrep((NC.cards || []).map(ncAiDoc), ncAiNote); }
 function aiPrep(TX, note) {   // 名刺・Case Book 共通：文章ごとの数値を用意する（この端末に保存）
   var first = !NCX.ex; note = note || function () {};
-  return (NCX.ex ? Promise.resolve() : (note('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), import(NC_AI_LIB).then(function (m) { m.env.allowLocalModels = false; return m.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8', device: 'wasm' }); }).then(function (ex) { NCX.ex = ex; })))
+  return (NCX.ex ? Promise.resolve() : (note('AI検索の準備をしています（この端末で初回だけ、少し時間がかかります）'), ncAiLoad().then(function (ex) { NCX.ex = ex; ncAiTidy(); })))
     .then(function () { if (NCX.v) return; NCX.v = {}; return ncAiDb('readonly', function (st) { var rq = st.openCursor(); rq.onsuccess = function () { var c = rq.result; if (c) { NCX.v[c.key] = c.value; c.continue(); } }; }); })
     .then(function () {
       var need = {};
@@ -2832,7 +2845,7 @@ function aiPrep(TX, note) {   // 名刺・Case Book 共通：文章ごとの数�
       var step = function (i) {
         if (i >= K.length) return ncAiDb('readwrite', function (st) { Object.keys(put).forEach(function (k) { st.put(put[k], k); }); });
         var ch = K.slice(i, i + 8);
-        return ncAiEmb(ch.map(function (k) { return 'passage: ' + need[k]; })).then(function (E) {
+        return ncAiEmb(ch.map(function (k) { return '検索文書: ' + need[k]; })).then(function (E) {
           ch.forEach(function (k, n) { NCX.v[k] = put[k] = E[n]; }); done += ch.length;
           note('AI検索の準備をしています' + (first || K.length > 40 ? '（この端末で初回だけ）' : '') + '… ' + Math.round(done / K.length * 100) + '%');
           return new Promise(function (r) { var mc = new MessageChannel(); mc.port1.onmessage = function () { r(); }; mc.port2.postMessage(0); }).then(function () { return step(i + 8); });   // 画面を止めないよう、合間に一息つく（タイマーは裏で遅くなるので使わない）
@@ -2857,9 +2870,9 @@ function ncPlaceOf(q) {   // 例：「北海道」「札幌」「大阪」「パ
 function aiNote(inp, id) { return function (t) { var m = $(id); if (!m && t && $(inp)) { m = document.createElement('p'); m.id = id; m.className = 'naim'; $(inp).closest('.srch').insertAdjacentElement('afterend', m); } if (m) { if (t) m.textContent = t; else m.remove(); } }; }
 function aiTerms(q) { return String(q || '').toLowerCase().split(/[\s、,。・／\/]+|やっている|している|やってる|をしている|って|の人|関係|まわり|周り|さん|会社|の|で|を|に|が|と|や|系|人$/).filter(function (t) { return t && t.length >= 2; }); }
 function aiRank(q, L, docOf, txtOf, note) {   // 意味の近さ＋言葉の一致で並べる。返すのは [点, 番号] の並び
-  return aiPrep(L.map(docOf), note).then(function () { return ncAiEmb(['query: ' + q]); }).then(function (E) {
+  return aiPrep(L.map(docOf), note).then(function () { return ncAiEmb(['検索クエリ: ' + q]); }).then(function (E) {
     var qv = E[0], terms = aiTerms(q);
-    var sem = L.map(function (x) { var v = NCX.v[ncAiKey(docOf(x))], a = 0, j; if (!v) return -1; for (j = 0; j < 384; j++) a += v[j] * qv[j]; return a; });
+    var sem = L.map(function (x) { var v = NCX.v[ncAiKey(docOf(x))], a = 0, j; if (!v) return -1; for (j = 0; j < NC_AI_DIM; j++) a += v[j] * qv[j]; return a; });
     var so = sem.filter(function (x) { return x > -1; }).sort(function (a, b) { return b - a; }), top = so[0] || 1, mid = so[Math.floor(so.length / 2)] || 0;
     var sc = L.map(function (x, i) { var tx = txtOf(x).toLowerCase(), k = terms.length ? terms.filter(function (t) { return tx.indexOf(t) > -1 || (NC_AI_SYN[t] || []).some(function (y) { return tx.indexOf(y) > -1; }); }).length / terms.length : 0; return [0.6 * Math.max(0, (sem[i] - mid) / ((top - mid) || 1)) + k, i]; }).sort(function (a, b) { return b[0] - a[0]; });
     var best = sc.length ? sc[0][0] : 0;
@@ -2885,10 +2898,10 @@ function ncAi(q, draw) {
   if (!NC.cards || !NC.cards.length) { alertBox('名刺を読み込んでいます。少し待ってから、もう一度押してください'); return; }
   var b = $('nai'); NCX.busy = 1; if (b) { b.disabled = true; b.classList.add('wait'); }
   var end = function () { NCX.busy = 0; if (b) { b.disabled = false; b.classList.remove('wait'); } ncAiNote(''); };
-  ncAiPrep().then(function () { return ncAiEmb(['query: ' + q]); }).then(function (E) {
+  ncAiPrep().then(function () { return ncAiEmb(['検索クエリ: ' + q]); }).then(function (E) {
     var qv = E[0], L = NC.cards || [], ql = q.toLowerCase();
     var terms = ql.split(/[\s、,。・／\/]+|やっている|している|やってる|をしている|って|の人|関係|まわり|周り|さん|会社|の|で|を|に|が|と|や|系|人$/).filter(function (t) { return t && t.length >= 2; });
-    var sem = L.map(function (c) { var v = NCX.v[ncAiKey(ncAiDoc(c))], a = 0, j; if (!v) return -1; for (j = 0; j < 384; j++) a += v[j] * qv[j]; return a; });
+    var sem = L.map(function (c) { var v = NCX.v[ncAiKey(ncAiDoc(c))], a = 0, j; if (!v) return -1; for (j = 0; j < NC_AI_DIM; j++) a += v[j] * qv[j]; return a; });
     var so = sem.filter(function (x) { return x > -1; }).sort(function (a, b) { return b - a; }), top = so[0] || 1, mid = so[Math.floor(so.length / 2)] || 0;
     var sc = L.map(function (c, i) {
       var tx = [c['氏名'], c['会社名'], c['部署・役職'], c['住所'], c['きっかけ・場所'], c['メモ'], c['URL'], c['会った人']].join(' ').toLowerCase();
